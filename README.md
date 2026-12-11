@@ -40,14 +40,14 @@
 
 覆盖 SUV 卖点、智能座舱、动力与变速箱、豪华配置、金融促销、试驾邀约六类典型营销脚本，术语密度按真实投放话术配置。
 
-### 原文 vs 送进 TTS 的文本（es-MX 实例）
+**每条音频下方同时给出 replace 后的文本**（橙色块），可以直接对照「文案原文 → 实际送进 TTS 的文本」：
 
-| 原文 | 过完替换表后送进 TTS 的文本 |
+| 原文 | replace 后送进 TTS 的文本 |
 |---|---|
-| ¿Buscas una **SUV** con estilo? Conoce la nueva **2026 Changan CS55 Plus Premium**… | ¿Buscas una `[EH1][S] [Y][UW1] [V][IY1]` con estilo? Conoce la nueva `dos mil veintiséis` `changan cé-ése cincuenta y cinco plass` Premium… |
-| Esta **SUV** combina espacio y potencia: la **2026 Geely Coolray Lite** viene con transmisión **CVT**… | Esta `[EH1][S] [Y][UW1] [V][IY1]` combina espacio y potencia: la `dos mil veintiséis` `[JH][IY1] [L][IY1]` Coolray `light` viene con transmisión `cé-úve-té`… |
-| Llévate tu nueva **GWM H6 Premium 2026** … bono especial de **cashback** | Llévate tu nueva `[JH][IY1] [D][AH1][B][AH0][L][Y][UW0] [EH1][M] háche-seis` Premium `dos mil veintiséis` … bono especial de cashback |
-| … la respuesta del **Changan UNI-K Premium 2WD** … | … la respuesta del `changan [Y][UW1] [N][IY1] [K][EY1] Premium dos-dóble-ú-dé` … |
+| ¿Buscas una **SUV**…la nueva **2026 Changan CS55 Plus Premium**… | ¿Buscas una `[EH1][S] [Y][UW1] [V][IY1]`…la nueva `dos mil veintiséis changan cé-ése cincuenta y cinco plass` Premium… |
+| Esta **SUV**…la **2026 Geely Coolray Lite**…transmisión **CVT**… | Esta `[EH1][S] [Y][UW1] [V][IY1]`…la `dos mil veintiséis` `[JH][IY1] [L][IY1]` Coolray `light`…transmisión `cé-úve-té`… |
+| …la nueva **GWM H6 Premium 2026**… | …la nueva `[JH][IY1] [D][AH1][B][AH0][L][Y][UW0] [EH1][M] háche-seis` Premium `dos mil veintiséis`… |
+| …del **Changan UNI-K Premium 2WD**… | …del `changan [Y][UW1] [N][IY1] [K][EY1] Premium dos-dóble-ú-dé`… |
 
 **02 多场景西英混说合成展示（8 条）**
 

@@ -39,6 +39,17 @@
     return escapeHtml(sample.text || "");
   }
 
+  function renderReplace(sample) {
+    if (!Array.isArray(sample.replace) || !sample.replace.length) return "";
+    const body = sample.replace
+      .map((seg) => {
+        const t = escapeHtml(seg.t);
+        return seg.c ? `<code>${t}</code>` : t;
+      })
+      .join("");
+    return `<p class="tts-input"><span class="ti-label">replace</span>${body}</p>`;
+  }
+
   function renderTable(list) {
     if (!list.length) {
       return `<div style="padding:24px;color:var(--text-muted);">该分类下暂无样例。</div>`;
@@ -61,6 +72,7 @@
             </td>
             <td class="col-text">
               <p class="transcript">${renderSegments(item)}</p>
+              ${renderReplace(item)}
               ${item.zh ? `<p class="translation-zh"><strong>中文：</strong>${escapeHtml(item.zh)}</p>` : ""}
             </td>
             <td class="col-audio">
