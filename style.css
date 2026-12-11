@@ -649,123 +649,276 @@ body.hide-zh .translation-zh {
   .abstract-card {
     padding: 20px;
   }
+
+  /* 导航链接较多时允许横向滚动，避免撑宽整页 */
+  .nav-inner {
+    gap: 12px;
+  }
+  .nav-links {
+    gap: 16px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .nav-links::-webkit-scrollbar {
+    display: none;
+  }
+  .nav-links a {
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
 }
 
-/* Language Coverage (Section 03) */
-.market-grid {
+/* ============ Language Coverage (Section 04) — redesigned ============ */
+
+/* Overview stat strip */
+.coverage-stats {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 6px 0 26px;
 }
-
-.market-card {
+.coverage-stat {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding: 20px 22px;
-  background: var(--surface);
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 16px 12px;
+  background: linear-gradient(160deg, var(--surface), var(--bg-alt));
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-sm);
-  transition: transform .16s ease, box-shadow .16s ease;
+  overflow: hidden;
+}
+.coverage-stat::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 46px;
+  height: 3px;
+  transform: translateX(-50%);
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, #f97316, var(--primary));
+}
+.cs-num {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--primary);
+}
+.cs-label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
 }
 
+/* Market card grid */
+.market-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.market-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px 18px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.market-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 20px;
+  bottom: 20px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--accent, var(--primary));
+}
 .market-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md, 0 10px 24px rgba(15, 23, 42, .08));
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
+  border-color: var(--accent-soft, #bfdbfe);
 }
-
 .market-card.is-featured {
   border-color: #bfdbfe;
-  background: linear-gradient(120deg, var(--primary-soft) 0%, var(--surface) 60%);
+  background: linear-gradient(135deg, var(--primary-soft) 0%, var(--surface) 58%);
 }
-
+.market-card.is-featured::before {
+  background: linear-gradient(180deg, #f97316, var(--primary));
+}
 .market-card.is-wide {
   grid-column: span 2;
 }
 
+/* Card header */
 .market-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 13px;
   flex-wrap: wrap;
 }
-
+.market-flag {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-size: 1.55rem;
+  line-height: 1;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.market-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
 .market-name {
   margin: 0;
-  font-size: 1.04rem;
+  font-size: 1.12rem;
   font-weight: 700;
+  letter-spacing: -0.01em;
   color: var(--text);
 }
-
+.market-tagline {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
 .market-lang {
+  margin-left: auto;
+  flex: 0 0 auto;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
   color: var(--primary);
   background: var(--primary-soft);
   border: 1px solid #bfdbfe;
   border-radius: 999px;
-  padding: 2px 10px;
+  padding: 4px 11px;
+  white-space: nowrap;
 }
 
+/* Description */
 .market-desc {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   line-height: 1.7;
   color: var(--text-secondary);
 }
-
 .market-desc code {
   background: var(--bg-alt);
   border: 1px solid var(--border);
-  padding: 0 4px;
-  border-radius: 4px;
-  font-size: 0.92em;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.9em;
+  color: var(--es-text);
 }
 
-.market-line {
-  margin: 0;
-  padding: 10px 14px;
+/* Example quote */
+.market-quote {
+  position: relative;
+  margin-top: auto;
+  padding: 12px 14px;
   background: var(--bg-alt);
+  border: 1px solid var(--border);
   border-left: 3px solid var(--primary);
-  border-radius: 6px;
-  font-size: 0.83rem;
-  line-height: 1.68;
+  border-radius: 8px;
+}
+.quote-mark {
+  display: none;
+}
+.market-line {
+  position: relative;
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.7;
   color: var(--text);
   font-style: italic;
 }
 
+/* Malaysia three-variant layout */
 .market-subs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
-
 .market-sub {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 8px;
+  padding: 14px 15px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color .16s ease, transform .16s ease;
 }
-
+.market-sub:hover {
+  transform: translateY(-2px);
+  border-color: #bfdbfe;
+}
 .market-sub-lang {
-  font-size: 0.74rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
+  color: var(--text-secondary);
+}
+.market-sub-lang code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+.sub-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: 0 0 auto;
+}
+.dot-ms { background: #16a34a; }
+.dot-en { background: #f59e0b; }
+.dot-zh { background: #dc2626; }
+.market-sub .market-line {
+  font-size: 0.82rem;
 }
 
 @media (max-width: 980px) {
-  .market-card.is-featured,
-  .market-card.is-wide,
-  .market-subs {
-    grid-template-columns: 1fr;
-  }
   .market-card.is-wide {
     grid-column: span 1;
   }
+  .market-subs {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .market-grid {
+    grid-template-columns: 1fr;
+  }
+  .coverage-stats {
+    gap: 8px;
+  }
+  .cs-num { font-size: 1.5rem; }
+  .cs-label { font-size: 0.72rem; }
+  .market-lang { margin-left: 0; }
 }
 
 /* Phoneme comparison block */
@@ -928,4 +1081,103 @@ body.hide-zh .translation-zh {
 }
 .tts-input code {
   white-space: nowrap;
+}
+
+/* ============ Business Context — About Aimotion ============ */
+.about-section {
+  padding: 56px 0 64px;
+}
+
+.about-card {
+  position: relative;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 30px 34px 24px;
+  background: linear-gradient(150deg, #fff 0%, var(--bg-alt) 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md, 0 4px 16px rgba(15,23,42,.06));
+  overflow: hidden;
+}
+.about-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #f97316, var(--primary));
+}
+
+.about-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+.about-head h2 {
+  margin: 0;
+  font-size: 1.36rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.about-lead {
+  margin: 0 0 22px;
+  max-width: 760px;
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+}
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 26px;
+  margin-bottom: 18px;
+}
+.about-fact {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-left: 14px;
+  border-left: 2px solid #bfdbfe;
+}
+.about-fact:nth-child(odd) {
+  border-left-color: #fdba74;
+}
+.af-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+.af-value {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text);
+}
+.af-value small {
+  display: block;
+  margin-top: 1px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.about-note {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border);
+  font-size: 0.72rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .about-card { padding: 24px 20px 20px; }
+  .about-head h2 { font-size: 1.2rem; }
+  .about-facts { grid-template-columns: 1fr; gap: 10px; }
 }
