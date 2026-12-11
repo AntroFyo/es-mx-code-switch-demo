@@ -181,6 +181,12 @@ table.voice td,.voice th{padding:7px 12px;text-align:center}
 table.voice td:first-child,table.voice th:first-child{text-align:left}
 table.voice{font-variant-numeric:tabular-nums}
 
+.cta{display:inline-flex;align-items:center;gap:8px;margin:2px 0 6px;padding:11px 20px;
+  background:var(--ink);color:#fff;border-radius:10px;font-size:13.5px;font-weight:600;transition:.18s}
+.cta:hover{background:var(--accent)}
+.cta span{transition:.18s}
+.cta:hover span{transform:translateX(3px)}
+
 /* ---------------- 06 code */
 pre.code{margin:0 0 4px;background:#0f1523;color:#dbe3f2;border-radius:12px;padding:16px 18px;overflow:auto;
   font-size:12.5px;line-height:1.85}
@@ -218,10 +224,10 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:#fff}
 
 <nav class="nav">
   <div class="navin">
-    <a class="brand" href="#top"><span class="dot"></span>es-MX · 西英混说</a>
+    <a class="brand" href="index.html"><span class="dot"></span>es-MX · 西英混说</a>
     <div class="links">
       <a href="#norm">归一化</a><a href="#listen">试听</a><a href="#rule">规则表</a>
-      <a href="#data">评测</a><a href="#repro">复现</a>
+      <a href="#data">评测</a><a href="classics.html">经典样例</a><a href="#repro">复现</a>
     </div>
   </div>
 </nav>
@@ -564,8 +570,16 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:#fff}
   </div>
 </section>
 
+<section class="sec">
+  <div class="sec-h"><span class="no">06</span><h2>换个考法：经典混说样例</h2></div>
+  <p class="lead">业务文案之外，我们还拿 10 条 code-switching 研究里被引用最多的句子（Poplack 1980 的标题句、
+    「Yo anduve in a state of shock」、parkear / vacunar la carpeta 这类借词）做了同一套合成，
+    再交给两路互不通气的 ASR——<b>只懂西语的耳朵</b>和<b>只懂英语的耳朵</b>——分别判读。</p>
+  <a class="cta" href="classics.html">看 10 句经典样例与双 AI 判读 <span>→</span></a>
+</section>
+
 <section id="repro" class="sec">
-  <div class="sec-h"><span class="no">06</span><h2>怎么复现</h2></div>
+  <div class="sec-h"><span class="no">07</span><h2>怎么复现</h2></div>
   <p class="lead">页面里全部音频由同一接口实时合成，脚本在 <code>scripts/generate_demo.py</code>，凭证走环境变量，不落在仓库里。</p>
   <pre class="code"><code>export TTS_TOKEN_KEY=&lt;your-token&gt;
 

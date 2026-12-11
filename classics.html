@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>经典西英混说 · 双 AI 评测</title>
+<meta name="description" content="10 条语言学与口语里的经典西英混说句子，用 es-MX 合成后交给两路 AI（西语 ASR / 英语 ASR）分别判读。">
+<style>:root{
+  --ink:#0f1319;
+  --muted:#5c6675;
+  --faint:#8b95a3;
+  --bg:#fbfbfd;
+  --card:#ffffff;
+  --line:#e7eaf0;
+  --line-2:#eef0f5;
+  --accent:#3b5bfd;
+  --accent-2:#eef1ff;
+  --en:#a1540a;
+  --en-bg:#fdf0dc;
+  --ok:#0f766e;
+  --ok-bg:#e6f6f2;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+code{font-family:var(--mono);font-size:.92em}
+a{color:inherit;text-decoration:none}
+
+/* ---------------- nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,251,253,.82);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.navin{max-width:1040px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:13px;font-weight:650;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-2)}
+.links{display:flex;gap:22px;font-size:13px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+
+/* ---------------- hero */
+.hero{position:relative;background:
+  radial-gradient(900px 380px at 18% -10%,rgba(59,91,253,.20),transparent 70%),
+  radial-gradient(700px 320px at 92% 0%,rgba(15,118,110,.14),transparent 72%),
+  linear-gradient(180deg,#0b0f16,#111722 62%,#151c27);
+  color:#eef1f7;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 78%)}
+.heroin{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:76px 24px 60px}
+.kicker{margin:0 0 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c9}
+.hero h1{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.22;font-weight:700;letter-spacing:-.015em}
+.lede{margin:22px 0 0;max-width:760px;font-size:15.5px;line-height:1.85;color:#c2cbdb}
+.lede b{color:#fff;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:44px;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+.stats>div{flex:1 1 150px;padding-right:22px}
+.stats b{display:block;font-size:26px;line-height:1.2;font-weight:680;color:#fff;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:#93a1b8}
+
+/* ---------------- section shell */
+.sec{max-width:1040px;margin:0 auto;padding:74px 24px 8px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.no{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;
+  border:1px solid #d5ddff;background:#f3f5ff;border-radius:6px;padding:2px 7px}
+.sec h2{margin:0;font-size:23px;letter-spacing:-.01em;font-weight:660}
+h3.sub-h{margin:38px 0 6px;font-size:17px;font-weight:640}
+.lead{margin:0 0 22px;max-width:820px;color:var(--muted);font-size:14.5px;line-height:1.85}
+.lead b{color:var(--ink)}
+.foot-note{margin:16px 0 0;font-size:13px;color:var(--faint);line-height:1.8}
+.foot-note code{color:var(--muted)}
+
+/* ---------------- 01 grid */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cell h3{margin:0 0 10px;font-size:14px;font-weight:650}
+.cell p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px}
+.cell code{background:#f4f6fa;border:1px solid var(--line-2);border-radius:5px;padding:1px 6px;font-size:11.5px;color:#2b3545}
+.cell .sub{margin-top:10px;color:var(--muted);font-size:12.5px;line-height:1.7;display:block}
+
+/* ---------------- 02 归一化 */
+.nwrap{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.nrow{display:grid;grid-template-columns:52px 1fr;gap:0;padding:16px 20px;border-top:1px solid var(--line-2)}
+.nrow:first-child{border-top:0}
+.nidx{font-family:var(--mono);font-size:11px;color:#b4bcca;padding-top:3px}
+.ntxt p{margin:0}
+.src{font-size:13.5px;color:var(--ink)}
+.norm{margin-top:8px !important;font-size:13.5px;line-height:1.9;color:#243042;background:#f8fafd;
+  border:1px solid var(--line-2);border-radius:8px;padding:10px 12px}
+.norm ins{background:var(--ok-bg);color:var(--ok);text-decoration:none;border-radius:3px;padding:1px 3px;font-weight:600}
+.norm del{background:#f2f4f7;color:#9aa4b2;text-decoration:line-through;border-radius:3px;padding:1px 3px}
+.ins-k{color:var(--ok);font-weight:600}
+.del-k{color:#9aa4b2;text-decoration:line-through}
+
+/* ---------------- 03 试听 */
+.scards{display:grid;gap:16px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;
+  box-shadow:0 1px 2px rgba(15,19,25,.03)}
+.scard header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.tag{font-size:11.5px;color:var(--accent);background:var(--accent-2);border-radius:20px;padding:2px 10px}
+.sid{font-family:var(--mono);font-size:11px;color:#b7bfcc}
+.es{margin:0 0 14px;font-size:16px;line-height:1.8;letter-spacing:.002em}
+.en{font-style:normal;background:var(--en-bg);color:var(--en);border-radius:4px;padding:1px 5px;font-weight:600}
+.tabs{display:flex;gap:6px;margin-bottom:2px;flex-wrap:wrap}
+.tab{font:inherit;font-size:12.5px;color:var(--muted);background:#f6f8fb;border:1px solid var(--line);
+  border-radius:8px 8px 0 0;padding:6px 13px;cursor:pointer;transition:.15s}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--card);color:var(--ink);font-weight:600;border-bottom-color:var(--card);position:relative;top:1px}
+.pane{display:none;border-top:1px solid var(--line);padding-top:14px}
+.pane.on{display:block}
+.var{margin:0 0 12px;font-size:12.5px;line-height:1.9;color:#39445a;background:#f8fafd;border-radius:8px;padding:9px 12px;
+  word-break:break-word}
+.note{margin:14px 0 0;font-size:12.5px;color:var(--faint);line-height:1.75;border-top:1px dashed var(--line);
+  padding-top:11px}
+
+/* players */
+.pls{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:8px}
+.pl{display:flex;align-items:center;gap:11px;min-width:0;background:#f9fafc;border:1px solid var(--line-2);border-radius:10px;padding:7px 12px 7px 7px}
+.pp{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;
+  display:grid;place-items:center;transition:.15s}
+.pp svg{width:15px;height:15px;fill:currentColor;margin-left:1px}
+.pp:hover{background:var(--accent)}
+.pl.on .pp{background:var(--accent)}
+.bar{flex:1;height:4px;background:#e3e7ef;border-radius:3px;overflow:hidden;cursor:pointer}
+.bar span{display:block;height:100%;width:0;background:var(--accent);border-radius:3px}
+.tm{font-family:var(--mono);font-size:11px;color:var(--faint);min-width:34px;text-align:right}
+.vo{font-size:11px;color:#98a2b3;background:#eef1f6;border-radius:4px;padding:1px 7px}
+
+/* token cards */
+.tcard .pls{grid-template-columns:1fr}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 15px}
+.term{font-size:15px;font-weight:650;letter-spacing:.01em}
+.arrow{font-size:11px;color:#c3cad6;line-height:1.2;margin:1px 0 2px}
+.reading code{display:inline-block;background:#f4f6fa;border:1px solid var(--line-2);border-radius:5px;
+  padding:2px 7px;font-size:10.5px;line-height:1.7;color:#2b3545;word-break:break-word}
+.kind{font-size:11px;color:var(--faint);margin:6px 0 10px}
+
+/* ---------------- 04 规则表 */
+.tablewrap{border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);
+  background:#f7f9fc;padding:10px 16px;border-bottom:1px solid var(--line)}
+td{padding:9px 16px;border-top:1px solid var(--line-2);vertical-align:top}
+td code{background:#f6f8fb;border-radius:4px;padding:1px 5px;font-size:12px;word-break:break-word}
+.chip{font-size:11px;border-radius:20px;padding:1px 9px;white-space:nowrap}
+.k1{background:#eef1ff;color:#3550d6}
+.k2{background:#eef7f4;color:#0f766e}
+.k3{background:#fdf2e6;color:#a1540a}
+.callout{margin:18px 0 0;background:#f7f9fd;border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:10px;padding:14px 18px;font-size:13.5px;color:#2d3748}
+.callout>b{display:block;margin-bottom:4px;font-size:13px}
+.callout li b{display:inline;font-weight:650;color:var(--ink)}
+.callout p{margin:0;color:var(--muted);line-height:1.8}
+.callout.r{border-left-color:#c2410c;background:#fdf8f4}
+.callout ul{margin:6px 0 0;padding-left:18px;color:var(--muted);line-height:1.9}
+.callout li{margin:2px 0}
+
+/* ---------------- 05 数据 */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h3{margin:0 0 14px;font-size:14px;font-weight:650}
+.panel-note{margin:14px 0 0;font-size:12.5px;color:var(--faint);line-height:1.75}
+.srows{display:grid;gap:12px}
+.srow{display:grid;grid-template-columns:186px 1fr 92px;align-items:center;gap:14px;font-size:12.5px}
+.sl b{font-family:var(--mono);color:var(--ink);margin-right:6px}
+.sl{color:var(--muted)}
+.track{height:8px;background:#eef1f6;border-radius:5px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#4b6bff,#2f4bd8)}
+.sv{text-align:right;font-variant-numeric:tabular-nums;color:var(--faint)}
+.sv b{color:var(--ink);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.hot{display:grid;gap:9px}
+.hrow{display:grid;grid-template-columns:130px 1fr 52px;align-items:center;gap:10px;font-size:12.5px}
+.hn{color:#33405a}
+.hbar{height:6px;background:#eef1f6;border-radius:4px;overflow:hidden}
+.hbar i{display:block;height:100%;background:linear-gradient(90deg,#f0a15c,#d97706);border-radius:4px}
+.hv{text-align:right;color:var(--faint);font-variant-numeric:tabular-nums}
+table.voice td,.voice th{padding:7px 12px;text-align:center}
+table.voice td:first-child,table.voice th:first-child{text-align:left}
+table.voice{font-variant-numeric:tabular-nums}
+
+.cta{display:inline-flex;align-items:center;gap:8px;margin:2px 0 6px;padding:11px 20px;
+  background:var(--ink);color:#fff;border-radius:10px;font-size:13.5px;font-weight:600;transition:.18s}
+.cta:hover{background:var(--accent)}
+.cta span{transition:.18s}
+.cta:hover span{transform:translateX(3px)}
+
+/* ---------------- 06 code */
+pre.code{margin:0 0 4px;background:#0f1523;color:#dbe3f2;border-radius:12px;padding:16px 18px;overflow:auto;
+  font-size:12.5px;line-height:1.85}
+pre.code code{font-family:var(--mono);white-space:pre-wrap;word-break:break-word}
+
+.rv{opacity:0;transform:translateY(10px)}
+.rv.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+
+/* ---------------- footer */
+footer{margin-top:64px;border-top:1px solid var(--line);background:#fff}
+.fin{max-width:1040px;margin:0 auto;padding:28px 24px 44px;font-size:12.5px;color:var(--muted);line-height:1.85}
+.fin p{margin:0}
+.fin .muted{color:var(--faint)}
+
+@media (max-width:900px){
+  .grid4{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .srow{grid-template-columns:1fr;gap:6px}
+  .sv{text-align:left}
+}
+@media (max-width:620px){
+  .links{display:none}
+  .stats>div{flex:1 1 44%;padding-bottom:14px}
+  .hero h1{font-size:28px}
+  .es{font-size:15px}
+  .grid4{grid-template-columns:1fr}
+  .heroin{padding:52px 20px 40px}
+  .sec{padding:52px 20px 8px}
+  .nrow{grid-template-columns:1fr;gap:6px}
+  .nidx{display:none}
+}
+
+.hero.small .heroin{padding:62px 24px 46px}
+.hero.small h1{font-size:clamp(26px,3.6vw,38px)}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.mcard h3{margin:0 0 8px;font-size:13.5px;font-weight:650}
+.mcard p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.8}
+.mcard .em{color:var(--ink);font-weight:600}
+.score{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.sc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.sc .k{font-size:12px;color:var(--faint);letter-spacing:.04em}
+.sc .n{font-size:32px;font-weight:680;line-height:1.25;margin-top:2px;font-variant-numeric:tabular-nums}
+.sc .n small{font-size:15px;color:var(--faint);font-weight:500}
+.sc .d{font-size:12.5px;color:var(--muted);margin-top:4px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px}
+.ccard header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.src{font-size:11.5px;color:var(--faint)}
+.cx{margin:0 0 14px;font-size:16.5px;line-height:1.85}
+.ears{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0 6px}
+.ear{background:#f8fafd;border:1px solid var(--line-2);border-radius:9px;padding:10px 12px}
+.ear .lab{font-size:11px;color:var(--faint);letter-spacing:.03em;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.ear .dotm{width:6px;height:6px;border-radius:50%;background:#94a3b8}
+.ear.b .dotm{background:#3b5bfd}
+.ear .tx{font-size:12.5px;line-height:1.75;color:#2b3545;word-break:break-word}
+.ear .tx em{font-style:normal;background:#fff3d6;border-radius:3px;padding:0 2px}
+.vt{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+.vt th{background:#f7f9fc;color:var(--faint);font-size:11px;padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
+.vt td{padding:7px 10px;border-top:1px solid var(--line-2)}
+.vt td.num{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right;white-space:nowrap}
+.badge{font-size:11px;border-radius:20px;padding:1px 8px;white-space:nowrap}
+.b-ok{background:#e6f6f2;color:#0f766e}
+.b-warn{background:#fdf2e6;color:#a1540a}
+.b-bad{background:#fdeaea;color:#b42318}
+.kindtag{font-size:11px;color:#5c6675;background:#eef1f6;border-radius:4px;padding:1px 7px}
+.findings{display:grid;gap:12px}
+.finding{display:grid;grid-template-columns:26px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:14px 16px}
+.finding .i{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.finding p{margin:0;font-size:13.5px;color:#2d3748;line-height:1.85}
+.finding b{color:var(--ink)}
+.refs{font-size:12px;color:var(--faint);line-height:1.9}
+.refs a{color:var(--accent);text-decoration:none;border-bottom:1px solid #c9d3ff}
+.refs a:hover{border-bottom-color:var(--accent)}
+.refs code{font-size:11.5px;color:var(--muted)}
+@media(max-width:820px){.method{grid-template-columns:1fr}.score{grid-template-columns:1fr}.ears{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="navin">
+  <a class="brand" href="index.html"><span class="dot"></span>es-MX · 西英混说</a>
+  <div class="links">
+    <a href="index.html#norm">归一化</a><a href="index.html#listen">试听</a>
+    <a href="index.html#rule">规则表</a><a href="index.html#data">评测</a>
+    <a href="classics.html">经典样例</a>
+  </div>
+</div></nav>
+
+<header class="hero small"><div class="heroin">
+  <p class="kicker">Classic code-switching · judged by two ASR models</p>
+  <h1>10 句经典混说，<br>交给两只 AI 的耳朵。</h1>
+  <p class="lede">素材取自 code-switching 研究里被引用最多的例子，以及纽约、迈阿密西语社区的真实口语。
+    每条都用 es-MX 合成男女两版，再分别送进<b>只懂西语的 ASR</b> 和<b>只懂英语的 ASR</b>——两只耳朵互不通气，各自写下听到的东西。</p>
+  <div class="stats">
+    <div><b>10</b><span>经典样例</span></div>
+    <div><b>20</b><span>合成音频（男女各一）</span></div>
+    <div><b>7/7</b><span>英语片段被英语耳朵认出</span></div>
+    <div><b>11</b><span>处西语借词逐个判读</span></div>
+  </div>
+</div></header>
+
+<main>
+
+<section class="sec">
+  <div class="sec-h"><span class="no">01</span><h2>怎么评的</h2></div>
+  <p class="lead">不靠人耳打分，也不靠模型自评。做法是把同一段音频喂给两个语种不同的识别模型，让它们各自转写，
+    再拿转写结果去对目标文本。<b>两个模型都不是裁判，它们的分歧才是证据。</b></p>
+  <div class="method">
+    <div class="mcard"><h3>素材</h3><p>Poplack (1980)、Pfaff (1979) 等研究里的经典例子，
+      加上 <span class="em">parkear / vacunar la carpeta / bildin</span> 这类已被西语吸收的借词，共 10 条。</p></div>
+    <div class="mcard"><h3>两位评委</h3><p>评委 A 跑 <span class="em">spa-ES</span> 模型，评委 B 跑 <span class="em">eng-US</span> 模型（同一 ASR 服务的两个语种模型，各自独立解码）。同一段音频各听一遍。</p></div>
+    <div class="mcard"><h3>判定</h3><p>英语片段看英语耳朵，西语借词看西语耳朵；用字符级相似度对目标文本打分：
+      <span class="em">≥0.80 命中</span>、0.60–0.80 写法差异、&lt;0.60 走形。男女声都要过才算过。</p></div>
+  </div>
+  <div class="score">
+    <div class="sc"><div class="k">英语片段 · 7 处</div><div class="n">7<small> / 7</small></div>
+      <div class="d">英语耳朵在男女声里都完整认出了原句——包括 Poplack 那句被整段念成英语的标题句。</div></div>
+    <div class="sc"><div class="k">西语借词 · 11 处</div><div class="n">10<small> / 11</small></div>
+      <div class="d">10 处直接命中；<code>SUV</code> 女声是转写形式差异（西语耳朵记成 <code>es u v</code>），读音本身正确。</div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><span class="no">02</span><h2>逐条看</h2></div>
+  <p class="lead">每张卡先放原文和音频，再并排放四份转写（男女声 × 两只耳朵），最后是逐成分判定。
+    读的时候留意：同一句话，两只耳朵经常给出完全不同的拼写——那不是谁错了，是它们在用各自的音系「记音」。</p>
+  
+  <article class='ccard'>
+    <header><span class='tag'>句间切换 · 学术经典</span>
+      <span class='sid'>#c1</span>
+      <span class='src'>Poplack (1980) 论文标题，引自受访者原话</span></header>
+    <p class='cx'><em class='en'>Sometimes</em> I&#x27;ll <em class='en'>start a sentence in Spanish</em> y termino en español.</p>
+    <div class='pls'>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span>
+        <audio preload='none' src='audio_classics/c1_f.mp3'></audio></div>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span>
+        <audio preload='none' src='audio_classics/c1_m.mp3'></audio></div>
+    </div>
+    <div class='ears'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>评委 A · 西语耳朵（spa-ES）</div>
+        <div class='tx'>sun times all star ascenden sin spanish y termino en español</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>评委 B · 英语耳朵（eng-US）</div>
+        <div class='tx'>sometimes i&#x27;ll start a sentence in spanish etermino espanol</div></div>
+    </div>
+    <div class='ears' style='margin-top:8px'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>男声 · 西语耳朵</div>
+        <div class='tx'>sun times all star ascendence in spanish y termino en español</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>男声 · 英语耳朵</div>
+        <div class='tx'>sometimes i&#x27;ll start a sentence in spanish etermino espanol</div></div>
+    </div>
+    <table class='vt'><thead><tr><th>英语成分</th><th>类型</th><th class='num'>女声</th><th class='num'>男声</th><th>判定</th></tr></thead><tbody><tr><td>Sometimes</td><td><span class='kindtag'>英语片段</span></td><td class='num'>1.00</td><td class='num'>1.00</td><td><span class='badge b-ok'>命中</span></td></tr><tr><td>start a sentence in Spanish</td><td><span class='kindtag'>英语片段</span></td><td class='num'>1.00</td><td class='num'>1.00</td><td><span class='badge b-ok'>命中</span></td></tr></tbody></table>
+    <p class='note'>整句以英语开头、西语收尾，是 code-switching 研究里被引用最多的一句。</p>
+  </article>
+  <article class='ccard'>
+    <header><span class='tag'>句内切换 · 真实录音</span>
+      <span class='sid'>#c2</span>
+      <span class='src'>Poplack (1980) 例 (7a)，纽约波多黎各社区录音</span></header>
+    <p class='cx'><em class='en'>Why make Carol</em> sentarse atrás pa&#x27; que <em class='en'>everybody has to move</em> pa&#x27; que se salga?</p>
+    <div class='pls'>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span>
+        <audio preload='none' src='audio_classics/c2_f.mp3'></audio></div>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span>
+        <audio preload='none' src='audio_classics/c2_m.mp3'></audio></div>
+    </div>
+    <div class='ears'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>评委 A · 西语耳朵（spa-ES）</div>
+        <div class='tx'>why make quedaron sentarse atrás para que everybody hasto move para que se salga</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>评委 B · 英语耳朵（eng-US）</div>
+        <div class='tx'>why make carol sinter citrus but everybody has to move back as his alga</div></div>
+    </div>
+    <div class='ears' style='margin-top:8px'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>男声 · 西语耳朵</div>
+        <div class='tx'>why make carol sentarse atrás pa que every va a dejar su mood pa que se salga</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>男声 · 英语耳朵</div>
+        <div class='tx'>why make carrots in tarsettras paki everybody has to move pakisi salga</div></div>
+    </div>
+    <table class='vt'><thead><tr><th>英语成分</th><th>类型</th><th class='num'>女声</th><th class='num'>男声</th><th>判定</th></tr></thead><tbody><tr><td>Why make Carol</td><td><span class='kindtag'>英语片段</span></td><td class='num'>1.00</td><td class='num'>0.87</td><td><span class='badge b-ok'>命中</span></td></tr><tr><td>everybody has to move</td><td><span class='kindtag'>英语片段</span></td><td class='num'>1.00</td><td class='num'>1.00</td><td><span class='badge b-ok'>命中</span></td></tr></tbody></table>
+    <p class='note'>英语框架里嵌两个西语从句，中间还夹着 pa&#x27; que 的省略形式——最难的一类。</p>
+  </article>
+  <article class='ccard'>
+    <header><span class='tag'>英语短语嵌入</span>
+      <span class='sid'>#c3</span>
+      <span class='src'>Pfaff (1979)，转引自 Hennecke &amp; Wiesinger (2025)</span></header>
+    <p class='cx'>Yo anduve <em class='en'>in a state of shock</em> por dos días.</p>
+    <div class='pls'>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span>
+        <audio preload='none' src='audio_classics/c3_f.mp3'></audio></div>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span>
+        <audio preload='none' src='audio_classics/c3_m.mp3'></audio></div>
+    </div>
+    <div class='ears'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>评委 A · 西语耳朵（spa-ES）</div>
+        <div class='tx'>yo anduve in a state of shock por dos días</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>评委 B · 英语耳朵（eng-US）</div>
+        <div class='tx'>joanne duvet in a state of shock pour those dias</div></div>
+    </div>
+    <div class='ears' style='margin-top:8px'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>男声 · 西语耳朵</div>
+        <div class='tx'>yo anduve en a state of shock por dos días</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>男声 · 英语耳朵</div>
+        <div class='tx'>joe and hua in a state of shock pour those ideas</div></div>
+    </div>
+    <table class='vt'><thead><tr><th>英语成分</th><th>类型</th><th class='num'>女声</th><th class='num'>男声</th><th>判定</th></tr></thead><tbody><tr><td>in a state of shock</td><td><span class='kindtag'>英语片段</span></td><td class='num'>1.00</td><td class='num'>1.00</td><td><span class='badge b-ok'>命中</span></td></tr></tbody></table>
+    <p class='note'>西语主句包一个完整的英语介词短语，语序不破。</p>
+  </article>
+  <article class='ccard'>
+    <header><span class='tag'>直译借词（calque）</span>
+      <span class='sid'>#c4</span>
+      <span class='src'>华盛顿高地西语社区报道中反复出现的说法</span></header>
+    <p class='cx'>Te llamo para atrás cuando salga del <em class='en'>work</em>.</p>
+    <div class='pls'>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span>
+        <audio preload='none' src='audio_classics/c4_f.mp3'></audio></div>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span>
+        <audio preload='none' src='audio_classics/c4_m.mp3'></audio></div>
+    </div>
+    <div class='ears'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>评委 A · 西语耳朵（spa-ES）</div>
+        <div class='tx'>te llamo para atrás cuando salga del work</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>评委 B · 英语耳朵（eng-US）</div>
+        <div class='tx'>tejamo paratrans quendo salgado work</div></div>
+    </div>
+    <div class='ears' style='margin-top:8px'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>男声 · 西语耳朵</div>
+        <div class='tx'>te llamo para atrás cuando salga del work</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>男声 · 英语耳朵</div>
+        <div class='tx'>the yamo paratros cuando salga del work</div></div>
+    </div>
+    <table class='vt'><thead><tr><th>英语成分</th><th>类型</th><th class='num'>女声</th><th class='num'>男声</th><th>判定</th></tr></thead><tbody><tr><td>work</td><td><span class='kindtag'>西语借词</span></td><td class='num'>1.00</td><td class='num'>1.00</td><td><span class='badge b-ok'>命中</span></td></tr></tbody></table>
+    <p class='note'>「打回给你」的英语直译，是 Spanglish 里最典型的 calque。</p>
+  </article>
+  <article class='ccard'>
+    <header><span class='tag'>动词英语化</span>
+      <span class='sid'>#c5</span>
+      <span class='src'>Spanglish 常见词表（parkear / marqueta）</span></header>
+    <p class='cx'>Voy a <em class='en'>parkear</em> el carro en el <em class='en'>parking</em> de la <em class='en'>marqueta</em>.</p>
+    <div class='pls'>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span>
+        <audio preload='none' src='audio_classics/c5_f.mp3'></audio></div>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span>
+        <audio preload='none' src='audio_classics/c5_m.mp3'></audio></div>
+    </div>
+    <div class='ears'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>评委 A · 西语耳朵（spa-ES）</div>
+        <div class='tx'>voy a parquear el carro en el parking de la marqueta</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>评委 B · 英语耳朵（eng-US）</div>
+        <div class='tx'>boya parker el caro and el parking del marqueta</div></div>
+    </div>
+    <div class='ears' style='margin-top:8px'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>男声 · 西语耳朵</div>
+        <div class='tx'>voy a parquear el carro en el parking de la marqueta</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>男声 · 英语耳朵</div>
+        <div class='tx'>boya parker el caro in el parking del marqueta</div></div>
+    </div>
+    <table class='vt'><thead><tr><th>英语成分</th><th>类型</th><th class='num'>女声</th><th class='num'>男声</th><th>判定</th></tr></thead><tbody><tr><td>parkear</td><td><span class='kindtag'>西语借词</span></td><td class='num'>0.80</td><td class='num'>0.80</td><td><span class='badge b-ok'>命中</span></td></tr><tr><td>parking</td><td><span class='kindtag'>西语借词</span></td><td class='num'>1.00</td><td class='num'>1.00</td><td><span class='badge b-ok'>命中</span></td></tr><tr><td>marqueta</td><td><span class='kindtag'>西语借词</span></td><td class='num'>1.00</td><td class='num'>1.00</td><td><span class='badge b-ok'>命中</span></td></tr></tbody></table>
+    <p class='note'>英语动词加西语词尾 -ear，再套西语变位；parking、marqueta 同理。</p>
+  </article>
+  <article class='ccard'>
+    <header><span class='tag'>直译借词（calque）</span>
+      <span class='sid'>#c6</span>
+      <span class='src'>Spanglish 常见词表（vacunar la carpeta / el rufo del bildin）</span></header>
+    <p class='cx'>Necesito <em class='en'>vacunar la carpeta</em> antes de que lleguen los del <em class='en'>bildin</em>.</p>
+    <div class='pls'>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span>
+        <audio preload='none' src='audio_classics/c6_f.mp3'></audio></div>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span>
+        <audio preload='none' src='audio_classics/c6_m.mp3'></audio></div>
+    </div>
+    <div class='ears'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>评委 A · 西语耳朵（spa-ES）</div>
+        <div class='tx'>necesito vacunar la carpeta antes de que lleguen los del building</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>评委 B · 英语耳朵（eng-US）</div>
+        <div class='tx'>necesito bakunar la carpeta and tesa kejagan los albe lin</div></div>
+    </div>
+    <div class='ears' style='margin-top:8px'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>男声 · 西语耳朵</div>
+        <div class='tx'>necesito vacunar la carpeta antes de que lleguen los del building</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>男声 · 英语耳朵</div>
+        <div class='tx'>necesitobakuna la carpeta and this is a k jkan los el building</div></div>
+    </div>
+    <table class='vt'><thead><tr><th>英语成分</th><th>类型</th><th class='num'>女声</th><th class='num'>男声</th><th>判定</th></tr></thead><tbody><tr><td>vacunar la carpeta</td><td><span class='kindtag'>西语借词</span></td><td class='num'>1.00</td><td class='num'>1.00</td><td><span class='badge b-ok'>命中</span></td></tr><tr><td>bildin</td><td><span class='kindtag'>西语借词</span></td><td class='num'>0.86</td><td class='num'>0.86</td><td><span class='badge b-ok'>命中</span></td></tr></tbody></table>
+    <p class='note'>vacuum the carpet 的逐词直译；bildin 是 building 的西语拼写。　bildin 在两只耳朵里都成了 <code>building</code>——说明模型是按英语 building 读的，而不是西语拼写的 bildin。</p>
+  </article>
+  <article class='ccard'>
+    <header><span class='tag'>名词短语切换</span>
+      <span class='sid'>#c7</span>
+      <span class='src'>纽约 / 迈阿密日常口语高频说法</span></header>
+    <p class='cx'>Dame un <em class='en'>break</em>, ahorita regreso.</p>
+    <div class='pls'>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span>
+        <audio preload='none' src='audio_classics/c7_f.mp3'></audio></div>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span>
+        <audio preload='none' src='audio_classics/c7_m.mp3'></audio></div>
+    </div>
+    <div class='ears'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>评委 A · 西语耳朵（spa-ES）</div>
+        <div class='tx'>dame un break ahorita regreso</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>评委 B · 英语耳朵（eng-US）</div>
+        <div class='tx'>the moon break arita regreso</div></div>
+    </div>
+    <div class='ears' style='margin-top:8px'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>男声 · 西语耳朵</div>
+        <div class='tx'>dame un break ahorita regreso</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>男声 · 英语耳朵</div>
+        <div class='tx'>dami um break arita regreso</div></div>
+    </div>
+    <table class='vt'><thead><tr><th>英语成分</th><th>类型</th><th class='num'>女声</th><th class='num'>男声</th><th>判定</th></tr></thead><tbody><tr><td>break</td><td><span class='kindtag'>西语借词</span></td><td class='num'>1.00</td><td class='num'>1.00</td><td><span class='badge b-ok'>命中</span></td></tr></tbody></table>
+    <p class='note'>英语名词直接嵌进西语动词短语，冠词用西语的 un。</p>
+  </article>
+  <article class='ccard'>
+    <header><span class='tag'>句间切换 · 寒暄</span>
+      <span class='sid'>#c8</span>
+      <span class='src'>迈阿密 / 边境地区常见对话开场</span></header>
+    <p class='cx'>¿Cómo estás? <em class='en'>I&#x27;m good, thanks</em>.</p>
+    <div class='pls'>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span>
+        <audio preload='none' src='audio_classics/c8_f.mp3'></audio></div>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span>
+        <audio preload='none' src='audio_classics/c8_m.mp3'></audio></div>
+    </div>
+    <div class='ears'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>评委 A · 西语耳朵（spa-ES）</div>
+        <div class='tx'>cómo estás i&#x27;m good things</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>评委 B · 英语耳朵（eng-US）</div>
+        <div class='tx'>come with us i&#x27;m good thanks</div></div>
+    </div>
+    <div class='ears' style='margin-top:8px'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>男声 · 西语耳朵</div>
+        <div class='tx'>cómo estás i&#x27;m good thanks</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>男声 · 英语耳朵</div>
+        <div class='tx'>como estas i&#x27;m good thanks</div></div>
+    </div>
+    <table class='vt'><thead><tr><th>英语成分</th><th>类型</th><th class='num'>女声</th><th class='num'>男声</th><th>判定</th></tr></thead><tbody><tr><td>I&#x27;m good, thanks</td><td><span class='kindtag'>英语片段</span></td><td class='num'>1.00</td><td class='num'>1.00</td><td><span class='badge b-ok'>命中</span></td></tr></tbody></table>
+    <p class='note'>一句西语问、一句英语答，切换点在句界，最自然的一类。</p>
+  </article>
+  <article class='ccard'>
+    <header><span class='tag'>混合长句</span>
+      <span class='sid'>#c9</span>
+      <span class='src'>纽约西语社区口语（rufo / bildin / weekend）</span></header>
+    <p class='cx'>El <em class='en'>rufo</em> del <em class='en'>bildin</em> tiene una gotera desde el <em class='en'>weekend</em>.</p>
+    <div class='pls'>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span>
+        <audio preload='none' src='audio_classics/c9_f.mp3'></audio></div>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span>
+        <audio preload='none' src='audio_classics/c9_m.mp3'></audio></div>
+    </div>
+    <div class='ears'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>评委 A · 西语耳朵（spa-ES）</div>
+        <div class='tx'>el rufo del building tiene una gotera desde el weekend</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>评委 B · 英语耳朵（eng-US）</div>
+        <div class='tx'>el rufu del building tie nuna go terra this weekend</div></div>
+    </div>
+    <div class='ears' style='margin-top:8px'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>男声 · 西语耳朵</div>
+        <div class='tx'>el rufo del building tiene una gotera desde el weekend</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>男声 · 英语耳朵</div>
+        <div class='tx'>el rufu will be linked in yonago terra de zil weekend</div></div>
+    </div>
+    <table class='vt'><thead><tr><th>英语成分</th><th>类型</th><th class='num'>女声</th><th class='num'>男声</th><th>判定</th></tr></thead><tbody><tr><td>rufo</td><td><span class='kindtag'>西语借词</span></td><td class='num'>1.00</td><td class='num'>1.00</td><td><span class='badge b-ok'>命中</span></td></tr><tr><td>bildin</td><td><span class='kindtag'>西语借词</span></td><td class='num'>0.86</td><td class='num'>0.86</td><td><span class='badge b-ok'>命中</span></td></tr><tr><td>weekend</td><td><span class='kindtag'>西语借词</span></td><td class='num'>1.00</td><td class='num'>1.00</td><td><span class='badge b-ok'>命中</span></td></tr></tbody></table>
+    <p class='note'>三个英语借词挤在一句里，且都被西语化拼写过。　同一句里 bildin 也被读成 <code>building</code>；rufo / weekend 的西语化拼写则被西语耳朵逐字复现。</p>
+  </article>
+  <article class='ccard'>
+    <header><span class='tag'>品牌口播式混说</span>
+      <span class='sid'>#c10</span>
+      <span class='src'>本业务场景：墨西哥车型口播的典型句式</span></header>
+    <p class='cx'>Mira este <em class='en'>SUV</em>, está <em class='en'>ready for the weekend</em>. ¿Te late?</p>
+    <div class='pls'>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span>
+        <audio preload='none' src='audio_classics/c10_f.mp3'></audio></div>
+      <div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+        <div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span>
+        <audio preload='none' src='audio_classics/c10_m.mp3'></audio></div>
+    </div>
+    <div class='ears'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>评委 A · 西语耳朵（spa-ES）</div>
+        <div class='tx'>mira este es u v está ready for the weekend te late</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>评委 B · 英语耳朵（eng-US）</div>
+        <div class='tx'>mira is the suv is that ready for the weekend te latte</div></div>
+    </div>
+    <div class='ears' style='margin-top:8px'>
+      <div class='ear'><div class='lab'><span class='dotm'></span>男声 · 西语耳朵</div>
+        <div class='tx'>mira este suv está ready for the weekend te late</div></div>
+      <div class='ear b'><div class='lab'><span class='dotm'></span>男声 · 英语耳朵</div>
+        <div class='tx'>mira is the suv estar ready for the weekend the latin</div></div>
+    </div>
+    <table class='vt'><thead><tr><th>英语成分</th><th>类型</th><th class='num'>女声</th><th class='num'>男声</th><th>判定</th></tr></thead><tbody><tr><td>SUV</td><td><span class='kindtag'>西语借词</span></td><td class='num'>0.67</td><td class='num'>1.00</td><td><span class='badge b-warn'>写法差异</span></td></tr><tr><td>ready for the weekend</td><td><span class='kindtag'>英语片段</span></td><td class='num'>1.00</td><td class='num'>1.00</td><td><span class='badge b-ok'>命中</span></td></tr></tbody></table>
+    <p class='note'>对照用：业务里真实的混说密度，和上面的经典例句比一比。　SUV 这一处被判「写法差异」不是读错：女声的西语耳朵把它记成 <code>es u v</code>，正是 <code>ése ú úve</code> 的字母名读法。</p>
+  </article>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><span class="no">03</span><h2>三个发现</h2></div>
+  <div class="findings">
+    <div class="finding"><div class="i">01</div><p><b>整句英语会被「西语化」，但不会听不懂。</b>
+      Poplack 标题句里的 <code>Sometimes I'll start a sentence</code> 在西语耳朵里成了 <code>sun times all star ascenden</code>，
+      英语耳朵却是满分 1.00。说明音段是清楚的，只是元音被西语音系拉平了——这正是本地口音该有的样子。</p></div>
+    <div class="finding"><div class="i">02</div><p><b>借词反而更稳。</b>
+      <code>parkear</code>、<code>marqueta</code>、<code>vacunar la carpeta</code> 在西语耳朵里几乎逐字复现，
+      因为这些词本来就该按西语读；用英语耳朵去判它们反而是错的方法。</p></div>
+    <div class="finding"><div class="i">03</div><p><b>真正的软肋是长句里的英语从句。</b>
+      Poplack 例 (7a) 男声那一版，<code>everybody has to move</code> 被西语耳朵听成 <code>every va a dejar su mood</code>，
+      英语耳朵仍然认出（1.00）。语流没断，但词界在长句里糊了——这和我们在车型口播里看到的问题是同一个。</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><span class="no">04</span><h2>出处</h2></div>
+  <div class="refs">
+    <p>Poplack, S. (1980). <i>Sometimes I'll start a sentence in Spanish y termino en español: toward a typology of code-switching</i>. Linguistics, 18(7–8), 581–618.
+      <a href="https://giapjournals.com/shanapoplack/pubs/articles/Poplack1980Sometimes.pdf">PDF</a></p>
+    <p>Pfaff, C. W. (1979), 转引自 Hennecke, I. &amp; Wiesinger, E. (2025). <i>Language contact phenomena in multiword units</i>. Sage Journals.
+      <a href="https://journals.sagepub.com/doi/full/10.1177/13670069231190209">链接</a></p>
+    <p>Spanglish 借词表（parkear / marqueta / vacunar la carpeta / el rufo del bildin / te llamo para atrás）：Myriam del Río Hernández, <i>Spanglish</i> 教学材料。
+      <a href="https://www.todoele.net/sites/default/files/2025-05/myriam_spanglish.pdf">PDF</a></p>
+    <p>术语与分类参考 Cambridge University Press, <i>Themes in the study of code-switching</i>；Poplack 论文名的通俗解释见 Duolingo Blog, <i>What Is Spanglish?</i></p>
+  </div>
+</section>
+
+</main>
+
+<footer><div class="fin">
+  <p><b>经典混说 · 双 AI 评测</b></p>
+  <p class="muted">音频由线上 es-MX 合成接口生成（mx_female_ref02 / mx_male_ref01），未做后期；转写由 spa-ES / eng-US 两路 ASR 各跑一次，未互相校正。</p>
+  <p class="muted">说明：ASR 判定反映的是「听起来像不像」，不能替代母语者的听感评审；相似度阈值与分类规则都写在上面的方法区，可复算。</p>
+</div></footer>
+
+<script>(function () {
+  var players = Array.prototype.slice.call(document.querySelectorAll('.pl'));
+  var current = null;
+
+  function fmt(s) {
+    if (!isFinite(s)) return '0:00';
+    var m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return m + ':' + (r < 10 ? '0' + r : r);
+  }
+
+  players.forEach(function (p) {
+    var btn = p.querySelector('.pp');
+    var bar = p.querySelector('.bar');
+    var fill = p.querySelector('.bar span');
+    var time = p.querySelector('.tm');
+    var audio = p.querySelector('audio');
+    audio.preload = 'none';
+
+    function setIcon(playing) {
+      btn.innerHTML = playing
+        ? '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+    }
+
+    btn.addEventListener('click', function () {
+      if (audio.paused) {
+        if (current && current !== p) {
+          var prev = current.querySelector('audio');
+          prev.pause();
+          current.classList.remove('on');
+          current.querySelector('.pp').innerHTML =
+            '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        }
+        audio.play();
+        p.classList.add('on');
+        current = p;
+        setIcon(true);
+      } else {
+        audio.pause();
+        p.classList.remove('on');
+        setIcon(false);
+      }
+    });
+
+    audio.addEventListener('timeupdate', function () {
+      var d = audio.duration || 0;
+      fill.style.width = d ? (audio.currentTime / d * 100) + '%' : '0%';
+      time.textContent = fmt(audio.currentTime);
+    });
+    audio.addEventListener('loadedmetadata', function () {
+      time.textContent = fmt(0);
+    });
+    audio.addEventListener('ended', function () {
+      p.classList.remove('on');
+      setIcon(false);
+      fill.style.width = '0%';
+      time.textContent = fmt(audio.duration || 0);
+    });
+
+    bar.addEventListener('click', function (e) {
+      var r = bar.getBoundingClientRect();
+      var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      if (isFinite(audio.duration)) {
+        audio.currentTime = ratio * audio.duration;
+        fill.style.width = ratio * 100 + '%';
+      }
+    });
+  });
+
+  // 写法切换
+  document.querySelectorAll('.scard').forEach(function (card) {
+    var tabs = card.querySelectorAll('.tab');
+    var panes = card.querySelectorAll('.pane');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var i = t.getAttribute('data-i');
+        tabs.forEach(function (x) { x.classList.toggle('on', x === t); });
+        panes.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-i') === i); });
+        var playing = card.querySelector('.pl.on audio');
+        if (playing) {
+          playing.pause();
+          var wrap = playing.closest('.pl');
+          wrap.classList.remove('on');
+          wrap.querySelector('.pp').innerHTML =
+            '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        }
+      });
+    });
+  });
+
+  // 轻量入场（无 JS 时内容默认可见）
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+
+    document.querySelectorAll('.sec, .scard, .tcard, .panel').forEach(function (el) {
+      el.classList.add('rv');
+      io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
