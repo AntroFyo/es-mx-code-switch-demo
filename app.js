@@ -80,7 +80,7 @@
               ${item.zh ? `<p class="translation-zh"><strong>中文：</strong>${escapeHtml(item.zh)}</p>` : ""}
             </td>
             <td class="col-audio">
-              <audio class="audio-player" controls preload="metadata" src="${escapeHtml(item.audio)}"></audio>
+              <audio class="audio-player" controls preload="none" aria-label="${escapeHtml(item.title)} 试听音频" src="${escapeHtml(item.audio)}"></audio>
               ${item.duration ? `<div class="audio-dur">时长 ${escapeHtml(item.duration)}</div>` : ""}
             </td>
           </tr>
@@ -102,6 +102,12 @@
     `;
   }
 
+  function stopAllAudio() {
+    document.querySelectorAll("audio.audio-player").forEach((audio) => {
+      if (!audio.paused) audio.pause();
+    });
+  }
+
   function bindAllAudioPlayers() {
     const players = Array.from(document.querySelectorAll("audio.audio-player"));
     players.forEach((audio) => {
@@ -113,6 +119,15 @@
             other.pause();
           }
         });
+      };
+      audio.onerror = () => {
+        const cell = audio.closest(".col-audio");
+        if (cell && !cell.querySelector(".audio-error")) {
+          const tip = document.createElement("div");
+          tip.className = "audio-error";
+          tip.textContent = "音频加载失败，请刷新后重试";
+          cell.appendChild(tip);
+        }
       };
     });
   }
@@ -132,7 +147,7 @@
             : generalSamples.filter((s) => s.category === cat.id).length;
         const active = state.generalCategory === cat.id ? "active" : "";
         return `
-          <button type="button" class="filter-tab ${active}" data-cat="${escapeHtml(cat.id)}">
+          <button type="button" role="tab" aria-selected="${active ? "true" : "false"}" class="filter-tab ${active}" data-cat="${escapeHtml(cat.id)}">
             ${escapeHtml(cat.label)} (${cnt})
           </button>
         `;
@@ -153,6 +168,7 @@
       state.generalCategory === "all"
         ? generalSamples
         : generalSamples.filter((s) => s.category === state.generalCategory);
+    stopAllAudio();
     generalTableEl.innerHTML = renderTable(filtered);
     bindAllAudioPlayers();
   }
@@ -181,6 +197,32 @@
     });
   });
 
+  // Highlight the nav item of the section currently in view
+  (function initScrollSpy() {
+    const links = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+    const targets = links
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+    if (!links.length || !targets.length || !("IntersectionObserver" in window)) return;
+
+    const setActive = (id) => {
+      links.forEach((link) => {
+        link.classList.toggle("is-active", link.getAttribute("href") === "#" + id);
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(entry.target.id);
+        });
+      },
+      { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
+    );
+    targets.forEach((t) => observer.observe(t));
+    setActive(targets[0].id);
+  })();
+
   // Initial render
   applyDisplayFlags();
   if (autoTableEl) {
@@ -191,4 +233,13 @@
   }
   renderGeneralTabs();
   renderGeneralTable();
+
+  // Tables are rendered on the client, so a deep link (#rsi etc.) may land
+  // at the wrong offset before layout settles. Re-anchor once after render.
+  if (location.hash) {
+    const target = document.querySelector(location.hash);
+    if (target) {
+      requestAnimationFrame(() => target.scrollIntoView({ block: "start" }));
+    }
+  }
 })();
