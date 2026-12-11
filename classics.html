@@ -272,7 +272,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:#fff}
   <div class="links">
     <a href="index.html#norm">归一化</a><a href="index.html#listen">试听</a>
     <a href="index.html#rule">规则表</a><a href="index.html#data">评测</a>
-    <a href="classics.html">经典样例</a>
+    <a href="letters.html">字母</a><a href="classics.html">经典样例</a>
   </div>
 </div></nav>
 
@@ -721,6 +721,26 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:#fff}
         }
       });
     });
+  });
+
+
+  // 迷你播放（字母表）
+  var miniAudio = new Audio();
+  var minis = Array.prototype.slice.call(document.querySelectorAll('[data-play]'));
+  minis.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var src = b.getAttribute('data-play');
+      if (b.classList.contains('on')) {
+        miniAudio.pause(); b.classList.remove('on'); return;
+      }
+      minis.forEach(function (x) { x.classList.remove('on'); });
+      miniAudio.src = src;
+      miniAudio.play();
+      b.classList.add('on');
+    });
+  });
+  miniAudio.addEventListener('ended', function () {
+    minis.forEach(function (x) { x.classList.remove('on'); });
   });
 
   // 轻量入场（无 JS 时内容默认可见）

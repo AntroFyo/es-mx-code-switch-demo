@@ -227,7 +227,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:#fff}
     <a class="brand" href="index.html"><span class="dot"></span>es-MX · 西英混说</a>
     <div class="links">
       <a href="#norm">归一化</a><a href="#listen">试听</a><a href="#rule">规则表</a>
-      <a href="#data">评测</a><a href="classics.html">经典样例</a><a href="#repro">复现</a>
+      <a href="#data">评测</a><a href="letters.html">字母</a><a href="classics.html">经典样例</a><a href="#repro">复现</a>
     </div>
   </div>
 </nav>
@@ -571,7 +571,16 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:#fff}
 </section>
 
 <section class="sec">
-  <div class="sec-h"><span class="no">06</span><h2>换个考法：经典混说样例</h2></div>
+  <div class="sec-h"><span class="no">06</span><h2>字母怎么念：英语名还是西语名</h2></div>
+  <p class="lead">前面被点名最多的缩写（PLUS 89 条、JAC 60 条、COOLRAY 23 条），根子都在同一件事上：
+    同一串字母有两套字母名。英语 A 读 /eɪ/、H 读 /eɪtʃ/、W 读「double-u」；西语 A 读「a」、H 读「hache」、
+    W 读「doble uve」。模型在两套之间滑一下，缩写就变成另一个词——LED 会念成单词 led，JAC 会念成 hac。
+    我们把 26 个字母逐个拆开、8 组缩写各做两种写法，交给两只耳朵判读。</p>
+  <a class="cta" href="letters.html">看 26 个字母与 8 组缩写的两种读法 <span>→</span></a>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><span class="no">07</span><h2>换个考法：经典混说样例</h2></div>
   <p class="lead">业务文案之外，我们还拿 10 条 code-switching 研究里被引用最多的句子（Poplack 1980 的标题句、
     「Yo anduve in a state of shock」、parkear / vacunar la carpeta 这类借词）做了同一套合成，
     再交给两路互不通气的 ASR——<b>只懂西语的耳朵</b>和<b>只懂英语的耳朵</b>——分别判读。</p>
@@ -579,7 +588,7 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:#fff}
 </section>
 
 <section id="repro" class="sec">
-  <div class="sec-h"><span class="no">07</span><h2>怎么复现</h2></div>
+  <div class="sec-h"><span class="no">08</span><h2>怎么复现</h2></div>
   <p class="lead">页面里全部音频由同一接口实时合成，脚本在 <code>scripts/generate_demo.py</code>，凭证走环境变量，不落在仓库里。</p>
   <pre class="code"><code>export TTS_TOKEN_KEY=&lt;your-token&gt;
 
@@ -687,6 +696,26 @@ python scripts/generate_demo.py     --text "Chécate la GEELY MONJARO 2026: trae
         }
       });
     });
+  });
+
+
+  // 迷你播放（字母表）
+  var miniAudio = new Audio();
+  var minis = Array.prototype.slice.call(document.querySelectorAll('[data-play]'));
+  minis.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var src = b.getAttribute('data-play');
+      if (b.classList.contains('on')) {
+        miniAudio.pause(); b.classList.remove('on'); return;
+      }
+      minis.forEach(function (x) { x.classList.remove('on'); });
+      miniAudio.src = src;
+      miniAudio.play();
+      b.classList.add('on');
+    });
+  });
+  miniAudio.addEventListener('ended', function () {
+    minis.forEach(function (x) { x.classList.remove('on'); });
   });
 
   // 轻量入场（无 JS 时内容默认可见）

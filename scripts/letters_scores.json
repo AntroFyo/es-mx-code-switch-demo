@@ -1,0 +1,428 @@
+{
+ "rows": [
+  {
+   "name": "SUV",
+   "letters": [
+    "S",
+    "U",
+    "V"
+   ],
+   "note": "车型级别，业务里明确要求按英文字母读",
+   "en_f": {
+    "tr": "s u v",
+    "other": "es ubi",
+    "hit": [
+     "S",
+     "U",
+     "V"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "en_m": {
+    "tr": "s u v",
+    "other": "es u v",
+    "hit": [
+     "S",
+     "U",
+     "V"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "es_f": {
+    "tr": "s u mi v",
+    "other": "sm米位",
+    "hit": [
+     "S",
+     "U",
+     "V"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "es_m": {
+    "tr": "s u v",
+    "other": "ethel uwi",
+    "hit": [
+     "S",
+     "U",
+     "V"
+    ],
+    "n": 3,
+    "of": 3
+   }
+  },
+  {
+   "name": "HUD",
+   "letters": [
+    "H",
+    "U",
+    "D"
+   ],
+   "note": "抬头显示，配置名",
+   "en_f": {
+    "tr": "h u d",
+    "other": "achú di",
+    "hit": [
+     "H",
+     "U",
+     "D"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "en_m": {
+    "tr": "h u d",
+    "other": "a judy",
+    "hit": [
+     "H",
+     "U",
+     "D"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "es_f": {
+    "tr": "h u b",
+    "other": "i to be",
+    "hit": [
+     "H",
+     "U",
+     "·"
+    ],
+    "n": 2,
+    "of": 3
+   },
+   "es_m": {
+    "tr": "h u d",
+    "other": "a true day",
+    "hit": [
+     "H",
+     "U",
+     "D"
+    ],
+    "n": 3,
+    "of": 3
+   }
+  },
+  {
+   "name": "ABS",
+   "letters": [
+    "A",
+    "B",
+    "S"
+   ],
+   "note": "安全配置",
+   "en_f": {
+    "tr": "a b s",
+    "other": "a b es",
+    "hit": [
+     "A",
+     "B",
+     "S"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "en_m": {
+    "tr": "a bs",
+    "other": "a b es",
+    "hit": [
+     "A",
+     "·",
+     "·"
+    ],
+    "n": 1,
+    "of": 3
+   },
+   "es_f": {
+    "tr": "a b s",
+    "other": "a b c",
+    "hit": [
+     "A",
+     "B",
+     "S"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "es_m": {
+    "tr": "a b s",
+    "other": "a bit easy",
+    "hit": [
+     "A",
+     "B",
+     "S"
+    ],
+    "n": 3,
+    "of": 3
+   }
+  },
+  {
+   "name": "ESC",
+   "letters": [
+    "E",
+    "S",
+    "C"
+   ],
+   "note": "车身稳定，客户确认按英文字母",
+   "en_f": {
+    "tr": "yes see",
+    "other": "y así",
+    "hit": [
+     "·",
+     "·",
+     "C"
+    ],
+    "n": 1,
+    "of": 3
+   },
+   "en_m": {
+    "tr": "e s c",
+    "other": "y así",
+    "hit": [
+     "E",
+     "S",
+     "C"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "es_f": {
+    "tr": "it is a say",
+    "other": "it is a say",
+    "hit": [
+     "·",
+     "·",
+     "·"
+    ],
+    "n": 0,
+    "of": 3
+   },
+   "es_m": {
+    "tr": "e s c",
+    "other": "e a c c",
+    "hit": [
+     "E",
+     "S",
+     "C"
+    ],
+    "n": 3,
+    "of": 3
+   }
+  },
+  {
+   "name": "LED",
+   "letters": [
+    "L",
+    "E",
+    "D"
+   ],
+   "note": "灯组",
+   "en_f": {
+    "tr": "ellie v",
+    "other": "eli di",
+    "hit": [
+     "·",
+     "·",
+     "·"
+    ],
+    "n": 0,
+    "of": 3
+   },
+   "en_m": {
+    "tr": "led",
+    "other": "eli di",
+    "hit": [
+     "·",
+     "·",
+     "·"
+    ],
+    "n": 0,
+    "of": 3
+   },
+   "es_f": {
+    "tr": "l e d",
+    "other": "a lady",
+    "hit": [
+     "L",
+     "E",
+     "D"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "es_m": {
+    "tr": "l e d",
+    "other": "l e",
+    "hit": [
+     "L",
+     "E",
+     "D"
+    ],
+    "n": 3,
+    "of": 3
+   }
+  },
+  {
+   "name": "GWM",
+   "letters": [
+    "G",
+    "W",
+    "M"
+   ],
+   "note": "品牌，客户反馈按英文字母",
+   "en_f": {
+    "tr": "g w m",
+    "other": "g w m",
+    "hit": [
+     "G",
+     "W",
+     "M"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "en_m": {
+    "tr": "g w m",
+    "other": "g to you em",
+    "hit": [
+     "G",
+     "W",
+     "M"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "es_f": {
+    "tr": "g doble v m",
+    "other": "she don't play over me",
+    "hit": [
+     "G",
+     "W",
+     "M"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "es_m": {
+    "tr": "g doble v m",
+    "other": "he's",
+    "hit": [
+     "G",
+     "W",
+     "M"
+    ],
+    "n": 3,
+    "of": 3
+   }
+  },
+  {
+   "name": "JAC",
+   "letters": [
+    "J",
+    "A",
+    "C"
+   ],
+   "note": "品牌，最常被读成西语「hac」",
+   "en_f": {
+    "tr": "j a c",
+    "other": "j ac",
+    "hit": [
+     "J",
+     "A",
+     "C"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "en_m": {
+    "tr": "j a c",
+    "other": "jay sí",
+    "hit": [
+     "J",
+     "A",
+     "C"
+    ],
+    "n": 3,
+    "of": 3
+   },
+   "es_f": {
+    "tr": "j c",
+    "other": "kota say",
+    "hit": [
+     "J",
+     "·",
+     "C"
+    ],
+    "n": 2,
+    "of": 3
+   },
+   "es_m": {
+    "tr": "who the are they",
+    "other": "who the are they",
+    "hit": [
+     "·",
+     "·",
+     "·"
+    ],
+    "n": 0,
+    "of": 3
+   }
+  },
+  {
+   "name": "TM",
+   "letters": [
+    "T",
+    "M"
+   ],
+   "note": "车型后缀，业务约定按西语读",
+   "en_f": {
+    "tr": "d m",
+    "other": "ti en",
+    "hit": [
+     "·",
+     "M"
+    ],
+    "n": 1,
+    "of": 2
+   },
+   "en_m": {
+    "tr": "t m",
+    "other": "t m",
+    "hit": [
+     "T",
+     "M"
+    ],
+    "n": 2,
+    "of": 2
+   },
+   "es_f": {
+    "tr": "t m",
+    "other": "dare me",
+    "hit": [
+     "T",
+     "M"
+    ],
+    "n": 2,
+    "of": 2
+   },
+   "es_m": {
+    "tr": "day amy",
+    "other": "day amy",
+    "hit": [
+     "·",
+     "·"
+    ],
+    "n": 0,
+    "of": 2
+   }
+  }
+ ],
+ "summary": {
+  "en_ok": 4,
+  "es_ok": 4,
+  "total": 8
+ }
+}

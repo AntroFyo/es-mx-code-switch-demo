@@ -1,0 +1,672 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>字母 · 英语名 vs 西语名</title>
+<meta name="description" content="26 个字母的英语名与西语名对照，8 组缩写的两种读法，用 spa-ES / eng-US 两路 ASR 交叉判读。">
+<style>:root{
+  --ink:#0f1319;
+  --muted:#5c6675;
+  --faint:#8b95a3;
+  --bg:#fbfbfd;
+  --card:#ffffff;
+  --line:#e7eaf0;
+  --line-2:#eef0f5;
+  --accent:#3b5bfd;
+  --accent-2:#eef1ff;
+  --en:#a1540a;
+  --en-bg:#fdf0dc;
+  --ok:#0f766e;
+  --ok-bg:#e6f6f2;
+  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+code{font-family:var(--mono);font-size:.92em}
+a{color:inherit;text-decoration:none}
+
+/* ---------------- nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(251,251,253,.82);backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line)}
+.navin{max-width:1040px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:13px;font-weight:650;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-2)}
+.links{display:flex;gap:22px;font-size:13px;color:var(--muted)}
+.links a:hover{color:var(--ink)}
+
+/* ---------------- hero */
+.hero{position:relative;background:
+  radial-gradient(900px 380px at 18% -10%,rgba(59,91,253,.20),transparent 70%),
+  radial-gradient(700px 320px at 92% 0%,rgba(15,118,110,.14),transparent 72%),
+  linear-gradient(180deg,#0b0f16,#111722 62%,#151c27);
+  color:#eef1f7;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:0;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
+                   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+  background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 78%)}
+.heroin{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:76px 24px 60px}
+.kicker{margin:0 0 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c9}
+.hero h1{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.22;font-weight:700;letter-spacing:-.015em}
+.lede{margin:22px 0 0;max-width:760px;font-size:15.5px;line-height:1.85;color:#c2cbdb}
+.lede b{color:#fff;font-weight:600}
+.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:44px;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
+.stats>div{flex:1 1 150px;padding-right:22px}
+.stats b{display:block;font-size:26px;line-height:1.2;font-weight:680;color:#fff;font-variant-numeric:tabular-nums}
+.stats span{font-size:12px;color:#93a1b8}
+
+/* ---------------- section shell */
+.sec{max-width:1040px;margin:0 auto;padding:74px 24px 8px}
+.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.no{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;
+  border:1px solid #d5ddff;background:#f3f5ff;border-radius:6px;padding:2px 7px}
+.sec h2{margin:0;font-size:23px;letter-spacing:-.01em;font-weight:660}
+h3.sub-h{margin:38px 0 6px;font-size:17px;font-weight:640}
+.lead{margin:0 0 22px;max-width:820px;color:var(--muted);font-size:14.5px;line-height:1.85}
+.lead b{color:var(--ink)}
+.foot-note{margin:16px 0 0;font-size:13px;color:var(--faint);line-height:1.8}
+.foot-note code{color:var(--muted)}
+
+/* ---------------- 01 grid */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cell{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.cell h3{margin:0 0 10px;font-size:14px;font-weight:650}
+.cell p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px}
+.cell code{background:#f4f6fa;border:1px solid var(--line-2);border-radius:5px;padding:1px 6px;font-size:11.5px;color:#2b3545}
+.cell .sub{margin-top:10px;color:var(--muted);font-size:12.5px;line-height:1.7;display:block}
+
+/* ---------------- 02 归一化 */
+.nwrap{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.nrow{display:grid;grid-template-columns:52px 1fr;gap:0;padding:16px 20px;border-top:1px solid var(--line-2)}
+.nrow:first-child{border-top:0}
+.nidx{font-family:var(--mono);font-size:11px;color:#b4bcca;padding-top:3px}
+.ntxt p{margin:0}
+.src{font-size:13.5px;color:var(--ink)}
+.norm{margin-top:8px !important;font-size:13.5px;line-height:1.9;color:#243042;background:#f8fafd;
+  border:1px solid var(--line-2);border-radius:8px;padding:10px 12px}
+.norm ins{background:var(--ok-bg);color:var(--ok);text-decoration:none;border-radius:3px;padding:1px 3px;font-weight:600}
+.norm del{background:#f2f4f7;color:#9aa4b2;text-decoration:line-through;border-radius:3px;padding:1px 3px}
+.ins-k{color:var(--ok);font-weight:600}
+.del-k{color:#9aa4b2;text-decoration:line-through}
+
+/* ---------------- 03 试听 */
+.scards{display:grid;gap:16px}
+.scard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;
+  box-shadow:0 1px 2px rgba(15,19,25,.03)}
+.scard header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.tag{font-size:11.5px;color:var(--accent);background:var(--accent-2);border-radius:20px;padding:2px 10px}
+.sid{font-family:var(--mono);font-size:11px;color:#b7bfcc}
+.es{margin:0 0 14px;font-size:16px;line-height:1.8;letter-spacing:.002em}
+.en{font-style:normal;background:var(--en-bg);color:var(--en);border-radius:4px;padding:1px 5px;font-weight:600}
+.tabs{display:flex;gap:6px;margin-bottom:2px;flex-wrap:wrap}
+.tab{font:inherit;font-size:12.5px;color:var(--muted);background:#f6f8fb;border:1px solid var(--line);
+  border-radius:8px 8px 0 0;padding:6px 13px;cursor:pointer;transition:.15s}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--card);color:var(--ink);font-weight:600;border-bottom-color:var(--card);position:relative;top:1px}
+.pane{display:none;border-top:1px solid var(--line);padding-top:14px}
+.pane.on{display:block}
+.var{margin:0 0 12px;font-size:12.5px;line-height:1.9;color:#39445a;background:#f8fafd;border-radius:8px;padding:9px 12px;
+  word-break:break-word}
+.note{margin:14px 0 0;font-size:12.5px;color:var(--faint);line-height:1.75;border-top:1px dashed var(--line);
+  padding-top:11px}
+
+/* players */
+.pls{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:8px}
+.pl{display:flex;align-items:center;gap:11px;min-width:0;background:#f9fafc;border:1px solid var(--line-2);border-radius:10px;padding:7px 12px 7px 7px}
+.pp{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;
+  display:grid;place-items:center;transition:.15s}
+.pp svg{width:15px;height:15px;fill:currentColor;margin-left:1px}
+.pp:hover{background:var(--accent)}
+.pl.on .pp{background:var(--accent)}
+.bar{flex:1;height:4px;background:#e3e7ef;border-radius:3px;overflow:hidden;cursor:pointer}
+.bar span{display:block;height:100%;width:0;background:var(--accent);border-radius:3px}
+.tm{font-family:var(--mono);font-size:11px;color:var(--faint);min-width:34px;text-align:right}
+.vo{font-size:11px;color:#98a2b3;background:#eef1f6;border-radius:4px;padding:1px 7px}
+
+/* token cards */
+.tcard .pls{grid-template-columns:1fr}
+.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 15px}
+.term{font-size:15px;font-weight:650;letter-spacing:.01em}
+.arrow{font-size:11px;color:#c3cad6;line-height:1.2;margin:1px 0 2px}
+.reading code{display:inline-block;background:#f4f6fa;border:1px solid var(--line-2);border-radius:5px;
+  padding:2px 7px;font-size:10.5px;line-height:1.7;color:#2b3545;word-break:break-word}
+.kind{font-size:11px;color:var(--faint);margin:6px 0 10px}
+
+/* ---------------- 04 规则表 */
+.tablewrap{border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:var(--card)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);
+  background:#f7f9fc;padding:10px 16px;border-bottom:1px solid var(--line)}
+td{padding:9px 16px;border-top:1px solid var(--line-2);vertical-align:top}
+td code{background:#f6f8fb;border-radius:4px;padding:1px 5px;font-size:12px;word-break:break-word}
+.chip{font-size:11px;border-radius:20px;padding:1px 9px;white-space:nowrap}
+.k1{background:#eef1ff;color:#3550d6}
+.k2{background:#eef7f4;color:#0f766e}
+.k3{background:#fdf2e6;color:#a1540a}
+.callout{margin:18px 0 0;background:#f7f9fd;border:1px solid var(--line);border-left:3px solid var(--accent);
+  border-radius:10px;padding:14px 18px;font-size:13.5px;color:#2d3748}
+.callout>b{display:block;margin-bottom:4px;font-size:13px}
+.callout li b{display:inline;font-weight:650;color:var(--ink)}
+.callout p{margin:0;color:var(--muted);line-height:1.8}
+.callout.r{border-left-color:#c2410c;background:#fdf8f4}
+.callout ul{margin:6px 0 0;padding-left:18px;color:var(--muted);line-height:1.9}
+.callout li{margin:2px 0}
+
+/* ---------------- 05 数据 */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel h3{margin:0 0 14px;font-size:14px;font-weight:650}
+.panel-note{margin:14px 0 0;font-size:12.5px;color:var(--faint);line-height:1.75}
+.srows{display:grid;gap:12px}
+.srow{display:grid;grid-template-columns:186px 1fr 92px;align-items:center;gap:14px;font-size:12.5px}
+.sl b{font-family:var(--mono);color:var(--ink);margin-right:6px}
+.sl{color:var(--muted)}
+.track{height:8px;background:#eef1f6;border-radius:5px;overflow:hidden}
+.track i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#4b6bff,#2f4bd8)}
+.sv{text-align:right;font-variant-numeric:tabular-nums;color:var(--faint)}
+.sv b{color:var(--ink);font-size:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.hot{display:grid;gap:9px}
+.hrow{display:grid;grid-template-columns:130px 1fr 52px;align-items:center;gap:10px;font-size:12.5px}
+.hn{color:#33405a}
+.hbar{height:6px;background:#eef1f6;border-radius:4px;overflow:hidden}
+.hbar i{display:block;height:100%;background:linear-gradient(90deg,#f0a15c,#d97706);border-radius:4px}
+.hv{text-align:right;color:var(--faint);font-variant-numeric:tabular-nums}
+table.voice td,.voice th{padding:7px 12px;text-align:center}
+table.voice td:first-child,table.voice th:first-child{text-align:left}
+table.voice{font-variant-numeric:tabular-nums}
+
+.cta{display:inline-flex;align-items:center;gap:8px;margin:2px 0 6px;padding:11px 20px;
+  background:var(--ink);color:#fff;border-radius:10px;font-size:13.5px;font-weight:600;transition:.18s}
+.cta:hover{background:var(--accent)}
+.cta span{transition:.18s}
+.cta:hover span{transform:translateX(3px)}
+
+/* ---------------- 06 code */
+pre.code{margin:0 0 4px;background:#0f1523;color:#dbe3f2;border-radius:12px;padding:16px 18px;overflow:auto;
+  font-size:12.5px;line-height:1.85}
+pre.code code{font-family:var(--mono);white-space:pre-wrap;word-break:break-word}
+
+.rv{opacity:0;transform:translateY(10px)}
+.rv.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
+
+/* ---------------- footer */
+footer{margin-top:64px;border-top:1px solid var(--line);background:#fff}
+.fin{max-width:1040px;margin:0 auto;padding:28px 24px 44px;font-size:12.5px;color:var(--muted);line-height:1.85}
+.fin p{margin:0}
+.fin .muted{color:var(--faint)}
+
+@media (max-width:900px){
+  .grid4{grid-template-columns:1fr 1fr}
+  .two{grid-template-columns:1fr}
+  .srow{grid-template-columns:1fr;gap:6px}
+  .sv{text-align:left}
+}
+@media (max-width:620px){
+  .links{display:none}
+  .stats>div{flex:1 1 44%;padding-bottom:14px}
+  .hero h1{font-size:28px}
+  .es{font-size:15px}
+  .grid4{grid-template-columns:1fr}
+  .heroin{padding:52px 20px 40px}
+  .sec{padding:52px 20px 8px}
+  .nrow{grid-template-columns:1fr;gap:6px}
+  .nidx{display:none}
+}
+
+.hero.small .heroin{padding:64px 24px 48px}
+.hero.small h1{font-size:clamp(26px,3.6vw,38px)}
+.lt{width:100%;border-collapse:collapse;font-size:13px}
+.lt th:first-child{width:52px}
+.lt th{position:sticky;top:0;background:#fbfcfe;color:var(--faint);font-size:11px;letter-spacing:.05em;
+  padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;z-index:2}
+.lt td{padding:7px 10px;border-top:1px solid var(--line-2);vertical-align:middle}
+.lt tr:hover td{background:#fafbff}
+.lt .key{font-family:var(--mono);font-weight:650;font-size:13.5px;color:var(--ink);width:38px}
+.lt .ph{font-family:var(--mono);font-size:11.5px;color:#5b6577}
+.lt .nm{font-size:13.5px;color:var(--ink)}
+.lt .cn{font-size:11.5px;color:var(--faint);margin-left:6px}
+.lt tr.diff .nm{color:#a1540a}
+.lt tr.diff .key:after{content:"≠";color:#d97706;font-size:10px;margin-left:3px;vertical-align:top}
+.mini{border:1px solid var(--line);background:#fff;border-radius:7px;width:26px;height:26px;
+  display:inline-flex;align-items:center;justify-content:center;cursor:pointer;margin-right:6px;
+  color:#475569;font-size:11px;transition:.15s}
+.mini:hover{border-color:#c7d2fe;color:var(--accent)}
+.mini.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.mini svg{width:9px;height:9px;fill:currentColor}
+.ab{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.col{background:#fbfcfe;border:1px solid var(--line-2);border-radius:10px;padding:12px 13px}
+.col.es{background:#fffdf8;border-color:#f0e6d6}
+.col .ch{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--faint);letter-spacing:.05em;margin-bottom:5px}
+.col .ph{font-family:var(--mono);font-size:11.5px;color:#334155;line-height:1.7;word-break:break-word;margin-bottom:8px}
+.col .row{display:flex;align-items:center;gap:8px;margin:3px 0}
+.col .vo{font-size:11px;color:var(--faint);width:22px}
+.dots{font-family:var(--mono);font-size:13px;letter-spacing:2px;line-height:1}
+.dots i{font-style:normal;color:#cbd5e1}
+.dots b{font-weight:400;color:#0f766e}
+.dots b.miss{color:#d4dae5}
+.col .tr{margin-top:7px;font-size:11.5px;line-height:1.7;color:#4a5568;word-break:break-word}
+.col .tr .lab{color:#94a3b8}
+.lcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:14px}
+.lcard header{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+.lcard .tag{font-family:var(--mono)}
+.lcard .src{font-size:11.5px;color:var(--faint)}
+.lcard .vd{font-size:11px;border-radius:20px;padding:1px 8px;margin-left:auto}
+.v-ok{background:#e6f6f2;color:#0f766e}.v-half{background:#fdf2e6;color:#a1540a}.v-bad{background:#fdeaea;color:#b42318}
+.method{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.mcard h3{margin:0 0 8px;font-size:13.5px;font-weight:650}
+.mcard p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.8}
+.mcard .em{color:var(--ink);font-weight:600}
+.findings{display:grid;gap:12px}
+.finding{display:grid;grid-template-columns:26px 1fr;gap:10px;background:var(--card);border:1px solid var(--line);
+  border-radius:12px;padding:14px 16px}
+.finding .i{font-family:var(--mono);font-size:12px;color:var(--accent)}
+.finding p{margin:0;font-size:13.5px;color:#2d3748;line-height:1.85}
+.finding b{color:var(--ink)}
+.note{font-size:12px;color:var(--faint);line-height:1.85;margin-top:10px}
+@media(max-width:820px){.method{grid-template-columns:1fr}.ab{grid-template-columns:1fr}
+  .lt .hide-sm{display:none}.lt .ph{font-size:10.5px}}
+</style>
+</head>
+<body>
+
+<nav class="nav"><div class="navin">
+  <a class="brand" href="index.html"><span class="dot"></span>es-MX · 西英混说</a>
+  <div class="links">
+    <a href="index.html#norm">归一化</a><a href="index.html#listen">试听</a>
+    <a href="index.html#rule">规则表</a><a href="index.html#data">评测</a>
+    <a href="letters.html">字母</a><a href="classics.html">经典样例</a>
+  </div>
+</div></nav>
+
+<header class="hero small"><div class="heroin">
+  <p class="kicker">Letter names · English vs Spanish</p>
+  <h1>同一个 SUV，<br>是「es-ju-vi」还是「ese-u-uve」？</h1>
+  <p class="lede">墨西哥口播里最常翻车的地方不是整句混说，而是<b>缩写怎么念</b>。同一个字母串有两套字母名：
+    英语 A 读 /eɪ/、H 读 /eɪtʃ/、W 读「double-u」；西语 A 读「a」、H 读「hache」、W 读「doble uve」。
+    模型只要在两套之间滑一下，缩写就变成另一个词——LED 会念成单词 led，JAC 会念成 hac。</p>
+  <div class="stats">
+    <div><b>26</b><span>字母 × 两套读法</span></div>
+    <div><b>8</b><span>缩写 × 两种写法</span></div>
+    <div><b>4/8</b><span>英语写法 · 男女都读全</span></div>
+    <div><b>4/8</b><span>西语写法 · 男女都读全</span></div>
+  </div>
+</div></header>
+
+<main>
+
+<section class="sec">
+  <div class="sec-h"><span class="no">01</span><h2>26 个字母，两套名字</h2></div>
+  <p class="lead">左边是字母本身，中间是中文近似 + 实际送进模型的音素（英语）或写法（西语）。
+    <b>带 ≠ 的 12 个字母是两套体系分歧最大的</b>：元音 A/E/I/O/U 在英语里是双元音、在西语里是单元音；
+    H、J、W、Y、Z 则是完全不同的词。点小三角逐个听。</p>
+  <div class="tcard" style="padding:0;overflow:hidden">
+    <table class="lt">
+      <thead><tr><th>字母</th><th>英语字母名</th><th>西语字母名</th>
+        <th class="hide-sm">听英语</th><th class="hide-sm">听西语</th></tr></thead>
+      <tbody><tr class='diff'><td class='key'>A</td><td><span class='nm'>诶</span><div class='ph'>[EY1]</div></td><td><span class='nm'>a</span><span class='cn'>阿</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_A_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_A_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>B</td><td><span class='nm'>必</span><div class='ph'>[B][IY1]</div></td><td><span class='nm'>bé</span><span class='cn'>贝</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_B_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_B_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>C</td><td><span class='nm'>西</span><div class='ph'>[S][IY1]</div></td><td><span class='nm'>cé</span><span class='cn'>塞</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_C_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_C_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>D</td><td><span class='nm'>迪</span><div class='ph'>[D][IY1]</div></td><td><span class='nm'>dé</span><span class='cn'>德</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_D_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_D_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr class='diff'><td class='key'>E</td><td><span class='nm'>伊</span><div class='ph'>[IY1]</div></td><td><span class='nm'>é</span><span class='cn'>埃</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_E_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_E_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>F</td><td><span class='nm'>艾弗</span><div class='ph'>[EH1][F]</div></td><td><span class='nm'>éfe</span><span class='cn'>埃费</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_F_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_F_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>G</td><td><span class='nm'>吉</span><div class='ph'>[JH][IY1]</div></td><td><span class='nm'>gé</span><span class='cn'>赫</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_G_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_G_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr class='diff'><td class='key'>H</td><td><span class='nm'>艾奇</span><div class='ph'>[AE1][CH]</div></td><td><span class='nm'>háche</span><span class='cn'>阿切</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_H_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_H_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr class='diff'><td class='key'>I</td><td><span class='nm'>艾</span><div class='ph'>[AY1]</div></td><td><span class='nm'>í</span><span class='cn'>伊</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_I_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_I_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr class='diff'><td class='key'>J</td><td><span class='nm'>杰</span><div class='ph'>[JH][EY1]</div></td><td><span class='nm'>jóta</span><span class='cn'>霍塔</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_J_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_J_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>K</td><td><span class='nm'>凯</span><div class='ph'>[K][EY1]</div></td><td><span class='nm'>ka</span><span class='cn'>卡</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_K_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_K_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>L</td><td><span class='nm'>艾尔</span><div class='ph'>[EH1][L]</div></td><td><span class='nm'>éle</span><span class='cn'>埃莱</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_L_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_L_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>M</td><td><span class='nm'>艾姆</span><div class='ph'>[EH1][M]</div></td><td><span class='nm'>éme</span><span class='cn'>埃梅</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_M_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_M_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>N</td><td><span class='nm'>恩</span><div class='ph'>[EH1][N]</div></td><td><span class='nm'>éne</span><span class='cn'>埃内</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_N_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_N_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr class='diff'><td class='key'>O</td><td><span class='nm'>欧</span><div class='ph'>[OW1]</div></td><td><span class='nm'>o</span><span class='cn'>奥</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_O_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_O_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>P</td><td><span class='nm'>皮</span><div class='ph'>[P][IY1]</div></td><td><span class='nm'>pé</span><span class='cn'>佩</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_P_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_P_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr class='diff'><td class='key'>Q</td><td><span class='nm'>丘</span><div class='ph'>[K][Y][UW1]</div></td><td><span class='nm'>cú</span><span class='cn'>库</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_Q_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_Q_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr class='diff'><td class='key'>R</td><td><span class='nm'>阿</span><div class='ph'>[AA1][R]</div></td><td><span class='nm'>érre</span><span class='cn'>埃雷</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_R_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_R_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>S</td><td><span class='nm'>艾斯</span><div class='ph'>[EH1][S]</div></td><td><span class='nm'>ése</span><span class='cn'>埃塞</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_S_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_S_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>T</td><td><span class='nm'>提</span><div class='ph'>[T][IY1]</div></td><td><span class='nm'>té</span><span class='cn'>特</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_T_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_T_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr class='diff'><td class='key'>U</td><td><span class='nm'>优</span><div class='ph'>[Y][UW1]</div></td><td><span class='nm'>ú</span><span class='cn'>乌</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_U_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_U_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>V</td><td><span class='nm'>维</span><div class='ph'>[V][IY1]</div></td><td><span class='nm'>úve</span><span class='cn'>乌韦</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_V_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_V_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr class='diff'><td class='key'>W</td><td><span class='nm'>达布留</span><div class='ph'>[D][AH1][B][AH0][L][Y][UW0]</div></td><td><span class='nm'>dóble úve</span><span class='cn'>多布莱·乌韦</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_W_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_W_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr><td class='key'>X</td><td><span class='nm'>艾克斯</span><div class='ph'>[EH1][K][S]</div></td><td><span class='nm'>équis</span><span class='cn'>埃基斯</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_X_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_X_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr class='diff'><td class='key'>Y</td><td><span class='nm'>歪</span><div class='ph'>[W][AY1]</div></td><td><span class='nm'>i griega</span><span class='cn'>伊·格列加</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_Y_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_Y_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr><tr class='diff'><td class='key'>Z</td><td><span class='nm'>兹</span><div class='ph'>[Z][IY1]</div></td><td><span class='nm'>zeta</span><span class='cn'>塞塔</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_Z_en.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>英</span></td><td class='hide-sm' style='white-space:nowrap'><button class='mini' data-play='audio_letters/L_Z_es.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><span class='cn'>西</span></td></tr></tbody>
+    </table>
+  </div>
+  <p class="note">音素用 ARPAbet 写法，直接喂给合成接口；西语一列给的是带重音的字母名写法（bé / éfe / háche / jóta …），
+    重音位置按墨西哥习惯标。表中「中文近似」只帮助阅读，不参与合成。</p>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><span class="no">02</span><h2>8 组缩写：两种写法各合成一遍</h2></div>
+  <p class="lead">每组同一串字母合成两条：一条按英语字母名顺着念，一条按西语字母名念，男女声各一版，共 32 条。
+    每栏下面的圆点是<b>字母覆盖度</b>——对应语种的 ASR 有没有把每个字母名依次听出来（● 听到 / ○ 丢了）。</p>
+  <article class='lcard'>
+  <header><span class='tag'>SUV</span>
+    <span class='src'>车型级别，业务里明确要求按英文字母读</span></header>
+  <div class='ab'><div class='col '>
+  <div class='ch'>英语写法 · 逐字母英语名<span class='vd v-ok'>男女都读全</span></div>
+  <div class='ph'>[EH1][S] [Y][UW1] [V][IY1]</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_SUV_en_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_SUV_en_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='tr'><span class='lab'>女 · 英语耳朵</span> s u v</div>
+  <div class='tr'><span class='lab'>男 · 英语耳朵</span> s u v</div>
+</div><div class='col es'>
+  <div class='ch'>西语写法 · 逐字母西语名<span class='vd v-ok'>男女都读全</span></div>
+  <div class='ph'>ése · ú · úve</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_SUV_es_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_SUV_es_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='tr'><span class='lab'>女 · 西语耳朵</span> s u mi v</div>
+  <div class='tr'><span class='lab'>男 · 西语耳朵</span> s u v</div>
+</div></div>
+</article><article class='lcard'>
+  <header><span class='tag'>HUD</span>
+    <span class='src'>抬头显示，配置名</span></header>
+  <div class='ab'><div class='col '>
+  <div class='ch'>英语写法 · 逐字母英语名<span class='vd v-ok'>男女都读全</span></div>
+  <div class='ph'>[AE1][CH] [Y][UW1] [D][IY1]</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_HUD_en_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_HUD_en_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='tr'><span class='lab'>女 · 英语耳朵</span> h u d</div>
+  <div class='tr'><span class='lab'>男 · 英语耳朵</span> h u d</div>
+</div><div class='col es'>
+  <div class='ch'>西语写法 · 逐字母西语名<span class='vd v-half'>一处没读全</span></div>
+  <div class='ph'>háche · ú · dé</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_HUD_es_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='miss'>○</b></span><span class='cn'>2/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_HUD_es_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='tr'><span class='lab'>女 · 西语耳朵</span> h u b</div>
+  <div class='tr'><span class='lab'>男 · 西语耳朵</span> h u d</div>
+</div></div>
+</article><article class='lcard'>
+  <header><span class='tag'>ABS</span>
+    <span class='src'>安全配置</span></header>
+  <div class='ab'><div class='col '>
+  <div class='ch'>英语写法 · 逐字母英语名<span class='vd v-half'>一处没读全</span></div>
+  <div class='ph'>[EY1] [B][IY1] [EH1][S]</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_ABS_en_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_ABS_en_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='miss'>○</b><b class='miss'>○</b></span><span class='cn'>1/3</span></div>
+  <div class='tr'><span class='lab'>女 · 英语耳朵</span> a b s</div>
+  <div class='tr'><span class='lab'>男 · 英语耳朵</span> a bs</div>
+</div><div class='col es'>
+  <div class='ch'>西语写法 · 逐字母西语名<span class='vd v-ok'>男女都读全</span></div>
+  <div class='ph'>a · bé · ése</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_ABS_es_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_ABS_es_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='tr'><span class='lab'>女 · 西语耳朵</span> a b s</div>
+  <div class='tr'><span class='lab'>男 · 西语耳朵</span> a b s</div>
+</div></div>
+</article><article class='lcard'>
+  <header><span class='tag'>ESC</span>
+    <span class='src'>车身稳定，客户确认按英文字母</span></header>
+  <div class='ab'><div class='col '>
+  <div class='ch'>英语写法 · 逐字母英语名<span class='vd v-half'>一处没读全</span></div>
+  <div class='ph'>[IY1] [EH1][S] [S][IY1]</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_ESC_en_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='miss'>○</b><b class='miss'>○</b><b class='ok'>●</b></span><span class='cn'>1/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_ESC_en_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='tr'><span class='lab'>女 · 英语耳朵</span> yes see</div>
+  <div class='tr'><span class='lab'>男 · 英语耳朵</span> e s c</div>
+</div><div class='col es'>
+  <div class='ch'>西语写法 · 逐字母西语名<span class='vd v-half'>一处没读全</span></div>
+  <div class='ph'>é · ése · cé</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_ESC_es_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='miss'>○</b><b class='miss'>○</b><b class='miss'>○</b></span><span class='cn'>0/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_ESC_es_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='tr'><span class='lab'>女 · 西语耳朵</span> it is a say</div>
+  <div class='tr'><span class='lab'>男 · 西语耳朵</span> e s c</div>
+</div></div>
+</article><article class='lcard'>
+  <header><span class='tag'>LED</span>
+    <span class='src'>灯组</span></header>
+  <div class='ab'><div class='col '>
+  <div class='ch'>英语写法 · 逐字母英语名<span class='vd v-bad'>两处都没读全</span></div>
+  <div class='ph'>[EH1][L] [IY1] [D][IY1]</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_LED_en_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='miss'>○</b><b class='miss'>○</b><b class='miss'>○</b></span><span class='cn'>0/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_LED_en_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='miss'>○</b><b class='miss'>○</b><b class='miss'>○</b></span><span class='cn'>0/3</span></div>
+  <div class='tr'><span class='lab'>女 · 英语耳朵</span> ellie v</div>
+  <div class='tr'><span class='lab'>男 · 英语耳朵</span> led</div>
+</div><div class='col es'>
+  <div class='ch'>西语写法 · 逐字母西语名<span class='vd v-ok'>男女都读全</span></div>
+  <div class='ph'>éle · é · dé</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_LED_es_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_LED_es_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='tr'><span class='lab'>女 · 西语耳朵</span> l e d</div>
+  <div class='tr'><span class='lab'>男 · 西语耳朵</span> l e d</div>
+</div></div>
+</article><article class='lcard'>
+  <header><span class='tag'>GWM</span>
+    <span class='src'>品牌，客户反馈按英文字母</span></header>
+  <div class='ab'><div class='col '>
+  <div class='ch'>英语写法 · 逐字母英语名<span class='vd v-ok'>男女都读全</span></div>
+  <div class='ph'>[JH][IY1] [D][AH1][B][AH0][L][Y][UW0] [EH1][M]</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_GWM_en_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_GWM_en_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='tr'><span class='lab'>女 · 英语耳朵</span> g w m</div>
+  <div class='tr'><span class='lab'>男 · 英语耳朵</span> g w m</div>
+</div><div class='col es'>
+  <div class='ch'>西语写法 · 逐字母西语名<span class='vd v-ok'>男女都读全</span></div>
+  <div class='ph'>gé · dóble úve · éme</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_GWM_es_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_GWM_es_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='tr'><span class='lab'>女 · 西语耳朵</span> g doble v m</div>
+  <div class='tr'><span class='lab'>男 · 西语耳朵</span> g doble v m</div>
+</div></div>
+</article><article class='lcard'>
+  <header><span class='tag'>JAC</span>
+    <span class='src'>品牌，最常被读成西语「hac」</span></header>
+  <div class='ab'><div class='col '>
+  <div class='ch'>英语写法 · 逐字母英语名<span class='vd v-ok'>男女都读全</span></div>
+  <div class='ph'>[JH][EY1] [EY1] [S][IY1]</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_JAC_en_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_JAC_en_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>3/3</span></div>
+  <div class='tr'><span class='lab'>女 · 英语耳朵</span> j a c</div>
+  <div class='tr'><span class='lab'>男 · 英语耳朵</span> j a c</div>
+</div><div class='col es'>
+  <div class='ch'>西语写法 · 逐字母西语名<span class='vd v-bad'>两处都没读全</span></div>
+  <div class='ph'>jóta · a · cé</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_JAC_es_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='miss'>○</b><b class='ok'>●</b></span><span class='cn'>2/3</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_JAC_es_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='miss'>○</b><b class='miss'>○</b><b class='miss'>○</b></span><span class='cn'>0/3</span></div>
+  <div class='tr'><span class='lab'>女 · 西语耳朵</span> j c</div>
+  <div class='tr'><span class='lab'>男 · 西语耳朵</span> who the are they</div>
+</div></div>
+</article><article class='lcard'>
+  <header><span class='tag'>TM</span>
+    <span class='src'>车型后缀，业务约定按西语读</span></header>
+  <div class='ab'><div class='col '>
+  <div class='ch'>英语写法 · 逐字母英语名<span class='vd v-half'>一处没读全</span></div>
+  <div class='ph'>[T][IY1] [EH1][M]</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_TM_en_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='miss'>○</b><b class='ok'>●</b></span><span class='cn'>1/2</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_TM_en_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>2/2</span></div>
+  <div class='tr'><span class='lab'>女 · 英语耳朵</span> d m</div>
+  <div class='tr'><span class='lab'>男 · 英语耳朵</span> t m</div>
+</div><div class='col es'>
+  <div class='ch'>西语写法 · 逐字母西语名<span class='vd v-half'>一处没读全</span></div>
+  <div class='ph'>té · éme</div>
+  <div class='row'><span class='vo'>女</span><button class='mini' data-play='audio_letters/A_TM_es_f.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='ok'>●</b><b class='ok'>●</b></span><span class='cn'>2/2</span></div>
+  <div class='row'><span class='vo'>男</span><button class='mini' data-play='audio_letters/A_TM_es_m.mp3' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button>
+    <span class='dots'><b class='miss'>○</b><b class='miss'>○</b></span><span class='cn'>0/2</span></div>
+  <div class='tr'><span class='lab'>女 · 西语耳朵</span> t m</div>
+  <div class='tr'><span class='lab'>男 · 西语耳朵</span> day amy</div>
+</div></div>
+</article>
+  <p class="note">覆盖度只看「字母名有没有按顺序出现」，不判断音色、重音、连读是否地道；
+    也就是说 ○ 一定是问题，● 只说明这一层没问题。</p>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><span class="no">03</span><h2>四个发现</h2></div>
+  <div class="findings">
+    <div class="finding"><div class="i">01</div><p><b>LED 的英语读法最危险。</b>
+      女声被英语耳朵听成 <code>ellie v</code>，男声更直接——整串被当成单词 <code>led</code> 念了出来，三个字母一个没剩。
+      换成西语写法 <code>éle é dé</code> 反而 3/3。原因是 L-E-D 连读时重音落在第一个字母，后面的 D 被词法吞掉了。</p></div>
+    <div class="finding"><div class="i">02</div><p><b>W 是唯一稳的西语标记。</b>
+      <code>GWM</code> 的西语写法在两只耳朵里都留下 <code>g doble v m</code>——「doble uve」是全表最不容易被同化的字母名。
+      反过来，英语写法 <code>double-u</code> 也被干净地记成 <code>g w m</code>，两条都通。</p></div>
+    <div class="finding"><div class="i">03</div><p><b>JAC 必须按英语读。</b>
+      英语写法 <code>j a c</code> 男女都是 3/3；西语写法男声直接崩成 <code>who the are they</code>，
+      女声也只剩 <code>j c</code>（jota 的「jo」被当成 who）。品牌名一旦按西语念，识别端基本接不住。</p></div>
+    <div class="finding"><div class="i">04</div><p><b>H 的英语名容易被念错，但能修。</b>
+      第一版把 H 写成 <code>[EY][CH]</code>（听起来像「ay-ch」），HUD 直接被听成 <code>hope</code>；
+      改成正确的 <code>[AE][CH]</code> 后 <code>h u d</code> 3/3。这类错误不是模型不会，是音素写错了——也正是这套页面要抓的东西。</p></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec-h"><span class="no">04</span><h2>怎么判的</h2></div>
+  <div class="method">
+    <div class="mcard"><h3>两条读法</h3><p>英语一列全部写成 <span class="em">ARPAbet 音素</span>（如 S = [EH1][S]、U = [Y][UW1]），
+      西语一列写成带重音的字母名（ése / ú / úve）。同一句话、同一个音色，只改这一段。</p></div>
+    <div class="mcard"><h3>两只耳朵</h3><p>每条音频跑两遍 ASR：<span class="em">spa-ES</span> 与 <span class="em">eng-US</span>，
+      各自独立解码、互不校正。判定时只取<b>对应语种</b>那一路：英语写法看英语耳朵，西语写法看西语耳朵。</p></div>
+    <div class="mcard"><h3>字母覆盖度</h3><p>在转写里按顺序找每个字母的别名（英语 <span class="em">s / es</span>，西语 <span class="em">ese</span>、
+      W 认 <span class="em">doble u / doble v</span>），命中一个记 ●。男女两版都满格才算这一种写法通过。</p></div>
+  </div>
+  <p class="note">为什么不用相似度：两种读法最后都会被 ASR 归一成同一串字母（<code>ése ú úve</code> 和 <code>es ju vi</code>
+    都写成 <code>s u v</code>），字符相似度分不开两套体系，只能退回到「字母有没有逐个出现」。
+    这个指标偏宽松，能证明「读全了」，不能证明「读得像母语者」。</p>
+</section>
+
+</main>
+
+<footer><div class="fin">
+  <p><b>字母对照 · 英语名 vs 西语名</b></p>
+  <p class="muted">音频由线上 es-MX 合成接口生成（mx_female_ref02 / mx_male_ref01），未做后期；单字母音频外套了一句「La letra …」引导语，否则服务端会拒绝过短文本。</p>
+  <p class="muted">转写由 spa-ES / eng-US 两路 ASR 各跑一次；评分脚本 <code>score_letters.py</code> 与原始转写 <code>asr_letters.json</code> 都在仓库里，可复算。</p>
+</div></footer>
+
+<script>(function () {
+  var players = Array.prototype.slice.call(document.querySelectorAll('.pl'));
+  var current = null;
+
+  function fmt(s) {
+    if (!isFinite(s)) return '0:00';
+    var m = Math.floor(s / 60), r = Math.floor(s % 60);
+    return m + ':' + (r < 10 ? '0' + r : r);
+  }
+
+  players.forEach(function (p) {
+    var btn = p.querySelector('.pp');
+    var bar = p.querySelector('.bar');
+    var fill = p.querySelector('.bar span');
+    var time = p.querySelector('.tm');
+    var audio = p.querySelector('audio');
+    audio.preload = 'none';
+
+    function setIcon(playing) {
+      btn.innerHTML = playing
+        ? '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
+        : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+    }
+
+    btn.addEventListener('click', function () {
+      if (audio.paused) {
+        if (current && current !== p) {
+          var prev = current.querySelector('audio');
+          prev.pause();
+          current.classList.remove('on');
+          current.querySelector('.pp').innerHTML =
+            '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        }
+        audio.play();
+        p.classList.add('on');
+        current = p;
+        setIcon(true);
+      } else {
+        audio.pause();
+        p.classList.remove('on');
+        setIcon(false);
+      }
+    });
+
+    audio.addEventListener('timeupdate', function () {
+      var d = audio.duration || 0;
+      fill.style.width = d ? (audio.currentTime / d * 100) + '%' : '0%';
+      time.textContent = fmt(audio.currentTime);
+    });
+    audio.addEventListener('loadedmetadata', function () {
+      time.textContent = fmt(0);
+    });
+    audio.addEventListener('ended', function () {
+      p.classList.remove('on');
+      setIcon(false);
+      fill.style.width = '0%';
+      time.textContent = fmt(audio.duration || 0);
+    });
+
+    bar.addEventListener('click', function (e) {
+      var r = bar.getBoundingClientRect();
+      var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      if (isFinite(audio.duration)) {
+        audio.currentTime = ratio * audio.duration;
+        fill.style.width = ratio * 100 + '%';
+      }
+    });
+  });
+
+  // 写法切换
+  document.querySelectorAll('.scard').forEach(function (card) {
+    var tabs = card.querySelectorAll('.tab');
+    var panes = card.querySelectorAll('.pane');
+    tabs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        var i = t.getAttribute('data-i');
+        tabs.forEach(function (x) { x.classList.toggle('on', x === t); });
+        panes.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-i') === i); });
+        var playing = card.querySelector('.pl.on audio');
+        if (playing) {
+          playing.pause();
+          var wrap = playing.closest('.pl');
+          wrap.classList.remove('on');
+          wrap.querySelector('.pp').innerHTML =
+            '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+        }
+      });
+    });
+  });
+
+
+  // 迷你播放（字母表）
+  var miniAudio = new Audio();
+  var minis = Array.prototype.slice.call(document.querySelectorAll('[data-play]'));
+  minis.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var src = b.getAttribute('data-play');
+      if (b.classList.contains('on')) {
+        miniAudio.pause(); b.classList.remove('on'); return;
+      }
+      minis.forEach(function (x) { x.classList.remove('on'); });
+      miniAudio.src = src;
+      miniAudio.play();
+      b.classList.add('on');
+    });
+  });
+  miniAudio.addEventListener('ended', function () {
+    minis.forEach(function (x) { x.classList.remove('on'); });
+  });
+
+  // 轻量入场（无 JS 时内容默认可见）
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+
+    document.querySelectorAll('.sec, .scard, .tcard, .panel').forEach(function (el) {
+      el.classList.add('rv');
+      io.observe(el);
+    });
+  }
+})();
+</script>
+</body>
+</html>
