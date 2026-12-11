@@ -64,6 +64,27 @@
 | 马来中文 | zh-MY | 马来西亚 | 华语夹马来语与英文品牌名，说「月供 / 头期 / 试驾」而非「按揭 / 首付」 |
 | 新加坡英语 | en-SG | 新加坡 | `COE`（拥车证）、`OMV`、`PARF` 必须自然嵌入，不能逐字母念 |
 
+### 一句本地话术示例
+
+- **en-AU**：*“G’day! This ute’s got the lot — tow bar, bull bar, rego sorted. Fancy a test drive this arvo?”*
+- **pt-BR**：*“Essa SUV tem câmbio CVT e IPVA pago no primeiro ano. Quer simular o financiamento?”*
+- **ms-MY**：*“Kereta ini ansuran serendah RM899 sebulan, insurans pun kami uruskan. Nak test drive hari ini?”*
+- **en-MY**：*“This SUV damn worth it lah — low downpayment somemore. Want test drive? Can one.”*
+- **zh-MY**：*“这台 SUV 月供 RM899，头期我们帮你压到最低，保险也包。要不要安排试驾？”*
+- **en-SG**：*“This one COE included, OMV quite low — about $1.2k a month. Come down for a test drive?”*
+
+### 术语音素对照：SUV
+
+| 语种 | SUV 读音 | 关键音素 / 易错点 |
+|---|---|---|
+| 英语（en-AU / en-MY / en-SG） | `/ˌes juː ˈviː/` | 三字母连读，`/juː/` 滑音不能丢；词尾长紧元音 `/iː/`，别读成 `/e/` |
+| 墨西哥西语（es-MX） | `/suv/` 整词 · `/ˈe.se u ˈu.βe/` 逐字母 | 西语无 `/v/` 音位，V 是双唇擦音 `/β/`；逐字母会把 3 音节拖成 5 音节 |
+| 巴西葡语（pt-BR） | `/ˈsu.vi/` 整词 · `/ˈɛ.si u ˈve/` 逐字母 | 词尾常补 `/i/`；字母 V 读 `/ve/` 而非英语 `/viː/` |
+| 马来语（ms-MY） | `/suv/` · 或英文逐字母 | 词尾习惯清化，`/v/` 常发成 `/f/` |
+| 马来中文（zh-MY） | `/ˌes juː ˈviː/` | 避免「埃斯」的 -s 拖音与降调；V 读 `/viː/`，不是 `/weɪ/` |
+
+其他高频术语：`CVT` 逐字母 `/ˌsiː viː ˈtiː/`，别拼成单词读「cuvt」；`AWD / 2WD` 的 W 在西语字母名是 `/ˈdo.βle u ˈβe/`，口播里用英文整词更稳；`Premium` 是 `/ˈpriː.mi.əm/`，西语环境最常错成 `/ˈpre.mium/`（重音前移）。
+
 ## 音频与音色
 
 - 合成引擎：内部 TTS 服务，es-MX 男声 / 女声各一，同一说话人在所有样例中保持一致。
