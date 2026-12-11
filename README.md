@@ -73,32 +73,37 @@
 - **zh-MY**：*“这台 SUV 月供 RM899，头期我们帮你压到最低，保险也包。要不要安排试驾？”*
 - **en-SG**：*“This one COE included, OMV quite low — about $1.2k a month. Come down for a test drive?”*
 
-### 线上 replace：SUV 在六个市场落成六种写法
+### 线上 replace：只有墨西哥西语用音素
 
-下表是线上替换表（`correct_text.jsonl`）里真实生效的写法，也就是实际送进 TTS 的那串文本。
+下表是线上替换表（`correct_text.jsonl`）里真实生效的写法。**只有 es-MX 走音素，其余语种全部用纯文本**，正好形成对比。
 
-| 市场 / 语种 | 送进 TTS 的写法 | 说明 |
+| 市场 / 语种 | SUV 线上写法 | 说明 |
 |---|---|---|
-| 墨西哥 · es-MX | `[EH1][S] [Y][UW1] [V][IY1]` | 唯一用 ARPAbet 音素的市场；模型会把 S-U-V 连读成一个词，只有音素能逼出 es-ju-vi |
-| 澳洲 · en-AU | `S,U,V` | 逗号强制逐字母读 |
-| 新加坡 · en-SG | `S,U,V` | 与澳洲共用同一套字母读法 |
-| 马来西亚 · ms-MY | `S U V` | 空格分隔即可，字母读法本就是英语借词 |
-| 马来西亚 · en-MY | 不替换 | 原词读法已稳定，规则表无此条 |
-| 马来西亚 · zh-MY | `SUV`（保留原词） | 中文 TTS 直接读英文字母，替换反而增加停顿 |
-| 巴西 · pt-BR | 不替换 | 葡语模型原词读法稳定，规则表无此条 |
+| 墨西哥 · es-MX | `[EH1][S] [Y][UW1] [V][IY1]` | **唯一使用音素**；西语模型会把 S-U-V 连读成一个词，只有音素能逼出 es-ju-vi |
+| 澳洲 · en-AU | `S,U,V` | 文本 · 逗号强制逐字母 |
+| 新加坡 · en-SG | `S,U,V` | 文本 · 与澳洲同一套 |
+| 马来西亚 · ms-MY | `S U V` | 文本 · 空格分隔 |
+| 马来西亚 · en-MY | 不替换 | 文本 · 原词读法已稳定 |
+| 马来西亚 · zh-MY | `SUV`（保留原词） | 文本 · 中文 TTS 直接读字母 |
+| 巴西 · pt-BR | 不替换 | 文本 · 葡语原词读法稳定 |
 
-### 墨西哥线上的其他高频术语
+### 墨西哥线：文本优先，音素只兜底
 
 | 原文 | 线上 replace 写法 | 处理方式 |
 |---|---|---|
-| HUD | `háche-ú-dé` | 西语字母名，带重音 |
-| CVT | `cé-úve-té` | 西语字母名 |
-| 2WD | `dos-dóble-ú-dé` | 数字转西语 + 字母名 |
-| AWD | `all wheel drive` | 不读字母，换成英文全称 |
-| PREMIUM | `Premium` | 只调大小写 |
-| Geely / MONJARO / STARRAY / EM-i / UNI-K | `[JH][IY1] [L][IY1]` 等 | 音素，仅用于少数品牌词与代号 |
+| HUD | `háche-ú-dé` | 文本 · 西语字母名 |
+| CVT | `cé-úve-té` | 文本 · 西语字母名 |
+| 2WD | `dos-dóble-ú-dé` | 文本 · 数字转西语 + 字母名 |
+| AWD | `all wheel drive` | 文本 · 换成英文全称 |
+| PREMIUM | `Premium` | 文本 · 只调大小写 |
+| SUV | `[EH1][S] [Y][UW1] [V][IY1]` | **音素** · 文本怎么写都会被连读 |
+| Geely | `[JH][IY1] [L][IY1]` | **音素** · 品牌词 |
+| MONJARO | `[M][AA1][N][JH][AA1][R][OW0]` | **音素** · 车系名 |
+| STARRAY | `[S][T][AA1] [R][EY1]` | **音素** · 车系名 |
+| EM-i | `[IY1] [EH1][M] [AY1]` | **音素** · 动力代号 |
+| UNI-K | `[Y][UW1] [N][IY1] [K][EY1]` | **音素** · 车系名 |
 
-整句混排示例：`Toyota RAV4 SUV` → `Toyota Rav cuatro [EH1][S] [Y][UW1] [V][IY1]`。原则是「英文原样 → 西语化拼写 / 西语字母名 → 音素」，能用文本就不用音素。
+选择顺序：英文原样 → 西语化拼写 / 西语字母名 → 音素。整句示例：`Toyota RAV4 SUV` → `Toyota Rav cuatro [EH1][S] [Y][UW1] [V][IY1]`。
 
 ## 音频与音色
 
