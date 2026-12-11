@@ -103,6 +103,15 @@
 | EM-i | `[IY1] [EH1][M] [AY1]` | **音素** · 动力代号 |
 | UNI-K | `[Y][UW1] [N][IY1] [K][EY1]` | **音素** · 车系名 |
 
+### 原文 vs 送进 TTS 的文本（es-MX 实例）
+
+| 原文 | 过完替换表后送进 TTS 的文本 |
+|---|---|
+| ¿Buscas una **SUV** con estilo? Conoce la nueva **2026 Changan CS55 Plus Premium**… | ¿Buscas una `[EH1][S] [Y][UW1] [V][IY1]` con estilo? Conoce la nueva `dos mil veintiséis` `changan cé-ése cincuenta y cinco plass` Premium… |
+| Esta **SUV** combina espacio y potencia: la **2026 Geely Coolray Lite** viene con transmisión **CVT**… | Esta `[EH1][S] [Y][UW1] [V][IY1]` combina espacio y potencia: la `dos mil veintiséis` `[JH][IY1] [L][IY1]` Coolray `light` viene con transmisión `cé-úve-té`… |
+| Llévate tu nueva **GWM H6 Premium 2026** … bono especial de **cashback** | Llévate tu nueva `[JH][IY1] [D][AH1][B][AH0][L][Y][UW0] [EH1][M] háche-seis` Premium `dos mil veintiséis` … bono especial de cashback |
+| … la respuesta del **Changan UNI-K Premium 2WD** … | … la respuesta del `changan [Y][UW1] [N][IY1] [K][EY1] Premium dos-dóble-ú-dé` … |
+
 选择顺序：英文原样 → 西语化拼写 / 西语字母名 → 音素。整句示例：`Toyota RAV4 SUV` → `Toyota Rav cuatro [EH1][S] [Y][UW1] [V][IY1]`。
 
 ## 音频与音色

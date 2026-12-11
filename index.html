@@ -243,6 +243,80 @@
           </table>
         </div>
 
+        <h3 class="phon-title phon-title-sub">原文 vs 送进 TTS 的文本（es-MX 实例）</h3>
+        <p class="phon-sub">左边是营销文案原文，右边是过完线上替换表后真正送进 TTS 的那串文本。西语部分保持原样，只有英文术语被改写。</p>
+
+        <div class="cmp-list">
+          <div class="cmp-card">
+            <div class="cmp-row">
+              <span class="cmp-tag cmp-tag-orig">原文</span>
+              <p class="cmp-text">¿Buscas una <b>SUV</b> con estilo? Conoce la nueva <b>2026 Changan CS55 Plus Premium</b>, con techo panorámico, <b>Apple CarPlay</b> inalámbrico y motor <b>turbo</b> que te va a encantar.</p>
+            </div>
+            <div class="cmp-row">
+              <span class="cmp-tag cmp-tag-tts">送进 TTS</span>
+              <p class="cmp-text">¿Buscas una <code>[EH1][S] [Y][UW1] [V][IY1]</code> con estilo? Conoce la nueva <code>dos mil veintiséis</code> <code>changan cé-ése cincuenta y cinco plass</code> Premium, con techo panorámico, Apple CarPlay inalámbrico y motor turbo que te va a encantar.</p>
+            </div>
+            <div class="cmp-rules">
+              <span class="rule-chip">SUV → 音素</span>
+              <span class="rule-chip">2026 → dos mil veintiséis</span>
+              <span class="rule-chip">CS55 → cé-ése cincuenta y cinco</span>
+              <span class="rule-chip">PLUS → plass</span>
+              <span class="rule-chip">Apple CarPlay / turbo → 原样</span>
+            </div>
+          </div>
+
+          <div class="cmp-card">
+            <div class="cmp-row">
+              <span class="cmp-tag cmp-tag-orig">原文</span>
+              <p class="cmp-text">Esta <b>SUV</b> combina espacio y potencia: la <b>2026 Geely Coolray Lite</b> viene con transmisión <b>CVT</b>, cámara 360 grados y control de crucero adaptativo para cualquier carretera.</p>
+            </div>
+            <div class="cmp-row">
+              <span class="cmp-tag cmp-tag-tts">送进 TTS</span>
+              <p class="cmp-text">Esta <code>[EH1][S] [Y][UW1] [V][IY1]</code> combina espacio y potencia: la <code>dos mil veintiséis</code> <code>[JH][IY1] [L][IY1]</code> Coolray <code>light</code> viene con transmisión <code>cé-úve-té</code>, cámara 360 grados y control de crucero adaptativo para cualquier carretera.</p>
+            </div>
+            <div class="cmp-rules">
+              <span class="rule-chip">SUV → 音素</span>
+              <span class="rule-chip">Geely → 音素</span>
+              <span class="rule-chip">LITE → light</span>
+              <span class="rule-chip">CVT → cé-úve-té</span>
+              <span class="rule-chip">360（参数）→ 保留阿拉伯数字</span>
+            </div>
+          </div>
+
+          <div class="cmp-card">
+            <div class="cmp-row">
+              <span class="cmp-tag cmp-tag-orig">原文</span>
+              <p class="cmp-text">¡Aprovecha este mes! Llévate tu nueva <b>GWM H6 Premium 2026</b> con cero por ciento de comisión, bono especial de <b>cashback</b> y garantía extendida.</p>
+            </div>
+            <div class="cmp-row">
+              <span class="cmp-tag cmp-tag-tts">送进 TTS</span>
+              <p class="cmp-text">¡Aprovecha este mes! Llévate tu nueva <code>[JH][IY1] [D][AH1][B][AH0][L][Y][UW0] [EH1][M] háche-seis</code> Premium <code>dos mil veintiséis</code> con cero por ciento de comisión, bono especial de cashback y garantía extendida.</p>
+            </div>
+            <div class="cmp-rules">
+              <span class="rule-chip">GWM → 音素</span>
+              <span class="rule-chip">H6 → háche-seis</span>
+              <span class="rule-chip">2026 → dos mil veintiséis</span>
+              <span class="rule-chip">cashback → 原样</span>
+            </div>
+          </div>
+
+          <div class="cmp-card">
+            <div class="cmp-row">
+              <span class="cmp-tag cmp-tag-orig">原文</span>
+              <p class="cmp-text">Agenda hoy tu <b>test drive</b> en nuestra agencia y siente la respuesta del <b>Changan UNI-K Premium 2WD</b>: diseño deportivo y tecnología <b>smart</b> desde el primer kilómetro.</p>
+            </div>
+            <div class="cmp-row">
+              <span class="cmp-tag cmp-tag-tts">送进 TTS</span>
+              <p class="cmp-text">Agenda hoy tu test drive en nuestra agencia y siente la respuesta del <code>changan [Y][UW1] [N][IY1] [K][EY1] Premium dos-dóble-ú-dé</code>: diseño deportivo y tecnología smart desde el primer kilómetro.</p>
+            </div>
+            <div class="cmp-rules">
+              <span class="rule-chip">UNI-K → 音素</span>
+              <span class="rule-chip">2WD → dos-dóble-ú-dé</span>
+              <span class="rule-chip">test drive / smart → 原样</span>
+            </div>
+          </div>
+        </div>
+
         <h3 class="phon-title phon-title-sub">墨西哥线为什么必须用音素</h3>
         <p class="phon-sub">不是所有英文词都上音素。线上按「英文原样 → 西语化拼写 / 西语字母名 → 音素」的顺序选，能用文本就不用音素；只有文本怎么写都会被读错的词才兜底用音素。</p>
         <div class="phon-table-wrap">
