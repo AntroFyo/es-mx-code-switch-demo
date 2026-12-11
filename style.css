@@ -1085,58 +1085,71 @@ body.hide-zh .translation-zh {
 
 /* ============ Business Context — About Aimotion (inline in Overview) ============ */
 .about-inline {
-  margin-top: 22px;
-  padding-top: 20px;
-  border-top: 1px dashed var(--border);
+  margin-top: 24px;
+  padding: 18px 22px 14px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+  border-left: 3px solid #f97316;
+  border-radius: var(--radius-md);
 }
 
 .about-inline-head {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
 }
 .about-inline-head .ai-kicker {
-  font-size: 0.7rem;
+  font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--primary);
+  letter-spacing: 0.06em;
+  color: #ea6a0c;
 }
 .about-inline-head p {
   margin: 0;
   max-width: 820px;
-  font-size: 0.84rem;
-  line-height: 1.75;
+  font-size: 0.86rem;
+  line-height: 1.7;
   color: var(--text-secondary);
 }
 
 .about-inline-facts {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px 18px;
+  gap: 14px 20px;
   margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
 }
 .about-inline-facts span {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding-left: 11px;
-  border-left: 2px solid #bfdbfe;
-  font-size: 0.78rem;
-  line-height: 1.45;
+  gap: 6px;
+  padding-left: 15px;
+  font-size: 0.79rem;
+  line-height: 1.5;
   color: var(--text-secondary);
 }
-.about-inline-facts span:nth-child(odd) {
-  border-left-color: #fdba74;
+.about-inline-facts span::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
 }
 .about-inline-facts b {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   font-weight: 700;
   color: var(--text);
 }
 
 .about-inline-note {
   margin: 16px 0 0;
+  padding-top: 11px;
+  border-top: 1px dashed var(--border);
   font-size: 0.71rem;
   line-height: 1.6;
   color: var(--text-muted);
@@ -1146,5 +1159,5 @@ body.hide-zh .translation-zh {
   .about-inline-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 520px) {
-  .about-inline-facts { grid-template-columns: 1fr; gap: 9px; }
+  .about-inline-facts { grid-template-columns: 1fr; gap: 11px; }
 }
