@@ -6,7 +6,7 @@
 window.AUTOMOTIVE_SAMPLES = [
   {
     id: "auto-01",
-    replace: [{"from": "SUV", "to": "[EH1][S] [Y][UW1] [V][IY1]"}, {"from": "2026", "to": "dos mil veintiséis"}, {"from": "Changan CS55 Plus", "to": "changan cé-ése cincuenta y cinco plass"}],
+    replace: [{"from": "SUV", "to": "[EH1][S] [Y][UW1] [V][IY1]"}],
     title: "SUV 车型与智能座舱播报",
     gender: "female",
     speakerLabel: "Female · es-MX",
@@ -28,7 +28,7 @@ window.AUTOMOTIVE_SAMPLES = [
   },
   {
     id: "auto-02",
-    replace: [{"from": "SUV", "to": "[EH1][S] [Y][UW1] [V][IY1]"}, {"from": "2026", "to": "dos mil veintiséis"}, {"from": "Geely", "to": "[JH][IY1] [L][IY1]"}, {"from": "Lite", "to": "light"}, {"from": "CVT", "to": "cé-úve-té"}],
+    replace: [{"from": "SUV", "to": "[EH1][S] [Y][UW1] [V][IY1]"}, {"from": "Geely", "to": "[JH][IY1] [L][IY1]"}],
     title: "SUV 动力与配置缩写播报",
     gender: "male",
     speakerLabel: "Male · es-MX",
@@ -66,7 +66,7 @@ window.AUTOMOTIVE_SAMPLES = [
   },
   {
     id: "auto-04",
-    replace: [{"from": "AWD", "to": "all wheel drive"}],
+    replace: [],
     title: "混动四驱车系播报",
     gender: "male",
     speakerLabel: "Male · es-MX",
@@ -88,7 +88,7 @@ window.AUTOMOTIVE_SAMPLES = [
   },
   {
     id: "auto-05",
-    replace: [{"from": "GWM", "to": "[JH][IY1] [D][AH1][B][AH0][L][Y][UW0] [EH1][M]"}, {"from": "H6", "to": "háche-seis"}, {"from": "2026", "to": "dos mil veintiséis"}],
+    replace: [{"from": "GWM", "to": "[JH][IY1] [D][AH1][B][AH0][L][Y][UW0] [EH1][M]"}],
     title: "金融政策与促销口播",
     gender: "female",
     speakerLabel: "Female · es-MX",
@@ -106,7 +106,7 @@ window.AUTOMOTIVE_SAMPLES = [
   },
   {
     id: "auto-06",
-    replace: [{"from": "Changan", "to": "changan"}, {"from": "UNI-K", "to": "[Y][UW1] [N][IY1] [K][EY1]"}, {"from": "2WD", "to": "dos-dóble-ú-dé"}],
+    replace: [{"from": "UNI-K", "to": "[Y][UW1] [N][IY1] [K][EY1]"}],
     title: "展厅试驾邀约播报",
     gender: "male",
     speakerLabel: "Male · es-MX",
