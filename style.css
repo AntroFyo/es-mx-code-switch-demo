@@ -1242,7 +1242,7 @@ body.hide-zh .translation-zh {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 24px;
-  align-items: center;
+  align-items: start;
   padding: 24px 26px;
   margin-bottom: 18px;
   background: var(--surface);
@@ -1469,4 +1469,85 @@ body.hide-zh .translation-zh {
   line-height: 1.6;
   color: var(--text-muted);
   text-align: center;
+}
+
+/* ============ Light chain diagrams (Section 05 / 06) ============ */
+.diag { background: #fbfdff; border: 1px solid var(--border); border-radius: 16px; padding: 22px 22px 18px; margin: 0 0 22px; box-shadow: 0 10px 28px rgba(15, 23, 42, .05); }
+.diag-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 16px; }
+.diag-head b { font-size: .78rem; letter-spacing: .06em; color: var(--text); text-transform: uppercase; }
+.diag-head span { font-size: .68rem; color: var(--text-muted); }
+.diag-flow { display: grid; gap: 12px; }
+.diag-flow-5 { grid-template-columns: repeat(5, 1fr); }
+.diag-flow-6 { grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.diag-flow-3 { grid-template-columns: repeat(3, 1fr); gap: 12px 18px; }
+.diag-node { position: relative; background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--border-strong); border-radius: 10px; padding: 12px 13px; box-shadow: 0 2px 6px rgba(15, 23, 42, .04); }
+.diag-node .n { font-size: .62rem; font-weight: 700; letter-spacing: .09em; color: #94a3b8; }
+.diag-node h4 { font-size: .84rem; margin: 5px 0 6px; color: var(--text); }
+.diag-node p { font-size: .7rem; line-height: 1.62; color: var(--text-muted); margin: 0; }
+.n1 { border-left-color: #38bdf8; } .n2 { border-left-color: #34d399; } .n3 { border-left-color: #a78bfa; }
+.n4 { border-left-color: #fbbf24; } .n5 { border-left-color: #fb7185; } .n6 { border-left-color: #60a5fa; }
+.diag-flow-5 .diag-node:not(:last-child)::after,
+.diag-flow-6 .diag-node:not(:last-child)::after,
+.diag-flow-3 .diag-node:not(:nth-child(3n))::after {
+  content: ""; position: absolute; right: -12px; top: 50%; width: 7px; height: 7px;
+  border-top: 2px solid #94a3b8; border-right: 2px solid #94a3b8; transform: translateY(-50%) rotate(45deg);
+}
+.diag-return { display: flex; gap: 12px; align-items: flex-start; margin-top: 16px; padding: 12px 14px; border: 1px dashed var(--border-strong); border-radius: 10px; background: #f8fafc; }
+.diag-return .ic { font-size: 1rem; line-height: 1.1; color: #94a3b8; }
+.diag-return b { display: block; font-size: .76rem; color: var(--text); margin-bottom: 3px; }
+.diag-return span { font-size: .7rem; line-height: 1.68; color: var(--text-muted); }
+
+/* Section 06 · 输入侧 RSI 卡片 */
+.feed { display: grid; grid-template-columns: 272px 40px 1fr; align-items: stretch; }
+.feed-src { background: #fff; border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 12px; padding: 14px 15px 13px; box-shadow: 0 2px 6px rgba(15, 23, 42, .04); }
+.fs-tag { display: inline-block; font-size: .58rem; font-weight: 700; letter-spacing: .08em; color: var(--primary); background: var(--primary-soft); border-radius: 999px; padding: 2px 8px; margin-bottom: 7px; }
+.feed-src h4 { font-size: .86rem; margin: 0 0 4px; color: var(--text); }
+.feed-src > p { font-size: .68rem; color: var(--text-muted); margin: 0 0 9px; line-height: 1.6; }
+.feed-src ul { list-style: none; margin: 0 0 9px; padding: 0; }
+.feed-src li { position: relative; font-size: .69rem; line-height: 1.7; color: var(--text-secondary); padding-left: 11px; }
+.feed-src li::before { content: ""; position: absolute; left: 0; top: .62em; width: 4px; height: 4px; border-radius: 50%; background: var(--border-strong); }
+.fs-out { font-size: .66rem; line-height: 1.66; color: var(--text-muted); border-top: 1px dashed var(--border); padding-top: 8px; }
+.feed-arrow { display: flex; align-items: center; justify-content: center; color: #94a3b8; font-size: 1.05rem; }
+
+/* Section 06 · 要点条 */
+.tbd-points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin: 4px 0 18px; padding: 0 4px; }
+.tbd-point h4 { font-size: .86rem; margin: 0 0 6px; color: var(--text); }
+.tbd-point p { font-size: .74rem; line-height: 1.72; color: var(--text-muted); margin: 0; }
+.tbd-note { margin: 0; font-size: .74rem; line-height: 1.7; color: var(--text-muted); text-align: center; }
+
+@media (max-width: 900px) {
+  .diag-flow-5, .diag-flow-6, .diag-flow-3 { grid-template-columns: 1fr; }
+  .diag-flow-5 .diag-node::after, .diag-flow-6 .diag-node::after, .diag-flow-3 .diag-node::after { display: none; }
+  .diag-head { flex-direction: column; gap: 4px; }
+  .feed { grid-template-columns: 1fr; }
+  .feed-arrow { padding: 8px 0; transform: rotate(90deg); }
+  .tbd-points { grid-template-columns: 1fr; gap: 16px; }
+}
+
+/* ---------- 架构图（脱敏原图 + 点击放大） ---------- */
+.arch-figure { margin: 0 0 14px; }
+.arch-plain .arch-zoom {
+  border: 0; background: transparent; box-shadow: none;
+}
+.arch-plain .arch-zoom img { border-radius: 10px; box-shadow: 0 14px 34px rgba(15, 23, 42, .16); }
+.arch-zoom {
+  display: block; position: relative;
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--border);
+  background: #060911;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, .14);
+}
+.arch-zoom img { display: block; width: 100%; height: auto; }
+.arch-zoom-tip {
+  position: absolute; right: 12px; bottom: 12px;
+  font-size: .66rem; color: #e2e8f0;
+  background: rgba(15, 23, 42, .74);
+  border: 1px solid rgba(226, 232, 240, .28);
+  padding: 4px 10px; border-radius: 999px;
+  opacity: 0; transition: opacity .18s ease;
+}
+.arch-zoom:hover .arch-zoom-tip { opacity: 1; }
+.arch-figure figcaption {
+  margin-top: 9px; font-size: .72rem; line-height: 1.66;
+  color: var(--text-muted); text-align: center;
 }

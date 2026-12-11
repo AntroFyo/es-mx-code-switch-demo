@@ -24,6 +24,7 @@
         <a href="#general">多场景混说</a>
         <a href="#coverage">语种覆盖</a>
         <a href="#rsi">RSI 实践</a>
+        <a href="#tbd">TBD 训练闭环</a>
       </nav>
     </div>
   </header>
@@ -306,10 +307,13 @@
         <div class="rsi-pipe-foot">push &ne; release · 每轮产物落盘为可复现实验快照</div>
       </div>
 
-      <!-- Architecture overview -->
-      <figure class="rsi-arch-figure">
-        <img src="./assets/rsi-architecture.svg" alt="RSI TTS 规则自迭代系统架构图：输入收案、单源双目标编译、合成验证、仲裁迭代、生产发布五层闭环" />
-        <figcaption>系统架构总览：从输入收案到生产发布的五层闭环，失败样本经迭代回路重编译重评</figcaption>
+      <!-- Full-chain architecture (desensitized, from RSI repo) -->
+      <figure class="arch-figure arch-plain">
+        <a class="arch-zoom" href="./assets/rsi-architecture-public.svg" target="_blank" rel="noopener">
+          <img src="./assets/rsi-architecture-public.svg" alt="RSI 架构总览：输入与收案、单源双目标编译、合成与验证、仲裁与迭代、生产桶与规则库" loading="lazy" decoding="async" />
+          <span class="arch-zoom-tip">点击查看原图</span>
+        </a>
+        <figcaption>系统架构总览：从输入收案到生产发布的五层闭环，失败样本经迭代回路重编译重评 · 已脱敏（无内部路径、端口与模型版本）</figcaption>
       </figure>
 
       <!-- Dual-target compile -->
@@ -375,6 +379,41 @@
         </div>
         <p class="rsi-case-note">技术方法整理自内部工程实践，代码、路径与凭据已脱敏，仅作技术说明。</p>
       </div>
+    </div>
+  </section>
+
+  <section id="tbd" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Section 06 · TBD</span>
+        <h2>延伸方向：用 RSI 反哺模型训练</h2>
+        <p>规则闭环解决的是「单点发音」：命中就修，修不了交人工。但音色在多语种边界处的漂移、长句韵律、新车型词第一次出现时的泛化，规则天生管不了——这些只能交给模型。</p>
+      </div>
+
+      <figure class="arch-figure tbd-figure">
+        <a class="arch-zoom" href="./assets/tbd-training-loop.svg" target="_blank" rel="noopener">
+          <img src="./assets/tbd-training-loop.svg" alt="RSI 反哺训练闭环：数据回流、切分与标注、增量训练与评测、门禁与上线" loading="lazy" decoding="async" />
+          <span class="arch-zoom-tip">点击查看原图</span>
+        </a>
+        <figcaption>训练闭环：数据回流（全量留痕 / 边界样本 / 分层样本池）→ 切分与标注（聚类切分 → 弱标签 → 金标校准与一致性抽检）→ 增量训练与评测（小步增训 → 同一把尺 → 三道闸）→ 门禁与上线（一票否决 → 灰度与版本台账），不达标样本回池、权重不入库（矢量图，可无限放大）</figcaption>
+      </figure>
+
+      <div class="tbd-points">
+        <div class="tbd-point">
+          <h4>数据自己长</h4>
+          <p>线上每次替换、每次仲裁都留痕，天然沉淀带语境的素材；双模型不一致的 Case 就是最有价值的边界样本。</p>
+        </div>
+        <div class="tbd-point">
+          <h4>标签自己判</h4>
+          <p>双评审一致的结论作为弱标签扩容，人耳终裁作为金标校准；规则库反向生成难例文本，补足低资源语种。</p>
+        </div>
+        <div class="tbd-point">
+          <h4>版本自己退</h4>
+          <p>文本回归、双盲 A/B、音质与声纹一致性三重门禁，达标才灰度、随时可回滚，避免「悄悄劣化」。</p>
+        </div>
+      </div>
+
+      <p class="tbd-note">本节为规划示意（TBD），尚未在生产落地；规则负责单点修复，训练负责泛化与音色稳定，两者不是替代关系。</p>
     </div>
   </section>
 
