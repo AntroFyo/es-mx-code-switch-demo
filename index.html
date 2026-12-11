@@ -284,79 +284,90 @@
   <section id="rsi" class="section section-alt">
     <div class="container">
       <div class="section-header">
-        <span class="section-kicker">Section 05 · RSI Engineering Practice</span>
-        <h2>RSI 读音修复闭环：从工单到规则的工程实践</h2>
-        <p class="section-intro">面向多语种车载营销口播中车型名、借词、缩写与数字单位的高频误读，把「运营提单 → 工程查日志 → 手改规则 → 重合成 → 人工复听」的逐条试错，沉淀为可复用、可回归的自动闭环。</p>
+        <span class="section-kicker">Section 05 · RSI System</span>
+        <h2>RSI：TTS 发音规则自迭代系统</h2>
+        <p>把读音修复从「人工逐条试错」升级为「机器闭环 + 人耳终裁」：单源规则编译、双模型盲听仲裁、分层采样回归与部署后探针复验。</p>
       </div>
 
-      <div class="rsi-flow">
-        <div class="rsi-step">
-          <span class="rsi-step-no">01</span>
-          <h3>收案与分诊</h3>
-          <p>定时扫描运营反馈表，水位线回溯防止跨期漏抓；前置分流非规则类问题（音色 / 切分 / 文案），只对「读音规则」类问题进入闭环。</p>
+      <!-- Pipeline -->
+      <div class="rsi-pipeline">
+        <div class="rsi-pipe-head"><span class="rsi-dot"></span>rule-loop / pipeline <em>· closed iteration</em></div>
+        <div class="rsi-pipe-steps">
+          <div class="rsi-pipe-node"><span class="pn-num">01</span><b>INGEST</b><small>收案 · 分诊</small></div>
+          <span class="rsi-arrow">→</span>
+          <div class="rsi-pipe-node"><span class="pn-num">02</span><b>COMPILE</b><small>单源双目标</small></div>
+          <span class="rsi-arrow">→</span>
+          <div class="rsi-pipe-node"><span class="pn-num">03</span><b>REGRESS</b><small>双层回归</small></div>
+          <span class="rsi-arrow">→</span>
+          <div class="rsi-pipe-node"><span class="pn-num">04</span><b>ARBITRATE</b><small>盲听仲裁</small></div>
+          <span class="rsi-arrow">→</span>
+          <div class="rsi-pipe-node"><span class="pn-num">05</span><b>PROBE</b><small>线上复验</small></div>
         </div>
-        <div class="rsi-step">
-          <span class="rsi-step-no">02</span>
-          <h3>单源双目标编译</h3>
-          <p>一份规则源编译出两个目标：给推理用的正音规则（重拼 / 透传 / 正字法），以及给裁判用的零负例判定规则，避免「改了 A 坏了 B」。</p>
+        <div class="rsi-pipe-foot">push &ne; release · 每轮产物落盘为可复现实验快照</div>
+      </div>
+
+      <!-- Dual-target compile -->
+      <div class="rsi-dual">
+        <div class="rsi-dual-title">
+          <span class="rsi-dual-tag">核心机制</span>
+          <h3>单源双目标编译 <span>single source · dual target</span></h3>
+          <p>一份规则源同时编译出两个目标：给合成端用的「正音规则」，与给裁判端用的「零负例判定规则」。两者共用同一事实源，避免规则与验收口径漂移。</p>
         </div>
-        <div class="rsi-step">
-          <span class="rsi-step-no">03</span>
-          <h3>回归与盲听仲裁</h3>
-          <p>文本层跑 ENSURE / EXCLUDE 双仓回归，音频层合成 R0 / R1 对照样本，由双模型独立盲听打分，机器初筛 + 人耳终裁分层把关。</p>
-        </div>
-        <div class="rsi-step">
-          <span class="rsi-step-no">04</span>
-          <h3>探针复验与发版</h3>
-          <p>区分「推送」与「上线」：部署后直连线上多活源复验并生成听测页，人工确认无误后再推送标准化发版公告。</p>
+        <div class="rsi-dual-diagram">
+          <div class="rsi-src">
+            <span class="rsi-diag-label">规则源 · rule source</span>
+            <div class="rsi-src-box">RULE / <code>pt-BR</code><br /><span>Geely · EX5 · 262 · gasolina</span></div>
+          </div>
+          <div class="rsi-branch">
+            <div class="rsi-branch-line up"></div>
+            <div class="rsi-branch-line down"></div>
+          </div>
+          <div class="rsi-targets">
+            <div class="rsi-target target-a">
+              <span class="rt-badge">TARGET A</span>
+              <b>推理正音规则</b>
+              <p>重拼 / 透传 / 正字法，注入合成请求</p>
+              <code>Geely → Djíli<br />EX5 → ê-xis cinco<br />262 → duzentos e sessenta e dois</code>
+            </div>
+            <div class="rsi-target target-b">
+              <span class="rt-badge">TARGET B</span>
+              <b>裁判判定规则</b>
+              <p>静态零负例绑定，约束盲听判定</p>
+              <code>ENSURE: ê-xis cinco<br />EXCLUDE: "eks"<br />bound · zero-negative</code>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="rsi-git">
-        <div class="rsi-git-info">
-          <span class="rsi-git-tag">Git 工程规范</span>
-          <h3>规则即代码：一切变更可追溯</h3>
-          <p>规则、契约与证据同仓版本化，一次 commit 就是一个可复现的实验快照。分支化隔离不同市场管线，提交信息按类型前缀分类，变更意图一眼可辨。</p>
-          <ul class="rsi-git-points">
-            <li><b>分支化</b> feature 分支隔离各市场管线，主干只收稳定态</li>
-            <li><b>约定式提交</b> feat / docs / chore / data 前缀区分变更类型</li>
-            <li><b>单一事实源</b> 规则与回归证据同仓，杜绝口径漂移</li>
-          </ul>
+      <!-- Evidence table -->
+      <div class="rsi-evidence">
+        <div class="rsi-ev-head">
+          <span class="rsi-case-tag">技术证据</span>
+          <h3>多层验证与三语种回归</h3>
         </div>
-        <div class="rsi-git-code">
-          <div class="rsi-code-bar"><span></span><span></span><span></span><em>git log --oneline</em></div>
-          <pre><code><span class="gc-hash">414b4d1</span> <span class="gc-type">feat(es-MX)</span> 市场管线/探针/数据目录消歧
-<span class="gc-hash">34b9876</span> <span class="gc-type">feat(rsi)</span> 关闭技能门禁 + G2 盲评 κ API
-<span class="gc-hash">ed4e386</span> <span class="gc-type">docs</span> 用结构化表格替换 README 错位图
-<span class="gc-hash">62a128e</span> <span class="gc-type">feat(skills)</span> 整合 13 个设备无关技能包
-<span class="gc-hash">50dbfa5</span> <span class="gc-type">data(verify)</span> 双 AI 验收与双源同步证据</code></pre>
-        </div>
-      </div>
-
-      <div class="rsi-case">
-        <div class="rsi-case-head">
-          <span class="rsi-case-tag">实践案例 · pt-BR 巴西葡语</span>
-          <h3>一次真实的读音修复：从探针证据到前移规则</h3>
-        </div>
-        <div class="rsi-case-grid">
-          <div class="rsi-case-col">
-            <span class="rsi-case-label">问题</span>
-            <p>车型与数字误读：<code>Geely EX5 EM-i</code> 读成英语 <i>eks</i>，<code>262</code> 读成「doce…」。</p>
+        <div class="rsi-ev-grid">
+          <div class="rsi-ev-item">
+            <span class="re-label">文本回归</span>
+            <h4>ENSURE / EXCLUDE 双仓</h4>
+            <p>每条规则同时带正向必中与反向禁中样本，编译后跑双仓文本回归，拦截「改了 A 坏了 B」的回归。</p>
           </div>
-          <div class="rsi-case-col">
-            <span class="rsi-case-label">探针定位</span>
-            <p>A/B 对照开关文本替换服务，定位到它在修正数字的同时把 <code>que→kei</code>、<code>pra→bara</code> 计成污染。</p>
+          <div class="rsi-ev-item">
+            <span class="re-label">音频对照</span>
+            <h4>R0 / R1 分层采样</h4>
+            <p>修复前后合成对照样本，每条记录音频指纹（SHA-256）与文本快照，结果可追溯、可复现。</p>
           </div>
-          <div class="rsi-case-col">
-            <span class="rsi-case-label">修复</span>
-            <p>关闭有副作用的替换，改在请求文本前置正音：<code>Geely→Djíli</code>、<code>EX5→ê-xis cinco</code>、<code>262→duzentos e sessenta e dois</code>。</p>
+          <div class="rsi-ev-item">
+            <span class="re-label">盲听仲裁</span>
+            <h4>双模型 × 人耳终裁</h4>
+            <p>两个独立模型按绑定规则盲听打分，机器初筛后由人耳做最终裁定，降低单一 judge 的幻觉风险。</p>
           </div>
-          <div class="rsi-case-col">
-            <span class="rsi-case-label">验收</span>
-            <p>每条合成记录音频指纹，附参考音频做双模型盲听；回归集覆盖 es-MX / pt-BR / ms-MY 三语种，留可复现证据。</p>
+          <div class="rsi-ev-item">
+            <span class="re-label">语种覆盖</span>
+            <h4>es-MX / pt-BR / ms-MY</h4>
+            <p>同一套闭环覆盖三个市场，共 200+ 条 golden 正音样本，按语种分流规则与音色注册表。</p>
           </div>
         </div>
-        <p class="rsi-case-note">流程与规则思路整理自内部工程实践，代码、路径与凭据已脱敏，仅作方法说明。</p>
+        <p class="rsi-case-note">技术方法整理自内部工程实践，代码、路径与凭据已脱敏，仅作技术说明。</p>
       </div>
     </div>
   </section>
