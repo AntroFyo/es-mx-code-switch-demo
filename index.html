@@ -3,135 +3,128 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spanglish S2S Demo — 西语·英语混说端到端语音对话能力展示</title>
+  <title>es-MX ⇄ EN Code-Switching TTS Demo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <!-- Top Navigation -->
+  <!-- Sticky Top Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#" class="brand">
         <span class="brand-dot"></span>
-        <span>Spanglish S2S Demo</span>
+        <span>es-MX ⇄ EN TTS Demo</span>
       </a>
       <nav class="nav-links">
-        <a href="#overview">能力概览</a>
-        <a href="#samples">对话样例</a>
-        <a href="#guide">使用说明</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#automotive">车型车系播报</a>
+        <a href="#general">多场景混说</a>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section -->
+  <!-- Academic / Speech-Lab Style Hero -->
   <section class="hero">
     <div class="container">
-      <div class="hero-badge">End-to-End Speech-to-Speech · Code-Switching</div>
-      <h1 class="hero-title">西语 &amp; 英语混说<br class="mobile-break" />端到端语音对话能力展示</h1>
+      <div class="hero-pills">
+        <span class="pill pill-primary">Spanish (es-MX) ⇄ English</span>
+        <span class="pill">Code-Switching TTS</span>
+        <span class="pill">Automotive &amp; General Domain</span>
+      </div>
+      <h1 class="hero-title">墨西哥西语 · 英语混说<br class="mobile-break" />语音合成（TTS）能力展示</h1>
       <p class="hero-subtitle">
-        聚焦真实西英双语（Spanglish）口语场景，展示端到端语音大模型在<strong>句内无缝切换</strong>、<strong>跨语言语义理解</strong>、<strong>自然口音与韵律保持</strong>以及<strong>多轮上下文跟随</strong>上的核心表现。
+        面向拉美车载营销与真实双语口语场景的高自然度语音合成演示页，重点展示<strong>车型车系与配置缩写（SUV / CVT / AWD / 2WD / Premium / Luxury）</strong>以及日常、科技场景下的句内无缝语码转换与一致音色表现。
       </p>
       <div class="hero-actions">
-        <a href="#samples" class="btn btn-primary">立即试听样例</a>
-        <a href="#overview" class="btn btn-secondary">查看核心亮点</a>
-      </div>
-      <div class="hero-stats" id="hero-stats">
-        <!-- Populated dynamically from samples.js -->
+        <a href="#automotive" class="btn btn-primary">试听车型车系样例</a>
+        <a href="#general" class="btn btn-secondary">试听通用混说样例</a>
       </div>
     </div>
   </section>
 
-  <!-- Capability Overview -->
-  <section id="overview" class="section section-alt">
+  <!-- Abstract / Highlights -->
+  <section id="abstract" class="section section-alt">
     <div class="container">
-      <div class="section-header">
-        <h2>核心能力看点</h2>
-        <p>针对西英混说（Code-Switching）语音对话中最具挑战性的四个维度设计展示样例</p>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card">
-          <div class="feature-icon icon-es">ES⇄EN</div>
-          <h3>句内高频语码转换</h3>
-          <p>支持单句内多次西英自由穿插（Intra-sentential），准确理解混合语法结构，避免“听懂词但理解错语义”。</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon icon-voice">S2S</div>
-          <h3>音色与韵律自然衔接</h3>
-          <p>回复语音在西语和英语切换边界保持说话人音色一致、语速连贯，避免机械拼接感或突兀口音跳变。</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon icon-context">Ctx</div>
-          <h3>语种意图自适应跟随</h3>
-          <p>能根据用户输入的主导语种、情绪和指令动态决定回复的混说比例，或按要求切换至纯西语/纯英语。</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon icon-domain">Tech</div>
-          <h3>高频外来词与专有名词</h3>
-          <p>覆盖职场、科技、日常生活中的英语借词与西语动词化表达（如 <em>checkear / hacer deploy</em>），发音地道准确。</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Demo Samples -->
-  <section id="samples" class="section">
-    <div class="container">
-      <div class="section-header">
-        <h2>真实对话样例试听</h2>
-        <p>点击播放音频对比输入与回复效果；支持高亮语种切换点、开关中文对照及调节倍速</p>
-      </div>
-
-      <!-- Controls Toolbar -->
-      <div class="toolbar">
-        <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="样例分类">
-          <!-- Populated by app.js -->
-        </div>
-
-        <div class="display-controls">
-          <label class="toggle-control">
-            <input type="checkbox" id="toggle-highlight" checked />
-            <span>高亮西/英切换</span>
-          </label>
-          <label class="toggle-control">
-            <input type="checkbox" id="toggle-zh" checked />
-            <span>显示中文对照</span>
-          </label>
-          <div class="speed-control" aria-label="全局播放倍速">
-            <span>倍速</span>
-            <button type="button" class="speed-btn" data-speed="0.85">0.85x</button>
-            <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
-            <button type="button" class="speed-btn" data-speed="1.2">1.2x</button>
+      <div class="abstract-card">
+        <h2>Overview</h2>
+        <p>
+          在墨西哥西语（<code>es-MX</code>）真实业务与日常交流中，品牌车系、配置代号（如 <em>SUV、2026 Changan CS55 Plus Premium、Geely Coolray Lite CVT、Omoda 5 Luxury、Chirey Tiggo 7 Pro AWD、GWM H6、UNI-K 2WD</em>）以及科技/生活词汇高度依赖西英混说。本 Demo 展示同一说话人在单句内高频语码转换时的<strong>发音准确性、韵律连贯度与音色一致性</strong>。
+        </p>
+        <div class="highlight-grid">
+          <div class="highlight-item">
+            <span class="hi-label">Automotive Domain</span>
+            <span class="hi-desc">车型全称、年份、动力与配置英文词地道自然衔接</span>
+          </div>
+          <div class="highlight-item">
+            <span class="hi-label">Intra-Sentential CS</span>
+            <span class="hi-desc">单句内多次西英自由切换，无机械拼接感</span>
+          </div>
+          <div class="highlight-item">
+            <span class="hi-label">Consistent Timbre</span>
+            <span class="hi-desc">男/女多音色在跨语种边界保持稳定说话人音色</span>
           </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <!-- Language Legend -->
-      <div class="legend" id="lang-legend">
+  <!-- Global Playback & Display Toolbar -->
+  <section class="toolbar-band">
+    <div class="container toolbar-inner">
+      <div class="legend">
         <span class="legend-item"><i class="swatch swatch-es"></i> 西班牙语 (ES)</span>
-        <span class="legend-item"><i class="swatch swatch-en"></i> 英语 (EN)</span>
-        <span class="legend-tip">提示：播放任意音频时，其他正在播放的音频会自动暂停。</span>
+        <span class="legend-item"><i class="swatch swatch-en"></i> 英语 / 车型配置词 (EN)</span>
       </div>
+      <div class="display-controls">
+        <label class="toggle-control">
+          <input type="checkbox" id="toggle-highlight" checked />
+          <span>高亮西/英切换</span>
+        </label>
+        <label class="toggle-control">
+          <input type="checkbox" id="toggle-zh" checked />
+          <span>显示中文对照</span>
+        </label>
+        <div class="speed-control" aria-label="全局播放倍速">
+          <span>倍速</span>
+          <button type="button" class="speed-btn" data-speed="0.85">0.85x</button>
+          <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+          <button type="button" class="speed-btn" data-speed="1.2">1.2x</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
-      <!-- Sample Cards Container -->
-      <div class="samples-list" id="samples-list">
+  <!-- Section 1: Automotive Models & Trims (Primary Showcase) -->
+  <section id="automotive" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Section 01 · Core Business Domain</span>
+        <h2>车型车系与车载营销混说播报</h2>
+        <p>覆盖 SUV、热门车系全称、配置缩写（CVT / AWD / 2WD / HD）、智能座舱与金融促销口播</p>
+      </div>
+      <div class="tts-table-wrap" id="automotive-table">
         <!-- Populated by app.js -->
       </div>
     </div>
   </section>
 
-  <!-- Quick Update Guide for Interview / Repo Owner -->
-  <section id="guide" class="section section-alt">
+  <!-- Section 2: General Code-Switching & Multi-Scenario TTS -->
+  <section id="general" class="section section-alt">
     <div class="container">
-      <div class="guide-box">
-        <div>
-          <h3>如何替换为你的真实样例</h3>
-          <p>
-            将真实音频放入 <code>assets/audio/</code>，并在 <code>data/samples.js</code> 中填写对应的音频路径、西英文本与中文译文即可完成更新，无需任何构建工具。
-          </p>
-        </div>
-        <a href="README.md" class="btn btn-secondary">查看部署文档</a>
+      <div class="section-header">
+        <span class="section-kicker">Section 02 · General Code-Switching</span>
+        <h2>多场景西英混说合成展示</h2>
+        <p>覆盖日常高频混说、科技/职场术语、多轮语种动态跟随及跨句切换</p>
+      </div>
+
+      <div class="filter-tabs" id="general-tabs" role="tablist" aria-label="通用场景分类">
+        <!-- Populated by app.js -->
+      </div>
+
+      <div class="tts-table-wrap" id="general-table">
+        <!-- Populated by app.js -->
       </div>
     </div>
   </section>
@@ -139,8 +132,8 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container footer-inner">
-      <span>Spanglish Speech-to-Speech Capability Showcase</span>
-      <span>Built for GitHub Pages · Pure HTML / CSS / JS</span>
+      <span>es-MX ⇄ EN Code-Switching TTS Demo</span>
+      <span>Mexican Spanish &amp; English Speech Synthesis Showcase</span>
     </div>
   </footer>
 

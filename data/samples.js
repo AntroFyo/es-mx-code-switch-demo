@@ -1,224 +1,277 @@
 /**
- * 西语 + 英语混说（Spanglish）端到端语音对话 Demo 数据配置
- *
- * 所有音频均已通过 Vesta es-MX TTS 真实合成，并经过双 AI（gemini-4-argon + gemini-3.1-pro-preview）盲听质检。
+ * es-MX ⇄ EN Code-Switching TTS Demo — Sample Data
+ * Pure public-facing TTS showcase dataset.
  */
 
-window.DEMO_CONFIG = {
-  stats: [
-    { value: "ES ⇄ EN", label: "双向无缝语码转换" },
-    { value: "10 条实测", label: "Vesta es-MX 真实合成" },
-    { value: "9/10 双 AI 通过", label: "平均听感 4.45 / 5.0" }
-  ],
-  categories: [
-    { id: "all", label: "全部样例" },
-    { id: "intra", label: "句内高频混说" },
-    { id: "work", label: "职场 / 技术词混说" },
-    { id: "multi", label: "多轮上下文跟随" },
-    { id: "switch", label: "跨句 / 指令切换" }
-  ]
-};
+window.AUTOMOTIVE_SAMPLES = [
+  {
+    id: "auto-01",
+    title: "SUV 车型与智能座舱播报",
+    gender: "female",
+    speakerLabel: "Female · es-MX",
+    tags: ["SUV", "Changan CS55 Plus", "Apple CarPlay"],
+    audio: "./assets/audio/auto01_female.mp3",
+    duration: "14.5s",
+    segments: [
+      { lang: "es", text: "¿Buscas una " },
+      { lang: "en", text: "SUV" },
+      { lang: "es", text: " con estilo? Conoce la nueva 2026 " },
+      { lang: "en", text: "Changan CS55 Plus Premium" },
+      { lang: "es", text: ", con techo panorámico, " },
+      { lang: "en", text: "Apple CarPlay" },
+      { lang: "es", text: " inalámbrico y motor " },
+      { lang: "en", text: "turbo" },
+      { lang: "es", text: " que te va a encantar." }
+    ],
+    zh: "正在寻找一台有型的 SUV 吗？来认识全新 2026 款长安 CS55 Plus Premium，配备全景天窗、无线 Apple CarPlay 以及让你爱不释手的涡轮增压发动机。"
+  },
+  {
+    id: "auto-02",
+    title: "SUV 动力与配置缩写播报",
+    gender: "male",
+    speakerLabel: "Male · es-MX",
+    tags: ["SUV", "Geely Coolray", "CVT"],
+    audio: "./assets/audio/auto01_male.mp3",
+    duration: "15.2s",
+    segments: [
+      { lang: "es", text: "Esta " },
+      { lang: "en", text: "SUV" },
+      { lang: "es", text: " combina espacio y potencia: la 2026 " },
+      { lang: "en", text: "Geely Coolray Lite" },
+      { lang: "es", text: " viene con transmisión " },
+      { lang: "en", text: "CVT" },
+      { lang: "es", text: ", cámara 360 grados y control de crucero adaptativo para cualquier carretera." }
+    ],
+    zh: "这台 SUV 兼具空间与动力：2026 款吉利缤越 Coolray Lite 配备 CVT 变速箱、360 度全景影像以及适应各种路况的自适应巡航控制。"
+  },
+  {
+    id: "auto-03",
+    title: "豪华版车型卖点口播",
+    gender: "female",
+    speakerLabel: "Female · es-MX",
+    tags: ["Omoda 5 Luxury", "HD"],
+    audio: "./assets/audio/auto02_female.mp3",
+    duration: "11.7s",
+    segments: [
+      { lang: "es", text: "La nueva " },
+      { lang: "en", text: "Omoda 5 Luxury" },
+      { lang: "es", text: " lleva tu manejo al siguiente nivel con pantalla dual " },
+      { lang: "en", text: "HD" },
+      { lang: "es", text: ", carga inalámbrica y asistencias inteligentes de última generación." }
+    ],
+    zh: "全新欧萌达 Omoda 5 Luxury 以双高清联屏、无线充电与新一代智能驾驶辅助，将你的驾驶体验带入全新境界。"
+  },
+  {
+    id: "auto-04",
+    title: "混动四驱车系播报",
+    gender: "male",
+    speakerLabel: "Male · es-MX",
+    tags: ["Chirey Tiggo 7 Pro", "Sport / AWD"],
+    audio: "./assets/audio/auto02_male.mp3",
+    duration: "12.0s",
+    segments: [
+      { lang: "es", text: "Si buscas eficiencia sin perder fuerza, la " },
+      { lang: "en", text: "Chirey Tiggo 7 Pro" },
+      { lang: "es", text: " híbrida ofrece modo " },
+      { lang: "en", text: "Sport" },
+      { lang: "es", text: ", tracción " },
+      { lang: "en", text: "AWD" },
+      { lang: "es", text: " y un interior " },
+      { lang: "en", text: "Premium" },
+      { lang: "es", text: " pensado para toda la familia." }
+    ],
+    zh: "如果你追求高效又不失动力，奇瑞瑞虎 7 Pro 混动版提供 Sport 运动模式、AWD 全轮驱动以及为全家打造的 Premium 质感内饰。"
+  },
+  {
+    id: "auto-05",
+    title: "金融政策与促销口播",
+    gender: "female",
+    speakerLabel: "Female · es-MX",
+    tags: ["GWM H6 Premium", "Cashback"],
+    audio: "./assets/audio/auto03_female.mp3",
+    duration: "13.0s",
+    segments: [
+      { lang: "es", text: "¡Aprovecha este mes! Llévate tu nueva " },
+      { lang: "en", text: "GWM H6 Premium" },
+      { lang: "es", text: " 2026 con cero por ciento de comisión, bono especial de " },
+      { lang: "en", text: "cashback" },
+      { lang: "es", text: " y garantía extendida." }
+    ],
+    zh: "抓住本月优惠！开走全新 2026 款长城哈弗 H6 Premium，享零手续费、专属返现补贴与延保服务。"
+  },
+  {
+    id: "auto-06",
+    title: "展厅试驾邀约播报",
+    gender: "male",
+    speakerLabel: "Male · es-MX",
+    tags: ["Changan UNI-K 2WD", "Test Drive"],
+    audio: "./assets/audio/auto03_male.mp3",
+    duration: "13.2s",
+    segments: [
+      { lang: "es", text: "Agenda hoy tu " },
+      { lang: "en", text: "test drive" },
+      { lang: "es", text: " en nuestra agencia y siente la respuesta del " },
+      { lang: "en", text: "Changan UNI-K Premium 2WD" },
+      { lang: "es", text: ": diseño deportivo y tecnología " },
+      { lang: "en", text: "smart" },
+      { lang: "es", text: " desde el primer kilómetro." }
+    ],
+    zh: "今天就来我们门店预约试驾，亲身感受长安 UNI-K Premium 2WD 的驾控响应：从第一公里起尽享运动设计与智能科技。"
+  }
+];
 
-window.DEMO_SAMPLES = [
+window.GENERAL_CATEGORIES = [
+  { id: "all", label: "全部样例" },
+  { id: "daily", label: "日常高频混说" },
+  { id: "tech", label: "科技 / 职场术语" },
+  { id: "travel", label: "旅行与生活" },
+  { id: "switch", label: "跨句自由切换" }
+];
+
+window.GENERAL_SAMPLES = [
   {
-    id: "Case 01",
-    category: "intra",
-    title: "日常安排：句内多次西英无缝切换",
-    tags: ["句内混说 (Intra-sentential)", "自然口语", "双 AI 4.5/5"],
-    insight:
-      "考察模型在单句内连续出现西英切换时的语义理解与自然播报能力，回复保持统一说话人音色与地道西英韵律衔接。",
-    turns: [
-      {
-        role: "user",
-        label: "User（用户输入语音）",
-        meta: "for_Efrain · 6.44s · ES 主导 + EN 短语穿插",
-        qa: "✓ Dual-AI 4.5/5",
-        qaTitle: "gemini-4-argon: 4/5 (PASS) | gemini-3.1-pro-preview: 5/5 (PASS)",
-        audio: "./assets/audio/case01_user.mp3",
-        segments: [
-          { lang: "es", text: "Oye, hoy estoy súper ocupado porque tengo " },
-          { lang: "en", text: "a really tight deadline" },
-          { lang: "es", text: ", ¿me ayudas a " },
-          { lang: "en", text: "move our dinner to Friday" },
-          { lang: "es", text: "?" }
-        ],
-        zh: "喂，我今天超级忙因为有个特别紧的截止日期，你能帮我把晚饭改到周五吗？",
-        note: "包含两个高频英语短语嵌入西语主干句，切语流畅无误读。"
-      },
-      {
-        role: "model",
-        label: "Model（端到端语音回复）",
-        meta: "mx_female_ref02 · 10.49s · 自然混说回复",
-        qa: "✓ Dual-AI 4.5/5",
-        qaTitle: "gemini-4-argon: 4/5 (PASS) | gemini-3.1-pro-preview: 5/5 (PASS)",
-        audio: "./assets/audio/case01_model.mp3",
-        segments: [
-          { lang: "es", text: "¡Claro que sí, no te preocupes! " },
-          { lang: "en", text: "Let's move the dinner reservation " },
-          { lang: "es", text: "para el viernes a las ocho. Tú enfócate en terminar tu trabajo y luego celebramos." }
-        ],
-        zh: "当然可以，别担心！我们把晚饭预订改到周五晚上八点。你专心把工作做完，到时候我们再庆祝。",
-        note: "双 AI 评价：发音准确、音质清晰，在 'preocupes! Let's move...' 与 'reservation para el viernes' 处切换自然流畅。"
-      }
-    ]
+    id: "gen-01",
+    category: "daily",
+    title: "日常日程改约（句内多次切换）",
+    gender: "male",
+    speakerLabel: "Male · es-MX",
+    tags: ["Intra-sentential", "ES 主导"],
+    audio: "./assets/audio/case01_user.mp3",
+    duration: "6.4s",
+    segments: [
+      { lang: "es", text: "Oye, hoy estoy súper ocupado porque tengo " },
+      { lang: "en", text: "a really tight deadline" },
+      { lang: "es", text: ", ¿me ayudas a " },
+      { lang: "en", text: "move our dinner to Friday" },
+      { lang: "es", text: "?" }
+    ],
+    zh: "喂，我今天超级忙因为有个特别紧的截止日期，你能帮我把晚饭改到周五吗？"
   },
   {
-    id: "Case 02",
-    category: "work",
-    title: "技术与职场沟通：英语专业术语嵌入西语语法",
-    tags: ["科技/职场", "工程术语混说", "双 AI 4.5/5"],
-    insight:
-      "展示模型对西语区职场高频英语工程术语（pull request、deploy to staging、server timeout、latency、release）的精准发音与自然衔接。",
-    turns: [
-      {
-        role: "user",
-        label: "User（用户输入语音）",
-        meta: "mx_male_ref02 · 6.25s · 西语技术讨论 + 英语术语",
-        qa: "✓ Dual-AI 4.5/5",
-        qaTitle: "gemini-4-argon: 4/5 (PASS) | gemini-3.1-pro-preview: 5/5 (PASS)",
-        audio: "./assets/audio/case02_user.mp3",
-        segments: [
-          { lang: "es", text: "¿Ya pudiste revisar el " },
-          { lang: "en", text: "pull request" },
-          { lang: "es", text: " antes de hacer el " },
-          { lang: "en", text: "deploy to staging" },
-          { lang: "es", text: "? Es que el " },
-          { lang: "en", text: "latency" },
-          { lang: "es", text: " subió un poco." }
-        ],
-        zh: "在部署到预发布环境之前，你已经看完那个 Pull Request 了吗？因为延迟稍微上升了一点。",
-        note: "西语动词短语 'hacer el deploy' 与英语术语自然融合。"
-      },
-      {
-        role: "model",
-        label: "Model（端到端语音回复）",
-        meta: "mx_female_ref02 · 11.60s · 工程上下文回复",
-        qa: "✓ Dual-AI 4.5/5",
-        qaTitle: "gemini-4-argon: 4/5 (PASS) | gemini-3.1-pro-preview: 5/5 (PASS)",
-        audio: "./assets/audio/case02_model.mp3",
-        segments: [
-          { lang: "es", text: "Sí, acabo de revisar los cambios. " },
-          { lang: "en", text: "The server timeout " },
-          { lang: "es", text: "está causando ese pico de " },
-          { lang: "en", text: "latency" },
-          { lang: "es", text: ". Te dejé un comentario en el " },
-          { lang: "en", text: "pull request" },
-          { lang: "es", text: " para que lo arreglemos antes del " },
-          { lang: "en", text: "release" },
-          { lang: "es", text: "." }
-        ],
-        zh: "是的，我刚看完改动。服务端超时导致了那个延迟峰值。我在 Pull Request 里给你留了评论，我们在正式发布前一起修一下。",
-        note: "双 AI 评价：四个英语技术词无缝嵌入西语语流，清晰准确、节奏自然。"
-      }
-    ]
+    id: "gen-02",
+    category: "daily",
+    title: "日常口语回复（自然韵律衔接）",
+    gender: "female",
+    speakerLabel: "Female · es-MX",
+    tags: ["Intra-sentential", "ES 主导"],
+    audio: "./assets/audio/case01_model.mp3",
+    duration: "10.5s",
+    segments: [
+      { lang: "es", text: "¡Claro que sí, no te preocupes! " },
+      { lang: "en", text: "Let's move the dinner reservation " },
+      { lang: "es", text: "para el viernes a las ocho. Tú enfócate en terminar tu trabajo y luego celebramos." }
+    ],
+    zh: "当然可以，别担心！我们把晚饭预订改到周五晚上八点。你专心把工作做完，到时候我们再庆祝。"
   },
   {
-    id: "Case 03",
-    category: "multi",
-    title: "多轮对话：语种偏好动态跟随",
-    tags: ["多轮对话", "上下文记忆", "语种自适应"],
-    insight:
-      "验证在连续多轮交互中，当用户的西英混说比例发生变化时，模型既能记住前文地点细节（Roma Norte），又能动态匹配用户的沟通语言习惯。",
-    turns: [
-      {
-        role: "user",
-        label: "User · 第 1 轮",
-        meta: "for_Efrain · 5.99s · EN 主导 + ES 穿插",
-        qa: "✓ Dual-AI 4.5/5",
-        qaTitle: "gemini-4-argon: 4/5 (PASS) | gemini-3.1-pro-preview: 5/5 (PASS)",
-        audio: "./assets/audio/case03_t1_user.mp3",
-        segments: [
-          { lang: "en", text: "Hey, I'm planning a weekend trip to " },
-          { lang: "es", text: "Ciudad de México" },
-          { lang: "en", text: ", any recommendations for " },
-          { lang: "es", text: "comida callejera" },
-          { lang: "en", text: "?" }
-        ],
-        zh: "嗨，我计划周末去墨西哥城玩，有什么街头美食推荐吗？"
-      },
-      {
-        role: "model",
-        label: "Model · 第 1 轮",
-        meta: "anaymiel · 9.48s · 跟随 EN 主导并保留地道西语菜名",
-        qa: "✓ Dual-AI 4.5/5",
-        qaTitle: "gemini-4-argon: 4/5 (PASS) | gemini-3.1-pro-preview: 5/5 (PASS)",
-        audio: "./assets/audio/case03_t1_model.mp3",
-        segments: [
-          { lang: "en", text: "You definitely have to try " },
-          { lang: "es", text: "tacos al pastor" },
-          { lang: "en", text: " and fresh " },
-          { lang: "es", text: "churros con chocolate" },
-          { lang: "en", text: " in Roma Norte. The street food scene there is amazing!" }
-        ],
-        zh: "你一定要在 Roma Norte 尝尝牧羊人烤肉塔可和现做的巧克力吉事果，那里的街头美食氛围超棒！"
-      },
-      {
-        role: "user",
-        label: "User · 第 2 轮",
-        meta: "for_Efrain · 4.83s · 西语感叹 + 英语追问",
-        qa: "✓ Dual-AI 4.5/5",
-        qaTitle: "gemini-4-argon: 4/5 (PASS) | gemini-3.1-pro-preview: 5/5 (PASS)",
-        audio: "./assets/audio/case03_t2_user.mp3",
-        segments: [
-          { lang: "es", text: "¡Qué rico! " },
-          { lang: "en", text: "And is it easy to get around by taxi or public transit?" }
-        ],
-        zh: "听起来太好吃了！那在那边坐出租车或者公共交通出行方便吗？"
-      },
-      {
-        role: "model",
-        label: "Model · 第 2 轮",
-        meta: "anaymiel · 7.97s · ES 主导回复 + EN 补充建议",
-        qa: "Dual-AI 4.0/5",
-        qaTitle: "gemini-4-argon: 3/5 (音质干净切语流畅，英语略带自然西语口音) | gemini-3.1-pro-preview: 5/5 (PASS)",
-        audio: "./assets/audio/case03_t2_model.mp3",
-        segments: [
-          { lang: "es", text: "¡Súper fácil! En Roma Norte puedes caminar casi a todos lados, " },
-          { lang: "en", text: "and for longer trips, a taxi is super cheap and easy." }
-        ],
-        zh: "非常方便！在 Roma Norte 几乎去哪儿都能步行，如果距离远的话打车也超级便宜省事。",
-        note: "看点：第 1 轮跟随英语主导，第 2 轮自然切回西语主导并承接 'Roma Norte' 上下文。"
-      }
-    ]
+    id: "gen-03",
+    category: "tech",
+    title: "工程研发沟通（术语嵌入西语）",
+    gender: "male",
+    speakerLabel: "Male · es-MX",
+    tags: ["Pull Request", "Deploy", "Latency"],
+    audio: "./assets/audio/case02_user.mp3",
+    duration: "6.3s",
+    segments: [
+      { lang: "es", text: "¿Ya pudiste revisar el " },
+      { lang: "en", text: "pull request" },
+      { lang: "es", text: " antes de hacer el " },
+      { lang: "en", text: "deploy to staging" },
+      { lang: "es", text: "? Es que el " },
+      { lang: "en", text: "latency" },
+      { lang: "es", text: " subió un poco." }
+    ],
+    zh: "在部署到预发布环境之前，你已经看完那个 Pull Request 了吗？因为延迟稍微上升了一点。"
   },
   {
-    id: "Case 04",
+    id: "gen-04",
+    category: "tech",
+    title: "线上问题排查播报",
+    gender: "female",
+    speakerLabel: "Female · es-MX",
+    tags: ["Server Timeout", "Release"],
+    audio: "./assets/audio/case02_model.mp3",
+    duration: "11.6s",
+    segments: [
+      { lang: "es", text: "Sí, acabo de revisar los cambios. " },
+      { lang: "en", text: "The server timeout " },
+      { lang: "es", text: "está causando ese pico de " },
+      { lang: "en", text: "latency" },
+      { lang: "es", text: ". Te dejé un comentario en el " },
+      { lang: "en", text: "pull request" },
+      { lang: "es", text: " para que lo arreglemos antes del " },
+      { lang: "en", text: "release" },
+      { lang: "es", text: "." }
+    ],
+    zh: "是的，我刚看完改动。服务端超时导致了那个延迟峰值。我在 Pull Request 里给你留了评论，我们在正式发布前一起修一下。"
+  },
+  {
+    id: "gen-05",
+    category: "travel",
+    title: "墨西哥城旅行咨询（EN 主导 + ES 地名）",
+    gender: "male",
+    speakerLabel: "Male · es-MX",
+    tags: ["EN 主导", "专有名词"],
+    audio: "./assets/audio/case03_t1_user.mp3",
+    duration: "6.0s",
+    segments: [
+      { lang: "en", text: "Hey, I'm planning a weekend trip to " },
+      { lang: "es", text: "Ciudad de México" },
+      { lang: "en", text: ", any recommendations for " },
+      { lang: "es", text: "comida callejera" },
+      { lang: "en", text: "?" }
+    ],
+    zh: "嗨，我计划周末去墨西哥城玩，有什么街头美食推荐吗？"
+  },
+  {
+    id: "gen-06",
+    category: "travel",
+    title: "美食推荐播报（EN 主导 + 地道西语菜名）",
+    gender: "female",
+    speakerLabel: "Female · es-MX",
+    tags: ["EN 主导", "地道菜名"],
+    audio: "./assets/audio/case03_t1_model.mp3",
+    duration: "9.5s",
+    segments: [
+      { lang: "en", text: "You definitely have to try " },
+      { lang: "es", text: "tacos al pastor" },
+      { lang: "en", text: " and fresh " },
+      { lang: "es", text: "churros con chocolate" },
+      { lang: "en", text: " in Roma Norte. The street food scene there is amazing!" }
+    ],
+    zh: "你一定要在 Roma Norte 尝尝牧羊人烤肉塔可和现做的巧克力吉事果，那里的街头美食氛围超棒！"
+  },
+  {
+    id: "gen-07",
     category: "switch",
-    title: "跨句切换与指令遵循：混说输入 → 指定双语结构输出",
-    tags: ["跨句切换", "指令遵循", "双 AI 4.5/5"],
-    insight:
-      "展示模型不仅能被动混说，还能准确听懂双语混合指令，按用户要求用英语讲解地道西语表达差异。",
-    turns: [
-      {
-        role: "user",
-        label: "User（用户输入语音）",
-        meta: "mx_male_ref02 · 7.18s · 西英混说提问 + 指定回复语种",
-        qa: "✓ Dual-AI 4.5/5",
-        qaTitle: "gemini-4-argon: 4/5 (PASS) | gemini-3.1-pro-preview: 5/5 (PASS)",
-        audio: "./assets/audio/case04_user.mp3",
-        segments: [
-          { lang: "en", text: "How do I say 'I'm running five minutes late' " },
-          { lang: "es", text: "de forma natural en español, y explícame la diferencia en inglés?" }
-        ],
-        zh: "用西班牙语怎么自然地表达“我晚到五分钟”，并用英语给我解释一下区别？"
-      },
-      {
-        role: "model",
-        label: "Model（端到端语音回复）",
-        meta: "mx_female_ref02 · 13.19s · 严格遵循双语结构指令",
-        qa: "✓ Dual-AI 4.5/5",
-        qaTitle: "gemini-4-argon: 4/5 (PASS) | gemini-3.1-pro-preview: 5/5 (PASS)",
-        audio: "./assets/audio/case04_model.mp3",
-        segments: [
-          { lang: "en", text: "The most natural way is " },
-          { lang: "es", text: "'Llego en cinco minutos'" },
-          { lang: "en", text: " or " },
-          { lang: "es", text: "'Voy cinco minutos tarde'" },
-          { lang: "en", text: ". The first one sounds warmer and focuses on when you'll arrive, while the second directly mentions being late." }
-        ],
-        zh: "最自然的说法是 'Llego en cinco minutos' 或 'Voy cinco minutos tarde'。第一种听起来更柔和，强调到达时间；第二种则直接说自己迟到了。",
-        note: "双 AI 评价：英语解释清晰自然，嵌入的两句西语例句发音地道，指令遵循精准。"
-      }
-    ]
+    title: "跨句自由切换（EN 提问 → ES 补充）",
+    gender: "male",
+    speakerLabel: "Male · es-MX",
+    tags: ["Inter-sentential"],
+    audio: "./assets/audio/case04_user.mp3",
+    duration: "7.2s",
+    segments: [
+      { lang: "en", text: "How do I say 'I'm running five minutes late' " },
+      { lang: "es", text: "de forma natural en español, y explícame la diferencia en inglés?" }
+    ],
+    zh: "用西班牙语怎么自然地表达“我晚到五分钟”，并用英语给我解释一下区别？"
+  },
+  {
+    id: "gen-08",
+    category: "switch",
+    title: "双语例句穿插讲解",
+    gender: "female",
+    speakerLabel: "Female · es-MX",
+    tags: ["Inter-sentential", "例句穿插"],
+    audio: "./assets/audio/case04_model.mp3",
+    duration: "13.2s",
+    segments: [
+      { lang: "en", text: "The most natural way is " },
+      { lang: "es", text: "'Llego en cinco minutos'" },
+      { lang: "en", text: " or " },
+      { lang: "es", text: "'Voy cinco minutos tarde'" },
+      { lang: "en", text: ". The first one sounds warmer and focuses on when you'll arrive, while the second directly mentions being late." }
+    ],
+    zh: "最自然的说法是 'Llego en cinco minutos' 或 'Voy cinco minutos tarde'。第一种听起来更柔和，强调到达时间；第二种则直接说自己迟到了。"
   }
 ];
