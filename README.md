@@ -87,20 +87,6 @@
 - **zh-MY**：*“这台 SUV 月供 RM899，头期我们帮你压到最低，保险也包。要不要安排试驾？”*
 - **en-SG**：*“This one COE included, OMV quite low — about $1.2k a month. Come down for a test drive?”*
 
-### replace 规则：只有墨西哥西语用音素
-
-下表是 replace 规则表（`correct_text.jsonl`）里的写法。**只有 es-MX 走音素，其余语种全部用纯文本**，正好形成对比。
-
-| 市场 / 语种 | SUV 的 replace 规则 | 说明 |
-|---|---|---|
-| 墨西哥 · es-MX | `[EH1][S] [Y][UW1] [V][IY1]` | 音素 |
-| 澳洲 · en-AU | `S,U,V` | 文本 |
-| 新加坡 · en-SG | `S,U,V` | 文本 |
-| 马来西亚 · ms-MY | `S U V` | 文本 |
-| 马来西亚 · en-MY | 不替换 | 文本 |
-| 马来西亚 · zh-MY | `SUV`（保留原词） | 文本 |
-| 巴西 · pt-BR | 不替换 | 文本 |
-
 ## 音频与音色
 
 - 合成引擎：内部 TTS 服务，es-MX 男声 / 女声各一，同一说话人在所有样例中保持一致。
