@@ -40,12 +40,12 @@
 
 覆盖 SUV 卖点、智能座舱、动力与变速箱、豪华配置、金融促销、试驾邀约六类典型营销脚本，术语密度按真实投放话术配置。
 
-**每条音频下方只列出走音素的英文词**（橙色块，形如 `原词 → 音素`），其余替换不展示：
+**每条音频下方只列出特殊处理的词**（橙色块，形如 `原词 → 写法`）：音素词给音素，像 AWD 这类缩写给英文全称，其余替换不展示。
 
 | 原词 | 音素 |
 |---|---|
 | SUV | `[EH1][S] [Y][UW1] [V][IY1]` |
-| CVT | `cé-úve-té` |
+| AWD | `all wheel drive` |
 | Luxury | `[L][AH1][K][SH][ER0][IY0]` |
 | GWM | `[JH][IY1] [D][AH1][B][AH0][L][Y][UW0] [EH1][M]` |
 | Geely | `[JH][IY1] [L][IY1]` |
@@ -77,6 +77,7 @@
 
 ### 一句本地话术示例
 
+- **es-MX**：*“¿Buscas una SUV con estilo? Conoce la nueva 2026 Changan CS55 Plus Premium, con Apple CarPlay inalámbrico.”*
 - **en-AU**：*“G’day! This ute’s got the lot — tow bar, bull bar, rego sorted. Fancy a test drive this arvo?”*
 - **pt-BR**：*“Essa SUV tem câmbio CVT e IPVA pago no primeiro ano. Quer simular o financiamento?”*
 - **ms-MY**：*“Kereta ini ansuran serendah RM899 sebulan, insurans pun kami uruskan. Nak test drive hari ini?”*

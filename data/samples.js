@@ -66,7 +66,7 @@ window.AUTOMOTIVE_SAMPLES = [
   },
   {
     id: "auto-04",
-    replace: [],
+    replace: [{"from": "AWD", "to": "all wheel drive"}],
     title: "混动四驱车系播报",
     gender: "male",
     speakerLabel: "Male · es-MX",
