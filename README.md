@@ -1,44 +1,103 @@
-# Spanglish S2S Demo — 西语·英语混说端到端语音对话展示页
+# Aimotion · 汽车营销场景 es-MX ⇄ EN 混说 TTS Demo
 
-面向**能力展示与技术面试**设计的轻量级 GitHub Pages Demo 页面，采用纯静态 `HTML / CSS / JS`，零依赖、零构建，开箱即用。
+面向**拉美汽车营销**的墨西哥西语（es-MX）与英语混说语音合成展示页，用来验证一件事：当车型全称、配置代号和营销话术必须按英文原词嵌进西语句子里时，TTS 能不能读得像当地销售在说话。
+
+🔊 **在线试听**：https://antrofyo.github.io/es-mx-code-switch-demo/
+
+---
+
+## 关于 Aimotion
+
+Aimotion 面向汽车这类**高价值、长决策周期**行业，提供 AI 驱动的销售与营销解决方案，业务覆盖美洲、欧洲、亚太，在新加坡、吉隆坡、墨西哥城设有办公室。
+
+核心产品是 **Octo 套件**，围绕汽车营销的全链路：内容生产 → 直播获客 → 线索互动 → 数据复盘 → AI 推荐优化。
+
+| 产品 | 作用 |
+|---|---|
+| **Octo Cut** | 智能内容创作与剪辑，批量产出营销素材 |
+| **Octo Live** | 数字人直播，7×24 不间断开播 |
+| **Octo Agent** | 直播 / 在线接待智能体，拟人化接管对话 |
+| **Octo Dashboard** | 跨平台实时监控与投放分析 |
+| **Octo GEO** | 面向汽车行业的 AI 推荐优化 |
+
+官网：https://ai-motion.ai
+
+## 为什么专门做一个 es-MX ⇄ EN 混说 Demo
+
+墨西哥是拉美业务的核心市场，当地消费者说话天然是 Spanglish：西语搭骨架，车系名和配置词原样蹦英文。一条 30 秒的车型口播里，会出现 `SUV`、`2026 Changan CS55 Plus Premium`、`CVT`、`AWD`、`2WD`、`Apple CarPlay`、`cashback`、`test drive` 这类词——**读成西语发音就是营销事故**（`SUV` 读成「埃苏乌韦」、`Premium` 读成「普雷米乌姆」，听众立刻觉得这不是本地人在卖车）。
+
+所以这个 Demo 只考核三件事：
+
+1. **术语发音准确**：英文车型 / 配置词保持英文读法，不被西语化拼读；
+2. **语码切换自然**：单句内多次切换不卡顿、不吞词、不换气断层；
+3. **音色一致**：同一说话人跨语种输出，音色与韵律不漂移。
+
+## 页面内容
+
+共 **14 条真实合成音频**，分两个板块：
+
+**01 车型车系与车载营销混说播报（6 条，男女声交替）**
+
+覆盖 SUV 卖点、智能座舱、动力与变速箱、豪华配置、金融促销、试驾邀约六类典型营销脚本，术语密度按真实投放话术配置。
+
+**02 多场景西英混说合成展示（8 条）**
+
+日常改约、工程研发沟通、墨西哥城旅行咨询、跨句自由切换等场景，用于对比「术语密集」与「生活化」两种语境下的自然度差异。
+
+**交互能力**
+
+- 西语（橙）/ 英语（蓝）语码切换点高亮开关
+- 中文对照一键显示 / 隐藏（方便不懂西语的评审快速理解）
+- 播放倍速 0.85x / 1.0x / 1.2x
+- 音频互斥播放，移动端自动转卡片布局
+
+## 音频与音色
+
+- 合成引擎：内部 Vesta TTS 服务，es-MX 男声 / 女声各一，同一说话人在所有样例中保持一致。
+- 质量把关：每条音频经多轮重合成与盲听抽检优选，保留术语读音准确、切换自然的版本。
+- 格式：MP3，单条 6–15 秒，整包约 3 MB。
 
 ## 目录结构
 
 ```text
 .
 ├── index.html          # 主展示页
-├── style.css           # 页面样式（支持桌面端与移动端）
-├── app.js              # 交互逻辑（分类筛选、西/英高亮、中译开关、音频互斥播放与倍速）
+├── style.css           # 样式（含移动端卡片布局）
+├── app.js              # 交互逻辑（高亮 / 中译 / 倍速 / 互斥播放）
 ├── data/
-│   └── samples.js      # 所有对话样例数据（音频路径、西英文本、中文译文、面试看点）
-└── assets/
-    └── audio/          # 放置真实音频文件（建议 .mp3 或 .wav）
+│   └── samples.js      # 样例数据：音频路径、西英分段文本、中译、标签
+└── assets/audio/       # 14 条 MP3（6 条车型 + 8 条通用）
 ```
 
-## 快速替换为你的真实样例
+## 本地预览
 
-1. **放入音频文件**：将你的真实对话音频（如 `case01_user.mp3`、`case01_model.mp3`）放入 `assets/audio/` 目录。
-   > 建议：为了保证 GitHub Pages 加载流畅，音频优先使用 `.mp3` 或 `16kHz/24kHz` 单声道 `.wav`。
-2. **编辑 `data/samples.js`**：按需修改 `DEMO_SAMPLES` 中的音频路径、西英分段文本（`segments`）、中文对照（`zh`）以及面试讲解要点（`insight`）。
-3. **本地预览**：直接双击 `index.html` 在浏览器打开，或在当前目录运行：
-   ```bash
-   python3 -m http.server 8000
-   ```
-   然后访问 `http://localhost:8000`。
+```bash
+# 方式一：直接双击 index.html（用 samples.js 而非 fetch，无需起服务）
+open index.html
 
-## 一键部署到 GitHub Pages
+# 方式二：起本地静态服务
+python3 -m http.server 8000
+# 访问 http://127.0.0.1:8000
+```
 
-1. 在 GitHub 上新建一个仓库（例如 `spanglish-s2s-demo`）。
-2. 将当前目录推送到仓库的 `main` 分支：
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: add Spanglish S2S demo page"
-   git branch -M main
-   git remote add origin https://github.com/<你的用户名>/<仓库名>.git
-   git push -u origin main
-   ```
-3. 打开仓库的 **Settings → Pages → Build and deployment**：
-   - **Source** 选择 `Deploy from a branch`
-   - **Branch** 选择 `main` / `/ (root)`，点击 **Save**
-4. 等待约 1 分钟，即可通过 `https://<你的用户名>.github.io/<仓库名>/` 访问（面试时可直接发链接或投屏演示）。
+## 新增一条样例
+
+1. 把音频放进 `assets/audio/`，命名如 `auto04_female.mp3`；
+2. 在 `data/samples.js` 追加一条：`id / title / gender / speakerLabel / tags / audio / duration / segments / zh`；
+3. `segments` 按 `{ lang: "es" | "en", text: "..." }` 切分，页面自动渲染高亮；`zh` 为中文对照。
+
+## 部署
+
+已启用 GitHub Pages（`main` 分支根目录，`Deploy from a branch`）。推送到 `main` 后约 1 分钟自动构建，访问：
+
+https://antrofyo.github.io/es-mx-code-switch-demo/
+
+## Roadmap
+
+- [ ] 补一套 pt-BR（巴西葡语）混说样例，覆盖巴西市场
+- [ ] 增加 A/B 对比模式，同一文案多音色并排试听
+- [ ] 支持一键批量重合成：给文案直接出片
+
+---
+
+© Aimotion · 本页用于能力展示与内部评审，样例文案为虚构营销脚本。
