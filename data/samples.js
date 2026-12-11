@@ -6,7 +6,7 @@
 window.AUTOMOTIVE_SAMPLES = [
   {
     id: "auto-01",
-    replace: [{"t": "¿Buscas una "}, {"t": "[EH1][S] [Y][UW1] [V][IY1]", "c": true}, {"t": " con estilo? Conoce la nueva "}, {"t": "dos mil veintiséis", "c": true}, {"t": " "}, {"t": "changan cé-ése cincuenta y cinco plass", "c": true}, {"t": " Premium, con techo panorámico, Apple CarPlay inalámbrico y motor turbo que te va a encantar."}],
+    replace: [{"from": "SUV", "to": "[EH1][S] [Y][UW1] [V][IY1]"}, {"from": "2026", "to": "dos mil veintiséis"}, {"from": "Changan CS55 Plus", "to": "changan cé-ése cincuenta y cinco plass"}],
     title: "SUV 车型与智能座舱播报",
     gender: "female",
     speakerLabel: "Female · es-MX",
@@ -28,7 +28,7 @@ window.AUTOMOTIVE_SAMPLES = [
   },
   {
     id: "auto-02",
-    replace: [{"t": "Esta "}, {"t": "[EH1][S] [Y][UW1] [V][IY1]", "c": true}, {"t": " combina espacio y potencia: la "}, {"t": "dos mil veintiséis", "c": true}, {"t": " "}, {"t": "[JH][IY1] [L][IY1]", "c": true}, {"t": " Coolray "}, {"t": "light", "c": true}, {"t": " viene con transmisión "}, {"t": "cé-úve-té", "c": true}, {"t": ", cámara 360 grados y control de crucero adaptativo para cualquier carretera."}],
+    replace: [{"from": "SUV", "to": "[EH1][S] [Y][UW1] [V][IY1]"}, {"from": "2026", "to": "dos mil veintiséis"}, {"from": "Geely", "to": "[JH][IY1] [L][IY1]"}, {"from": "Lite", "to": "light"}, {"from": "CVT", "to": "cé-úve-té"}],
     title: "SUV 动力与配置缩写播报",
     gender: "male",
     speakerLabel: "Male · es-MX",
@@ -48,7 +48,7 @@ window.AUTOMOTIVE_SAMPLES = [
   },
   {
     id: "auto-03",
-    replace: [{"t": "La nueva Omoda 5 "}, {"t": "[L][AH1][K][SH][ER0][IY0]", "c": true}, {"t": " lleva tu manejo al siguiente nivel con pantalla dual HD, carga inalámbrica y asistencias inteligentes de última generación."}],
+    replace: [{"from": "Luxury", "to": "[L][AH1][K][SH][ER0][IY0]"}],
     title: "豪华版车型卖点口播",
     gender: "female",
     speakerLabel: "Female · es-MX",
@@ -66,7 +66,7 @@ window.AUTOMOTIVE_SAMPLES = [
   },
   {
     id: "auto-04",
-    replace: [{"t": "Si buscas eficiencia sin perder fuerza, la Chirey Tiggo 7 Pro híbrida ofrece modo Sport, tracción "}, {"t": "all wheel drive", "c": true}, {"t": " y un interior Premium pensado para toda la familia."}],
+    replace: [{"from": "AWD", "to": "all wheel drive"}],
     title: "混动四驱车系播报",
     gender: "male",
     speakerLabel: "Male · es-MX",
@@ -88,7 +88,7 @@ window.AUTOMOTIVE_SAMPLES = [
   },
   {
     id: "auto-05",
-    replace: [{"t": "¡Aprovecha este mes! Llévate tu nueva "}, {"t": "[JH][IY1] [D][AH1][B][AH0][L][Y][UW0] [EH1][M]", "c": true}, {"t": " "}, {"t": "háche-seis", "c": true}, {"t": " Premium "}, {"t": "dos mil veintiséis", "c": true}, {"t": " con cero por ciento de comisión, bono especial de cashback y garantía extendida."}],
+    replace: [{"from": "GWM", "to": "[JH][IY1] [D][AH1][B][AH0][L][Y][UW0] [EH1][M]"}, {"from": "H6", "to": "háche-seis"}, {"from": "2026", "to": "dos mil veintiséis"}],
     title: "金融政策与促销口播",
     gender: "female",
     speakerLabel: "Female · es-MX",
@@ -106,7 +106,7 @@ window.AUTOMOTIVE_SAMPLES = [
   },
   {
     id: "auto-06",
-    replace: [{"t": "Agenda hoy tu test drive en nuestra agencia y siente la respuesta del "}, {"t": "changan [Y][UW1] [N][IY1] [K][EY1]", "c": true}, {"t": " Premium "}, {"t": "dos-dóble-ú-dé", "c": true}, {"t": ": diseño deportivo y tecnología smart desde el primer kilómetro."}],
+    replace: [{"from": "Changan", "to": "changan"}, {"from": "UNI-K", "to": "[Y][UW1] [N][IY1] [K][EY1]"}, {"from": "2WD", "to": "dos-dóble-ú-dé"}],
     title: "展厅试驾邀约播报",
     gender: "male",
     speakerLabel: "Male · es-MX",

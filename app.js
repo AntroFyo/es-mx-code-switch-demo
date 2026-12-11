@@ -41,13 +41,14 @@
 
   function renderReplace(sample) {
     if (!Array.isArray(sample.replace) || !sample.replace.length) return "";
-    const body = sample.replace
-      .map((seg) => {
-        const t = escapeHtml(seg.t);
-        return seg.c ? `<code>${t}</code>` : t;
+    const chips = sample.replace
+      .map((pair) => {
+        const from = escapeHtml(pair.from);
+        const to = escapeHtml(pair.to);
+        return `<span class="ti-pair"><span class="ti-from">${from}</span><span class="ti-arrow">→</span><code>${to}</code></span>`;
       })
       .join("");
-    return `<p class="tts-input"><span class="ti-label">replace</span>${body}</p>`;
+    return `<p class="tts-input"><span class="ti-label">replace</span>${chips}</p>`;
   }
 
   function renderTable(list) {

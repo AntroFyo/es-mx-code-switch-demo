@@ -40,14 +40,18 @@
 
 覆盖 SUV 卖点、智能座舱、动力与变速箱、豪华配置、金融促销、试驾邀约六类典型营销脚本，术语密度按真实投放话术配置。
 
-**每条音频下方同时给出 replace 后的文本**（橙色块），可以直接对照「文案原文 → 实际送进 TTS 的文本」：
+**每条音频下方只列出被 replace 的词**（橙色块，形如 `原词 → 送进 TTS 的写法`），不展示整段替换后的文本：
 
-| 原文 | replace 后送进 TTS 的文本 |
+| 原词 | 送进 TTS 的写法 |
 |---|---|
-| ¿Buscas una **SUV**…la nueva **2026 Changan CS55 Plus Premium**… | ¿Buscas una `[EH1][S] [Y][UW1] [V][IY1]`…la nueva `dos mil veintiséis changan cé-ése cincuenta y cinco plass` Premium… |
-| Esta **SUV**…la **2026 Geely Coolray Lite**…transmisión **CVT**… | Esta `[EH1][S] [Y][UW1] [V][IY1]`…la `dos mil veintiséis` `[JH][IY1] [L][IY1]` Coolray `light`…transmisión `cé-úve-té`… |
-| …la nueva **GWM H6 Premium 2026**… | …la nueva `[JH][IY1] [D][AH1][B][AH0][L][Y][UW0] [EH1][M] háche-seis` Premium `dos mil veintiséis`… |
-| …del **Changan UNI-K Premium 2WD**… | …del `changan [Y][UW1] [N][IY1] [K][EY1] Premium dos-dóble-ú-dé`… |
+| SUV | `[EH1][S] [Y][UW1] [V][IY1]` |
+| 2026 | `dos mil veintiséis` |
+| CVT | `cé-úve-té` |
+| AWD | `all wheel drive` |
+| Luxury | `[L][AH1][K][SH][ER0][IY0]` |
+| GWM | `[JH][IY1] [D][AH1][B][AH0][L][Y][UW0] [EH1][M]` |
+| UNI-K | `[Y][UW1] [N][IY1] [K][EY1]` |
+| 2WD | `dos-dóble-ú-dé` |
 
 **02 多场景西英混说合成展示（8 条）**
 

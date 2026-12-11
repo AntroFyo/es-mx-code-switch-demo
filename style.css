@@ -883,3 +883,23 @@ body.hide-zh .translation-zh {
   font-size: 0.94em;
   word-break: break-word;
 }
+
+.ti-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 14px 6px 0;
+  vertical-align: middle;
+}
+.ti-from {
+  font-weight: 600;
+  color: var(--text-main);
+  white-space: nowrap;
+}
+.ti-arrow {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.tts-input code {
+  white-space: nowrap;
+}
