@@ -4,22 +4,12 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>es-MX ⇄ EN Code-Switching TTS Demo</title>
-  <meta name="description" content="墨西哥西语（es-MX）与英语句内混说的语音合成演示页：车型车系、配置缩写、营销话术与多市场本地化读法的真实合成样例。" />
-  <meta name="theme-color" content="#ffffff" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="es-MX ⇄ EN Code-Switching TTS Demo" />
-  <meta property="og:description" content="汽车营销场景下的墨西哥西语 × 英语混说语音合成样例：14 条 es-MX 与 6 条马来语试听，附 replace 规则与多市场语种覆盖。" />
-  <meta property="og:url" content="https://antrofyo.github.io/es-mx-code-switch-demo/" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23f97316'/%3E%3Ctext x='50' y='66' font-size='46' text-anchor='middle' fill='white' font-family='sans-serif'%3E%E2%87%84%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-  <noscript>
-    <div class="noscript-note">本页的试听表格由 JavaScript 动态渲染，请开启 JavaScript 后刷新页面。</div>
-  </noscript>
   <!-- Sticky Top Navigation -->
   <header class="navbar">
     <div class="container nav-inner">
@@ -80,30 +70,18 @@
           </div>
         </div>
 
-        <div class="about-brand">
-          <div class="about-brand-body">
-            <span class="ab-kicker">业务背景 · Aimotion</span>
-            <h3>为汽车这类高价值、长决策周期行业，做 AI 销售与营销</h3>
-            <p>
-              Aimotion 是一家总部位于硅谷的 AI 公司，提出面向长决策周期行业的「长周期任务模型」（long horizon task model），把从内容生产、线索获取，到潜客培育、试驾邀约与成交转化的整条购车旅程，做成可配置的 AI 能力。业务覆盖美洲、欧洲与亚太市场，服务对象从大型车企集团到区域经销商。
-            </p>
-            <p class="ab-relevance">
-              本页的 es-MX ⇄ EN 混说样例，对应的正是这套能力在墨西哥市场最基础的一环——做车型口播、直播话术和试驾邀约时，先把配置缩写与车系名读对。
-            </p>
+        <div class="about-inline">
+          <div class="about-inline-head">
+            <span class="ai-kicker">业务背景 · About Aimotion</span>
+            <p>Aimotion 是一家总部位于硅谷的 AI 销售营销公司，聚焦汽车等高价值、长决策周期行业，业务覆盖美洲、欧洲与亚太。本页展示的西英混说与多市场语音合成能力，正是此类业务中的典型内容生产场景。</p>
           </div>
-          <div class="about-brand-products">
-            <span class="ab-products-label">Octo 套件</span>
-            <ul>
-              <li><b>Octo Cut</b><span>内容生产与剪辑</span></li>
-              <li><b>Octo Live</b><span>数字人直播</span></li>
-              <li><b>Octo Agent</b><span>直播互动承接</span></li>
-              <li><b>Octo Dashboard</b><span>跨平台数据看板</span></li>
-              <li><b>Octo GEO</b><span>AI 推荐优化</span></li>
-            </ul>
+          <div class="about-inline-facts">
+            <span><b>Octo 套件</b>Cut / Live / Agent / Dashboard</span>
+            <span><b>长周期任务模型</b>5+TB 预训练数据</span>
+            <span><b>李沐</b>出任联合创始人兼 CTO</span>
+            <span><b>A 轮融资</b>BAI Capital 领投数千万美元</span>
           </div>
-          <p class="about-brand-note">
-            公司定位与产品信息整理自 Aimotion 官网（2026 年），仅作业务背景说明。
-          </p>
+          <p class="about-inline-note">信息整理自公开资料（公司官网及媒体报道，2026 年），仅作业务场景背景说明。</p>
         </div>
       </div>
     </div>
@@ -135,7 +113,7 @@
     </div>
   </section>
 
-  <!-- Section 01: Automotive Models & Trims (Primary Showcase) -->
+  <!-- Section 1: Automotive Models & Trims (Primary Showcase) -->
   <section id="automotive" class="section">
     <div class="container">
       <div class="section-header">
@@ -150,7 +128,7 @@
     </div>
   </section>
 
-  <!-- Section 02: Malay (ms-MY) Automotive Marketing -->
+  <!-- Section 2: Malay (ms-MY) Automotive Marketing -->
   <section id="malay" class="section">
     <div class="container">
       <div class="section-header">
@@ -164,7 +142,7 @@
     </div>
   </section>
 
-  <!-- Section 03: General Code-Switching & Multi-Scenario TTS -->
+  <!-- Section 2: General Code-Switching & Multi-Scenario TTS -->
   <section id="general" class="section section-alt">
     <div class="container">
       <div class="section-header">
@@ -183,7 +161,7 @@
     </div>
   </section>
 
-  <!-- Section 04: Market Language Coverage (intro only, no audio) -->
+  <!-- Section 3: Market Language Coverage (intro only, no audio) -->
   <section id="coverage" class="section">
     <div class="container">
       <div class="section-header">
@@ -327,6 +305,12 @@
         </div>
         <div class="rsi-pipe-foot">push &ne; release · 每轮产物落盘为可复现实验快照</div>
       </div>
+
+      <!-- Architecture overview -->
+      <figure class="rsi-arch-figure">
+        <img src="./assets/rsi-architecture.svg" alt="RSI TTS 规则自迭代系统架构图：输入收案、单源双目标编译、合成验证、仲裁迭代、生产发布五层闭环" />
+        <figcaption>系统架构总览：从输入收案到生产发布的五层闭环，失败样本经迭代回路重编译重评</figcaption>
+      </figure>
 
       <!-- Dual-target compile -->
       <div class="rsi-dual">
