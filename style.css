@@ -1291,7 +1291,7 @@ body.hide-zh .translation-zh {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   gap: 24px;
-  align-items: start;
+  align-items: center;
   padding: 24px 26px;
   margin-bottom: 18px;
   background: var(--surface);
@@ -1364,7 +1364,7 @@ body.hide-zh .translation-zh {
 }
 .rsi-branch {
   position: relative;
-  flex: 0 0 22px;
+  flex: 0 0 52px;
   align-self: stretch;
   min-height: 120px;
 }
@@ -1386,13 +1386,29 @@ body.hide-zh .translation-zh {
   height: 2px;
   border-radius: 1px;
 }
+.rsi-branch-line::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -3px;
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+}
 .rsi-branch-line.up {
   top: 26%;
   background: #93c5fd;
 }
+.rsi-branch-line.up::after {
+  border-left: 6px solid #93c5fd;
+}
 .rsi-branch-line.down {
   top: 74%;
   background: #fdba74;
+}
+.rsi-branch-line.down::after {
+  border-left: 6px solid #fdba74;
 }
 .rsi-targets {
   flex: 1 1 0;
