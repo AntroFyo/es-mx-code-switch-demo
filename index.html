@@ -139,12 +139,12 @@ h3.sub-h{margin:38px 0 6px;font-size:17px;font-weight:640}
 .kind{font-size:11px;color:var(--faint);margin:6px 0 10px}
 
 /* ---------------- 04 规则表 */
-.tablewrap{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.tablewrap{border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:var(--card)}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th{text-align:left;font-weight:600;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);
   background:#f7f9fc;padding:10px 16px;border-bottom:1px solid var(--line)}
 td{padding:9px 16px;border-top:1px solid var(--line-2);vertical-align:top}
-td code{background:#f6f8fb;border-radius:4px;padding:1px 5px;font-size:12px}
+td code{background:#f6f8fb;border-radius:4px;padding:1px 5px;font-size:12px;word-break:break-word}
 .chip{font-size:11px;border-radius:20px;padding:1px 9px;white-space:nowrap}
 .k1{background:#eef1ff;color:#3550d6}
 .k2{background:#eef7f4;color:#0f766e}
@@ -203,6 +203,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:#fff}
 }
 @media (max-width:620px){
   .links{display:none}
+  .stats>div{flex:1 1 44%;padding-bottom:14px}
+  .hero h1{font-size:28px}
+  .es{font-size:15px}
   .grid4{grid-template-columns:1fr}
   .heroin{padding:52px 20px 40px}
   .sec{padding:52px 20px 8px}
