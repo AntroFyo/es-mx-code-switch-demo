@@ -941,3 +941,7 @@ body.hide-zh .translation-zh {
     gap: 4px;
   }
 }
+
+.cmp-block {
+  margin-top: 34px;
+}
