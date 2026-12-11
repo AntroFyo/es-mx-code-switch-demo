@@ -244,34 +244,6 @@
           </table>
         </div>
 
-        <h3 class="phon-title phon-title-sub">墨西哥线为什么必须用音素</h3>
-        <p class="phon-sub">不是所有英文词都上音素。replace 规则按「英文原样 → 西语化拼写 / 西语字母名 → 音素」的顺序选，能用文本就不用音素；只有文本怎么写都会被读错的词才兜底用音素。</p>
-        <div class="phon-table-wrap">
-          <table class="phon-table">
-            <thead>
-              <tr><th>原文</th><th>replace 规则</th><th>处理方式</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>HUD</td><td><code>háche-ú-dé</code></td><td>文本 · 西语字母名（带重音）</td></tr>
-              <tr><td>CVT</td><td><code>cé-úve-té</code></td><td>文本 · 西语字母名</td></tr>
-              <tr><td>2WD</td><td><code>dos-dóble-ú-dé</code></td><td>文本 · 数字转西语 + 字母名</td></tr>
-              <tr><td>AWD</td><td><code>all wheel drive</code></td><td>文本 · 换成英文全称</td></tr>
-              <tr><td>PREMIUM</td><td><code>Premium</code></td><td>文本 · 只调大小写</td></tr>
-              <tr><td>SUV</td><td><code>[EH1][S] [Y][UW1] [V][IY1]</code></td><td><b>音素</b> · 文本怎么写都会被西语连读</td></tr>
-              <tr><td>Geely</td><td><code>[JH][IY1] [L][IY1]</code></td><td><b>音素</b> · 品牌词</td></tr>
-              <tr><td>MONJARO</td><td><code>[M][AA1][N][JH][AA1][R][OW0]</code></td><td><b>音素</b> · 车系名</td></tr>
-              <tr><td>STARRAY</td><td><code>[S][T][AA1] [R][EY1]</code></td><td><b>音素</b> · 车系名</td></tr>
-              <tr><td>EM-i</td><td><code>[IY1] [EH1][M] [AY1]</code></td><td><b>音素</b> · 动力代号</td></tr>
-              <tr><td>UNI-K</td><td><code>[Y][UW1] [N][IY1] [K][EY1]</code></td><td><b>音素</b> · 车系名</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <ul class="phon-notes">
-          <li>整句混排：<code>Toyota RAV4 SUV</code> → <code>Toyota Rav cuatro [EH1][S] [Y][UW1] [V][IY1]</code>，品牌与数字走西语、术语走音素。</li>
-          <li>音素为 ARPAbet（CMU 音素集），词尾数字 0 / 1 / 2 表示重音等级。</li>
-          <li>其他语种不出现音素：它们的 TTS 模型对字母串本身就能读对，用逗号、空格或不替换即可，不需要逐词标注。</li>
-        </ul>
       </div>
     </div>
   </section>
