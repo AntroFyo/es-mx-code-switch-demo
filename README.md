@@ -73,13 +73,13 @@
 - **zh-MY**：*“这台 SUV 月供 RM899，头期我们帮你压到最低，保险也包。要不要安排试驾？”*
 - **en-SG**：*“This one COE included, OMV quite low — about $1.2k a month. Come down for a test drive?”*
 
-### 线上 replace：只有墨西哥西语用音素
+### replace 规则：只有墨西哥西语用音素
 
-下表是线上替换表（`correct_text.jsonl`）里真实生效的写法。**只有 es-MX 走音素，其余语种全部用纯文本**，正好形成对比。
+下表是 replace 规则表（`correct_text.jsonl`）里的写法。**只有 es-MX 走音素，其余语种全部用纯文本**，正好形成对比。
 
-| 市场 / 语种 | SUV 线上写法 | 说明 |
+| 市场 / 语种 | SUV 的 replace 规则 | 说明 |
 |---|---|---|
-| 墨西哥 · es-MX | `[EH1][S] [Y][UW1] [V][IY1]` | **唯一使用音素**；西语模型会把 S-U-V 连读成一个词，只有音素能逼出 es-ju-vi |
+| 墨西哥 · es-MX | `[EH1][S] [Y][UW1] [V][IY1]` | 音素；西语模型会把 S-U-V 连读成一个词，只有音素能逼出 es-ju-vi |
 | 澳洲 · en-AU | `S,U,V` | 文本 · 逗号强制逐字母 |
 | 新加坡 · en-SG | `S,U,V` | 文本 · 与澳洲同一套 |
 | 马来西亚 · ms-MY | `S U V` | 文本 · 空格分隔 |
@@ -89,7 +89,7 @@
 
 ### 墨西哥线：文本优先，音素只兜底
 
-| 原文 | 线上 replace 写法 | 处理方式 |
+| 原文 | replace 规则 | 处理方式 |
 |---|---|---|
 | HUD | `háche-ú-dé` | 文本 · 西语字母名 |
 | CVT | `cé-úve-té` | 文本 · 西语字母名 |
