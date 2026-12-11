@@ -831,3 +831,17 @@ body.hide-zh .translation-zh {
   padding: 0 5px;
   border-radius: 4px;
 }
+
+.phon-sub {
+  margin: -6px 0 14px;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+}
+
+.phon-title-sub {
+  margin-top: 28px;
+}
+
+.phon-notes code {
+  word-break: break-word;
+}
