@@ -34,7 +34,7 @@
 
 ## 页面内容
 
-共 **14 条真实合成音频**，分两个板块：
+共 **20 条真实合成音频**，分三个板块：
 
 **01 车型车系与车载营销混说播报（6 条，男女声交替）**
 
@@ -53,7 +53,11 @@
 | Geely | `[JH][IY1] [L][IY1]` |
 | UNI-K | `[Y][UW1] [N][IY1] [K][EY1]` |
 
-**02 多场景西英混说合成展示（8 条）**
+**02 马来语汽车营销播报（6 条，男女声交替）**
+
+同一批营销脚本换成马来语版本，车系名按 ms-MY 规则改写读法（纯文本，不用音素），与 Section 01 的 es-MX 形成对照。
+
+**03 多场景西英混说合成展示（8 条）**
 
 日常改约、工程研发沟通、墨西哥城旅行咨询、跨句自由切换等场景，用于对比「术语密集」与「生活化」两种语境下的自然度差异。
 
@@ -66,7 +70,7 @@
 
 ## 语言覆盖
 
-页面当前可试听的是 **es-MX ⇄ EN**。汽车营销另外几个主力市场的语种只做覆盖说明，暂不附音频：
+页面当前可试听的是 **es-MX ⇄ EN** 与 **ms-MY**（Section 02）。其余几个主力市场的语种只做覆盖说明，暂不附音频：
 
 | 语种 | 代码 | 市场 | 本地化要点 |
 |---|---|---|---|
@@ -89,20 +93,20 @@
 
 ## 马来语样例（Section 02）
 
-同一套汽车营销话术的马来语版本，男女声各 3 条，车系名按马来语 replace 规则改写读法（不用音素）：
+同一套汽车营销话术的马来语版本，男女声各 3 条，车系名按马来语 replace 规则改写读法（不用音素）。每条都可在线试听：
 
-| 场景 | 音色 | 车系名写法 |
-|---|---|---|
-| 促销政策口播 | Female · ms-MY | X70 → `X seventy` |
-| 热门车型卖点口播 | Male · ms-MY | Myvi → `My—vi` |
-| 配置与安全播报 | Female · ms-MY | SUV → `S U V` |
-| 月供与用车成本口播 | Male · ms-MY | Ativa → `Ati va` |
-| 售后与质保口播 | Female · ms-MY | Vios → `Veos` |
-| 试驾邀约口播 | Male · ms-MY | HR-V → `H R V` |
+| 场景 | 音色 | 车系名写法 | 试听 |
+|---|---|---|---|
+| 促销政策口播 | Female · ms-MY | X70 → `X seventy` | [mp3](https://antrofyo.github.io/es-mx-code-switch-demo/assets/audio/ms01_female.mp3) |
+| 热门车型卖点口播 | Male · ms-MY | Myvi → `My—vi` | [mp3](https://antrofyo.github.io/es-mx-code-switch-demo/assets/audio/ms01_male.mp3) |
+| 配置与安全播报 | Female · ms-MY | SUV → `S U V` | [mp3](https://antrofyo.github.io/es-mx-code-switch-demo/assets/audio/ms02_female.mp3) |
+| 月供与用车成本口播 | Male · ms-MY | Ativa → `Ati va` | [mp3](https://antrofyo.github.io/es-mx-code-switch-demo/assets/audio/ms02_male.mp3) |
+| 售后与质保口播 | Female · ms-MY | Vios → `Veos` | [mp3](https://antrofyo.github.io/es-mx-code-switch-demo/assets/audio/ms03_female.mp3) |
+| 试驾邀约口播 | Male · ms-MY | HR-V → `H R V` | [mp3](https://antrofyo.github.io/es-mx-code-switch-demo/assets/audio/ms03_male.mp3) |
 
 ## 音频与音色
 
-- 合成引擎：内部 TTS 服务，es-MX 男声 / 女声各一，同一说话人在所有样例中保持一致。
+- 合成引擎：内部 TTS 服务。es-MX 与 ms-MY 各有男声 / 女声各一，同一说话人在该语种的所有样例中保持一致。
 - 质量把关：每条音频经多轮重合成与盲听抽检优选，保留术语读音准确、切换自然的版本。
 - 格式：MP3，单条 6–15 秒，整包约 3 MB。
 
@@ -114,8 +118,8 @@
 ├── style.css           # 样式（含移动端卡片布局）
 ├── app.js              # 交互逻辑（高亮 / 中译 / 倍速 / 互斥播放）
 ├── data/
-│   └── samples.js      # 样例数据：音频路径、西英分段文本、中译、标签
-└── assets/audio/       # 14 条 MP3（6 条车型 + 8 条通用）
+│   └── samples.js      # 样例数据：音频路径、分段文本（es/en/ms）、中译、标签
+└── assets/audio/       # 20 条 MP3（6 条 es-MX 车型 + 6 条 ms-MY 马来语 + 8 条通用）
 ```
 
 ## 本地预览
