@@ -46,6 +46,8 @@
 |---|---|
 | SUV | `[EH1][S] [Y][UW1] [V][IY1]` |
 | AWD | `all wheel drive` |
+| km | `kilómetros` |
+| L/100 km | `litros por cada cien kilómetros` |
 | Luxury | `[L][AH1][K][SH][ER0][IY0]` |
 | GWM | `[JH][IY1] [D][AH1][B][AH0][L][Y][UW0] [EH1][M]` |
 | Geely | `[JH][IY1] [L][IY1]` |

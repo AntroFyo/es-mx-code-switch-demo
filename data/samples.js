@@ -28,13 +28,13 @@ window.AUTOMOTIVE_SAMPLES = [
   },
   {
     id: "auto-02",
-    replace: [{"from": "SUV", "to": "[EH1][S] [Y][UW1] [V][IY1]"}, {"from": "Geely", "to": "[JH][IY1] [L][IY1]"}],
+    replace: [{"from": "SUV", "to": "[EH1][S] [Y][UW1] [V][IY1]"}, {"from": "Geely", "to": "[JH][IY1] [L][IY1]"}, {"from": "km", "to": "kilómetros"}, {"from": "L/100 km", "to": "litros por cada cien kilómetros"}],
     title: "SUV 动力与配置缩写播报",
     gender: "male",
     speakerLabel: "Male · es-MX",
     tags: ["SUV", "Geely Coolray", "CVT"],
     audio: "./assets/audio/auto01_male.mp3",
-    duration: "15.2s",
+    duration: "18.0s",
     segments: [
       { lang: "es", text: "Esta " },
       { lang: "en", text: "SUV" },
@@ -42,9 +42,9 @@ window.AUTOMOTIVE_SAMPLES = [
       { lang: "en", text: "Geely Coolray Lite" },
       { lang: "es", text: " viene con transmisión " },
       { lang: "en", text: "CVT" },
-      { lang: "es", text: ", cámara 360 grados y control de crucero adaptativo para cualquier carretera." }
+      { lang: "es", text: ", autonomía de 600 km, consumo de 6.5 L/100 km y cámara 360 grados." }
     ],
-    zh: "这台 SUV 兼具空间与动力：2026 款吉利缤越 Coolray Lite 配备 CVT 变速箱、360 度全景影像以及适应各种路况的自适应巡航控制。"
+    zh: "这台 SUV 兼具空间与动力：2026 款吉利缤越 Coolray Lite 配备 CVT 变速箱、600 km 续航、6.5 L/100 km 油耗与 360 度全景影像。"
   },
   {
     id: "auto-03",
