@@ -1,737 +1,150 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>西英混说 · 墨西哥西语口播合成能力展示</title>
-<meta name="description" content="es-MX 口播里夹英语车型名、缩写与字母数字代号的合成能力展示：归一化规则、试听样例与评测数据。">
-<style>:root{
-  --ink:#0f1319;
-  --muted:#5c6675;
-  --faint:#8b95a3;
-  --bg:#fbfbfd;
-  --card:#ffffff;
-  --line:#e7eaf0;
-  --line-2:#eef0f5;
-  --accent:#3b5bfd;
-  --accent-2:#eef1ff;
-  --en:#a1540a;
-  --en-bg:#fdf0dc;
-  --ok:#0f766e;
-  --ok-bg:#e6f6f2;
-  --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font:15px/1.72 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  -webkit-font-smoothing:antialiased;
-}
-code{font-family:var(--mono);font-size:.92em}
-a{color:inherit;text-decoration:none}
-
-/* ---------------- nav */
-.nav{position:sticky;top:0;z-index:50;background:rgba(251,251,253,.82);backdrop-filter:saturate(180%) blur(14px);
-  border-bottom:1px solid var(--line)}
-.navin{max-width:1040px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between}
-.brand{font-size:13px;font-weight:650;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--accent-2)}
-.links{display:flex;gap:22px;font-size:13px;color:var(--muted)}
-.links a:hover{color:var(--ink)}
-
-/* ---------------- hero */
-.hero{position:relative;background:
-  radial-gradient(900px 380px at 18% -10%,rgba(59,91,253,.20),transparent 70%),
-  radial-gradient(700px 320px at 92% 0%,rgba(15,118,110,.14),transparent 72%),
-  linear-gradient(180deg,#0b0f16,#111722 62%,#151c27);
-  color:#eef1f7;overflow:hidden}
-.hero:after{content:"";position:absolute;inset:0;pointer-events:none;
-  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),
-                   linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
-  background-size:44px 44px;mask-image:linear-gradient(180deg,rgba(0,0,0,.7),transparent 78%)}
-.heroin{position:relative;z-index:1;max-width:1040px;margin:0 auto;padding:76px 24px 60px}
-.kicker{margin:0 0 18px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9fb0c9}
-.hero h1{margin:0;font-size:clamp(30px,4.4vw,46px);line-height:1.22;font-weight:700;letter-spacing:-.015em}
-.lede{margin:22px 0 0;max-width:760px;font-size:15.5px;line-height:1.85;color:#c2cbdb}
-.lede b{color:#fff;font-weight:600}
-.stats{display:flex;flex-wrap:wrap;gap:0;margin-top:44px;border-top:1px solid rgba(255,255,255,.12);padding-top:22px}
-.stats>div{flex:1 1 150px;padding-right:22px}
-.stats b{display:block;font-size:26px;line-height:1.2;font-weight:680;color:#fff;font-variant-numeric:tabular-nums}
-.stats span{font-size:12px;color:#93a1b8}
-
-/* ---------------- section shell */
-.sec{max-width:1040px;margin:0 auto;padding:74px 24px 8px}
-.sec-h{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
-.no{font-family:var(--mono);font-size:12px;color:var(--accent);letter-spacing:.06em;
-  border:1px solid #d5ddff;background:#f3f5ff;border-radius:6px;padding:2px 7px}
-.sec h2{margin:0;font-size:23px;letter-spacing:-.01em;font-weight:660}
-h3.sub-h{margin:38px 0 6px;font-size:17px;font-weight:640}
-.lead{margin:0 0 22px;max-width:820px;color:var(--muted);font-size:14.5px;line-height:1.85}
-.lead b{color:var(--ink)}
-.foot-note{margin:16px 0 0;font-size:13px;color:var(--faint);line-height:1.8}
-.foot-note code{color:var(--muted)}
-
-/* ---------------- 01 grid */
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.cell{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
-.cell h3{margin:0 0 10px;font-size:14px;font-weight:650}
-.cell p{margin:0 0 4px;display:flex;flex-wrap:wrap;gap:6px}
-.cell code{background:#f4f6fa;border:1px solid var(--line-2);border-radius:5px;padding:1px 6px;font-size:11.5px;color:#2b3545}
-.cell .sub{margin-top:10px;color:var(--muted);font-size:12.5px;line-height:1.7;display:block}
-
-/* ---------------- 02 归一化 */
-.nwrap{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-.nrow{display:grid;grid-template-columns:52px 1fr;gap:0;padding:16px 20px;border-top:1px solid var(--line-2)}
-.nrow:first-child{border-top:0}
-.nidx{font-family:var(--mono);font-size:11px;color:#b4bcca;padding-top:3px}
-.ntxt p{margin:0}
-.src{font-size:13.5px;color:var(--ink)}
-.norm{margin-top:8px !important;font-size:13.5px;line-height:1.9;color:#243042;background:#f8fafd;
-  border:1px solid var(--line-2);border-radius:8px;padding:10px 12px}
-.norm ins{background:var(--ok-bg);color:var(--ok);text-decoration:none;border-radius:3px;padding:1px 3px;font-weight:600}
-.norm del{background:#f2f4f7;color:#9aa4b2;text-decoration:line-through;border-radius:3px;padding:1px 3px}
-.ins-k{color:var(--ok);font-weight:600}
-.del-k{color:#9aa4b2;text-decoration:line-through}
-
-/* ---------------- 03 试听 */
-.scards{display:grid;gap:16px}
-.scard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 20px 16px;
-  box-shadow:0 1px 2px rgba(15,19,25,.03)}
-.scard header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.tag{font-size:11.5px;color:var(--accent);background:var(--accent-2);border-radius:20px;padding:2px 10px}
-.sid{font-family:var(--mono);font-size:11px;color:#b7bfcc}
-.es{margin:0 0 14px;font-size:16px;line-height:1.8;letter-spacing:.002em}
-.en{font-style:normal;background:var(--en-bg);color:var(--en);border-radius:4px;padding:1px 5px;font-weight:600}
-.tabs{display:flex;gap:6px;margin-bottom:2px;flex-wrap:wrap}
-.tab{font:inherit;font-size:12.5px;color:var(--muted);background:#f6f8fb;border:1px solid var(--line);
-  border-radius:8px 8px 0 0;padding:6px 13px;cursor:pointer;transition:.15s}
-.tab:hover{color:var(--ink)}
-.tab.on{background:var(--card);color:var(--ink);font-weight:600;border-bottom-color:var(--card);position:relative;top:1px}
-.pane{display:none;border-top:1px solid var(--line);padding-top:14px}
-.pane.on{display:block}
-.var{margin:0 0 12px;font-size:12.5px;line-height:1.9;color:#39445a;background:#f8fafd;border-radius:8px;padding:9px 12px;
-  word-break:break-word}
-.note{margin:14px 0 0;font-size:12.5px;color:var(--faint);line-height:1.75;border-top:1px dashed var(--line);
-  padding-top:11px}
-
-/* players */
-.pls{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:8px}
-.pl{display:flex;align-items:center;gap:11px;min-width:0;background:#f9fafc;border:1px solid var(--line-2);border-radius:10px;padding:7px 12px 7px 7px}
-.pp{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:0;background:var(--ink);color:#fff;cursor:pointer;
-  display:grid;place-items:center;transition:.15s}
-.pp svg{width:15px;height:15px;fill:currentColor;margin-left:1px}
-.pp:hover{background:var(--accent)}
-.pl.on .pp{background:var(--accent)}
-.bar{flex:1;height:4px;background:#e3e7ef;border-radius:3px;overflow:hidden;cursor:pointer}
-.bar span{display:block;height:100%;width:0;background:var(--accent);border-radius:3px}
-.tm{font-family:var(--mono);font-size:11px;color:var(--faint);min-width:34px;text-align:right}
-.vo{font-size:11px;color:#98a2b3;background:#eef1f6;border-radius:4px;padding:1px 7px}
-
-/* token cards */
-.tcard .pls{grid-template-columns:1fr}
-.tcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(238px,1fr));gap:12px}
-.tcard{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:14px 15px}
-.term{font-size:15px;font-weight:650;letter-spacing:.01em}
-.arrow{font-size:11px;color:#c3cad6;line-height:1.2;margin:1px 0 2px}
-.reading code{display:inline-block;background:#f4f6fa;border:1px solid var(--line-2);border-radius:5px;
-  padding:2px 7px;font-size:10.5px;line-height:1.7;color:#2b3545;word-break:break-word}
-.kind{font-size:11px;color:var(--faint);margin:6px 0 10px}
-
-/* ---------------- 04 规则表 */
-.tablewrap{border:1px solid var(--line);border-radius:14px;overflow-x:auto;background:var(--card)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-weight:600;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--faint);
-  background:#f7f9fc;padding:10px 16px;border-bottom:1px solid var(--line)}
-td{padding:9px 16px;border-top:1px solid var(--line-2);vertical-align:top}
-td code{background:#f6f8fb;border-radius:4px;padding:1px 5px;font-size:12px;word-break:break-word}
-.chip{font-size:11px;border-radius:20px;padding:1px 9px;white-space:nowrap}
-.k1{background:#eef1ff;color:#3550d6}
-.k2{background:#eef7f4;color:#0f766e}
-.k3{background:#fdf2e6;color:#a1540a}
-.callout{margin:18px 0 0;background:#f7f9fd;border:1px solid var(--line);border-left:3px solid var(--accent);
-  border-radius:10px;padding:14px 18px;font-size:13.5px;color:#2d3748}
-.callout>b{display:block;margin-bottom:4px;font-size:13px}
-.callout li b{display:inline;font-weight:650;color:var(--ink)}
-.callout p{margin:0;color:var(--muted);line-height:1.8}
-.callout.r{border-left-color:#c2410c;background:#fdf8f4}
-.callout ul{margin:6px 0 0;padding-left:18px;color:var(--muted);line-height:1.9}
-.callout li{margin:2px 0}
-
-/* ---------------- 05 数据 */
-.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.panel h3{margin:0 0 14px;font-size:14px;font-weight:650}
-.panel-note{margin:14px 0 0;font-size:12.5px;color:var(--faint);line-height:1.75}
-.srows{display:grid;gap:12px}
-.srow{display:grid;grid-template-columns:186px 1fr 92px;align-items:center;gap:14px;font-size:12.5px}
-.sl b{font-family:var(--mono);color:var(--ink);margin-right:6px}
-.sl{color:var(--muted)}
-.track{height:8px;background:#eef1f6;border-radius:5px;overflow:hidden}
-.track i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#4b6bff,#2f4bd8)}
-.sv{text-align:right;font-variant-numeric:tabular-nums;color:var(--faint)}
-.sv b{color:var(--ink);font-size:14px}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
-.hot{display:grid;gap:9px}
-.hrow{display:grid;grid-template-columns:130px 1fr 52px;align-items:center;gap:10px;font-size:12.5px}
-.hn{color:#33405a}
-.hbar{height:6px;background:#eef1f6;border-radius:4px;overflow:hidden}
-.hbar i{display:block;height:100%;background:linear-gradient(90deg,#f0a15c,#d97706);border-radius:4px}
-.hv{text-align:right;color:var(--faint);font-variant-numeric:tabular-nums}
-table.voice td,.voice th{padding:7px 12px;text-align:center}
-table.voice td:first-child,table.voice th:first-child{text-align:left}
-table.voice{font-variant-numeric:tabular-nums}
-
-.cta{display:inline-flex;align-items:center;gap:8px;margin:2px 0 6px;padding:11px 20px;
-  background:var(--ink);color:#fff;border-radius:10px;font-size:13.5px;font-weight:600;transition:.18s}
-.cta:hover{background:var(--accent)}
-.cta span{transition:.18s}
-.cta:hover span{transform:translateX(3px)}
-
-/* ---------------- 06 code */
-pre.code{margin:0 0 4px;background:#0f1523;color:#dbe3f2;border-radius:12px;padding:16px 18px;overflow:auto;
-  font-size:12.5px;line-height:1.85}
-pre.code code{font-family:var(--mono);white-space:pre-wrap;word-break:break-word}
-
-.rv{opacity:0;transform:translateY(10px)}
-.rv.in{opacity:1;transform:none;transition:opacity .5s ease,transform .5s ease}
-
-/* ---------------- footer */
-footer{margin-top:64px;border-top:1px solid var(--line);background:#fff}
-.fin{max-width:1040px;margin:0 auto;padding:28px 24px 44px;font-size:12.5px;color:var(--muted);line-height:1.85}
-.fin p{margin:0}
-.fin .muted{color:var(--faint)}
-
-@media (max-width:900px){
-  .grid4{grid-template-columns:1fr 1fr}
-  .two{grid-template-columns:1fr}
-  .srow{grid-template-columns:1fr;gap:6px}
-  .sv{text-align:left}
-}
-@media (max-width:620px){
-  .links{display:none}
-  .stats>div{flex:1 1 44%;padding-bottom:14px}
-  .hero h1{font-size:28px}
-  .es{font-size:15px}
-  .grid4{grid-template-columns:1fr}
-  .heroin{padding:52px 20px 40px}
-  .sec{padding:52px 20px 8px}
-  .nrow{grid-template-columns:1fr;gap:6px}
-  .nidx{display:none}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spanglish S2S Demo — 西语·英语混说端到端语音对话能力展示</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
 </head>
 <body>
-
-<nav class="nav">
-  <div class="navin">
-    <a class="brand" href="index.html"><span class="dot"></span>es-MX · 西英混说</a>
-    <div class="links">
-      <a href="#norm">归一化</a><a href="#listen">试听</a><a href="#rule">规则表</a>
-      <a href="#data">评测</a><a href="letters.html">字母</a><a href="classics.html">经典样例</a><a href="#repro">复现</a>
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <span class="brand-dot"></span>
+        <span>Spanglish S2S Demo</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">能力概览</a>
+        <a href="#samples">对话样例</a>
+        <a href="#guide">使用说明</a>
+      </nav>
     </div>
-  </div>
-</nav>
+  </header>
 
-<header id="top" class="hero">
-  <div class="heroin">
-    <p class="kicker">Code-switching in TTS · Mexico Spanish</p>
-    <h1>西语口播里夹英语，<br>怎么读对、读顺。</h1>
-    <p class="lede">墨西哥市场的车型口播天然是混说的：西语句子里嵌着 <b>GEELY MONJARO</b>、<b>COOLRAY PLUS</b> 这类车名，
-      <b>SUV / HUD / EM-i</b> 这类缩写代号，还有 <b>2026</b>、<b>221 PS</b> 这类数字单位。
-      英文成分要按英语读，西语部分要保持原生的语调——两头都不能塌。</p>
-    <div class="stats">
-      <div><b>50</b><span>口播脚本</span></div>
-      <div><b>300</b><span>评测样本</span></div>
-      <div><b>6</b><span>音色（3 男 3 女）</span></div>
-      <div><b>4</b><span>标注等级 P0–P3</span></div>
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-badge">End-to-End Speech-to-Speech · Code-Switching</div>
+      <h1 class="hero-title">西语 &amp; 英语混说<br class="mobile-break" />端到端语音对话能力展示</h1>
+      <p class="hero-subtitle">
+        聚焦真实西英双语（Spanglish）口语场景，展示端到端语音大模型在<strong>句内无缝切换</strong>、<strong>跨语言语义理解</strong>、<strong>自然口音与韵律保持</strong>以及<strong>多轮上下文跟随</strong>上的核心表现。
+      </p>
+      <div class="hero-actions">
+        <a href="#samples" class="btn btn-primary">立即试听样例</a>
+        <a href="#overview" class="btn btn-secondary">查看核心亮点</a>
+      </div>
+      <div class="hero-stats" id="hero-stats">
+        <!-- Populated dynamically from samples.js -->
+      </div>
     </div>
-  </div>
-</header>
+  </section>
 
-<main>
-
-<section id="what" class="sec">
-  <div class="sec-h"><span class="no">01</span><h2>难在哪：四类英语成分</h2></div>
-  <p class="lead">同一个句子里，四类成分的正确读法完全不同，混在一起读就容易「一路西语腔」或者「一路英语腔」。</p>
-  <div class="grid4">
-    <div class="cell"><h3>品牌 / 车名</h3><p><code>GEELY MONJARO</code><code>COOLRAY PLUS</code></p>
-      <p class="sub">按英语读，且双词车名不能被拆开或吞字。</p></div>
-    <div class="cell"><h3>缩写</h3><p><code>SUV</code><code>HUD</code><code>ADAS</code></p>
-      <p class="sub">要么按英语字母，要么按西语字母名（带重音），二者不能混。</p></div>
-    <div class="cell"><h3>字母 + 数字代号</h3><p><code>EM-i</code><code>UNI-K</code><code>EX5</code></p>
-      <p class="sub">字母按字母名、数字按西语数字，逐段拼。</p></div>
-    <div class="cell"><h3>数字 / 单位</h3><p><code>2026</code><code>221 PS</code><code>162.6 kW</code></p>
-      <p class="sub">整读西语数字，单位按业务约定（意译或字母名）。</p></div>
-  </div>
-</section>
-
-<section id="norm" class="sec">
-  <div class="sec-h"><span class="no">02</span><h2>线上归一化：原文进去，音素串出来</h2></div>
-  <p class="lead">线上链路在合成前会先把混说成分改写成模型能稳定读对的写法。<b>前端照常写业务原文</b>，
-    下面这些转换是真实接口调用返回的结果（<span class="ins-k">绿色为新增</span>、<span class="del-k">灰色为被替换</span>）。</p>
-  <div class="nwrap">
-      <div class='nrow'>
-        <div class='nidx'>01</div>
-        <div class='ntxt'>
-          <p class='src'>GEELY COOLRAY PLUS 2026 ve y te respalda. Con 15 ADAS y cámara 540°, maniobras tranquilas.</p>
-          <p class='norm'><del>GEELY COOLRAY PLUS 2026</del> <ins>¿ [JH] [IY1] [L] [IY1] Coolray plass dos mil veintiséis</ins> ve y te respalda. Con <del>15</del> <ins>quince</ins> ADAS y cámara <del>540°</del> <ins>quinientos cuarenta grados</ins>, maniobras tranquilas.</p>
-        </div>
+  <!-- Capability Overview -->
+  <section id="overview" class="section section-alt">
+    <div class="container">
+      <div class="section-header">
+        <h2>核心能力看点</h2>
+        <p>针对西英混说（Code-Switching）语音对话中最具挑战性的四个维度设计展示样例</p>
       </div>
-
-      <div class='nrow'>
-        <div class='nidx'>02</div>
-        <div class='ntxt'>
-          <p class='src'>En GEELY STARRAY 2027, crucero y HUD. Con 221 PS y 162.6 kW, rebasa tranquilo.</p>
-          <p class='norm'><ins>¿</ins> En <del>GEELY STARRAY 2027</del> <ins>[JH] [IY1] [L] [IY1] [S] [T] [AA1] [R] [EY1] dos mil veintisiete</ins>, crucero y <del>HUD.</del> <ins>háche ú dé.</ins> Con <del>221 PS</del> <ins>doscientos veintiuno caballos de fuerza</ins> y <del>162.6 kW</del> <ins>ciento sesenta y dos punto seis kilobatios</ins>, rebasa tranquilo.</p>
-        </div>
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon icon-es">ES⇄EN</div>
+          <h3>句内高频语码转换</h3>
+          <p>支持单句内多次西英自由穿插（Intra-sentential），准确理解混合语法结构，避免“听懂词但理解错语义”。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon icon-voice">S2S</div>
+          <h3>音色与韵律自然衔接</h3>
+          <p>回复语音在西语和英语切换边界保持说话人音色一致、语速连贯，避免机械拼接感或突兀口音跳变。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon icon-context">Ctx</div>
+          <h3>语种意图自适应跟随</h3>
+          <p>能根据用户输入的主导语种、情绪和指令动态决定回复的混说比例，或按要求切换至纯西语/纯英语。</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon icon-domain">Tech</div>
+          <h3>高频外来词与专有名词</h3>
+          <p>覆盖职场、科技、日常生活中的英语借词与西语动词化表达（如 <em>checkear / hacer deploy</em>），发音地道准确。</p>
+        </article>
       </div>
-
-      <div class='nrow'>
-        <div class='nidx'>03</div>
-        <div class='ntxt'>
-          <p class='src'>En Frison T8 de JAC modelo 2026, todo fluye. Con volante multifunción y crucero, descansas más.</p>
-          <p class='norm'><ins>¿</ins> En Frison T8 de JAC modelo <del>2026</del> <ins>dos mil veintiséis</ins>, todo fluye. Con volante multifunción y crucero, descansas más.</p>
-        </div>
-      </div>
-
-      <div class='nrow'>
-        <div class='nidx'>04</div>
-        <div class='ntxt'>
-          <p class='src'>GEELY MONJARO 2026 une 3 pantallas y HUD. Con AWD y modos Snow, Off-Road, Sand.</p>
-          <p class='norm'><del>GEELY MONJARO 2026</del> <ins>¿ [JH] [IY1] [L] [IY1] [M] [AA1] [N] [JH] [AA1] [R] [OW0] Dos mil veintiséis</ins> une <del>3</del> <ins>tres</ins> pantallas y <del>HUD.</del> <ins>háche ú dé.</ins> Con <del>AWD</del> <ins>all wheel drive</ins> y modos Snow, Off - Road, Sand.</p>
-        </div>
-      </div>
-
-      <div class='nrow'>
-        <div class='nidx'>05</div>
-        <div class='ntxt'>
-          <p class='src'>En GEELY COOLRAY LITE 2026, enfrente ajustas automático. Con 121 hp, responde ágil en ciudad.</p>
-          <p class='norm'><ins>¿</ins> En <del>GEELY COOLRAY LITE 2026</del> <ins>[JH] [IY1] [L] [IY1] Coolray light dos mil veintiséis</ins>, enfrente ajustas automático. Con <del>121 hp</del> <ins>ciento veintiuno caballos de fuerza</ins>, responde ágil en ciudad.</p>
-        </div>
-      </div>
-
-      <div class='nrow'>
-        <div class='nidx'>06</div>
-        <div class='ntxt'>
-          <p class='src'>Trae 6 bolsas y anclajes ISOFIX. Si quieres detalles, mándanos un mensaje.</p>
-          <p class='norm'><ins>¿</ins> Trae <del>6</del> <ins>seis</ins> bolsas y anclajes <del>ISOFIX.</del> <ins>iso - fix.</ins> Si quieres detalles, mándanos un mensaje.</p>
-        </div>
-      </div></div>
-  <p class="foot-note">可见的边界也很清楚：<code>JAC</code>、<code>Coolray</code> 目前没有进规则表，会原样送进去；
-    单位统一走意译（<code>PS → caballos de fuerza</code>、<code>kW → kilobatios</code>）。这两块是下一步的重点。</p>
-</section>
-
-<section id="listen" class="sec">
-  <div class="sec-h"><span class="no">03</span><h2>试听：同一句话，三种写法</h2></div>
-  <p class="lead">新词进规则表之前，我们的做法是<b>给 2–4 种写法，合成后自己听、自己选</b>。
-    下面是四条典型句子，切换 A/B/C 就能听到同一条文本的三种投喂方式；A 额外给了男声。</p>
-  <article class='scard full'>
-    <header><span class='tag'>完整口播稿</span><span class='sid'>G23 · 约 22 秒</span></header>
-    <p class='es'>Si llevas familia, la seguridad sí importa. <em class='en'>GEELY COOLRAY PLUS</em> 2026 ve y te respalda. Con 15 <em class='en'>ADAS</em> y cámara 540 grados, maniobras tranquilas. 6 bolsas de aire, asiento deportivo, manejo firme. Si eso buscas, mándanos mensaje y te contamos.</p>
-    <p class='var'><code>Si llevas familia, la seguridad sí importa. GEELY COOLRAY PLUS 2026 ve y te respalda. Con 15 ADAS y cámara 540 grados, maniobras tranquilas. 6 bolsas de aire, asiento deportivo, manejo firme. Si eso buscas, mándanos mensaje y te contamos.</code></p>
-    <div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span><audio preload='none' src='audio/full_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span><audio preload='none' src='audio/full_m.mp3'></audio></div></div>
-    <p class='note'>真实业务长度的稿件：两处英语成分、三处数字，一次性合成。注意车名之后没有多出来的停顿，语流是连贯的。</p>
-  </article>
-  <div class="scards">
-      <article class='scard'>
-        <header><span class='tag'>车型 + HUD</span><span class='sid'>#s1</span></header>
-        <p class='es'>Chécate la <em class='en'>GEELY MONJARO</em> 2026: trae <em class='en'>HUD</em> y 221 caballos.</p>
-        <div class='tabs'><button class='tab on' data-i='0'>A · 原文写法</button><button class='tab' data-i='1'>B · 音素写法</button><button class='tab' data-i='2'>C · 西语化拼写</button></div>
-        <div class='pane on' data-i='0'><p class='var'><code>Chécate la GEELY MONJARO 2026: trae HUD y 221 caballos.</code></p><div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span><audio preload='none' src='audio/s1_v1_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span><audio preload='none' src='audio/s1_v1_m.mp3'></audio></div></div></div><div class='pane' data-i='1'><p class='var'><code>Chécate la [JH][IY1] [L][IY1] [M][AA1][N][JH][AA1][R][OW0] dos mil veintiséis: trae háche ú dé y doscientos veintiún caballos.</code></p><div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span><audio preload='none' src='audio/s1_v2_f.mp3'></audio></div></div></div><div class='pane' data-i='2'><p class='var'><code>Chécate la geely monjaro dos mil veintiséis: trae HUD y doscientos veintiún caballos.</code></p><div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span><audio preload='none' src='audio/s1_v3_f.mp3'></audio></div></div></div>
-        <p class='note'>原文（A）和音素写法（B）送进去，服务端归一化后得到同一串音素，听感基本一致；差别只在 221——原样写数字会被展开成 veintiuno，直接写成 veintiún 更准。</p>
-      </article>
-
-      <article class='scard'>
-        <header><span class='tag'>缩写 + 字母代号</span><span class='sid'>#s2</span></header>
-        <p class='es'>Esta <em class='en'>SUV</em> llega con <em class='en'>EM-i</em> y rines bitono.</p>
-        <div class='tabs'><button class='tab on' data-i='0'>A · 原文写法</button><button class='tab' data-i='1'>B · 音素写法</button><button class='tab' data-i='2'>C · 字母名写法</button></div>
-        <div class='pane on' data-i='0'><p class='var'><code>Esta SUV llega con EM-i y rines bitono.</code></p><div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span><audio preload='none' src='audio/s2_v1_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span><audio preload='none' src='audio/s2_v1_m.mp3'></audio></div></div></div><div class='pane' data-i='1'><p class='var'><code>Esta ése ú úve llega con [IY1] [EH1][M] [AY1] y rines bitono.</code></p><div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span><audio preload='none' src='audio/s2_v2_f.mp3'></audio></div></div></div><div class='pane' data-i='2'><p class='var'><code>Esta S U V llega con E M I y rines bitono.</code></p><div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span><audio preload='none' src='audio/s2_v3_f.mp3'></audio></div></div></div>
-        <p class='note'>SUV 走的是西语字母名 ése ú úve，EM-i 走英语字母音素，两个词在一条句子里各用各的读法，节奏不断。</p>
-      </article>
-
-      <article class='scard'>
-        <header><span class='tag'>双词车名</span><span class='sid'>#s3</span></header>
-        <p class='es'>El <em class='en'>COOLRAY PLUS</em> 2026 ya está en la agencia.</p>
-        <div class='tabs'><button class='tab on' data-i='0'>A · 原文写法</button><button class='tab' data-i='1'>B · 音素写法</button><button class='tab' data-i='2'>C · 西语化拼写</button></div>
-        <div class='pane on' data-i='0'><p class='var'><code>El COOLRAY PLUS 2026 ya está en la agencia.</code></p><div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span><audio preload='none' src='audio/s3_v1_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span><audio preload='none' src='audio/s3_v1_m.mp3'></audio></div></div></div><div class='pane' data-i='1'><p class='var'><code>El [K][UW1][L][R][EY1] plass dos mil veintiséis ya está en la agencia.</code></p><div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span><audio preload='none' src='audio/s3_v2_f.mp3'></audio></div></div></div><div class='pane' data-i='2'><p class='var'><code>El COOLRAY PLUS dos mil veintiséis ya está en la agencia.</code></p><div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span><audio preload='none' src='audio/s3_v3_f.mp3'></audio></div></div></div>
-        <p class='note'>PLUS 走西语化拼写 plass，比原样 PLUS 更稳；COOLRAY 目前还没有进规则表，是下一步要补的词。</p>
-      </article>
-
-      <article class='scard'>
-        <header><span class='tag'>短字母缩写</span><span class='sid'>#s4</span></header>
-        <p class='es'>La <em class='en'>JAC</em> con faros <em class='en'>LED</em> te espera hoy.</p>
-        <div class='tabs'><button class='tab on' data-i='0'>A · 原文写法</button><button class='tab' data-i='1'>B · 音素写法</button><button class='tab' data-i='2'>C · 字母名写法</button></div>
-        <div class='pane on' data-i='0'><p class='var'><code>La JAC con faros LED te espera hoy.</code></p><div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span><audio preload='none' src='audio/s4_v1_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男声</span><audio preload='none' src='audio/s4_v1_m.mp3'></audio></div></div></div><div class='pane' data-i='1'><p class='var'><code>La [JH][AE1][K] con faros [EH1][L][IY1][D][IY1] te espera hoy.</code></p><div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span><audio preload='none' src='audio/s4_v2_f.mp3'></audio></div></div></div><div class='pane' data-i='2'><p class='var'><code>La J A C con faros L E D te espera hoy.</code></p><div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女声</span><audio preload='none' src='audio/s4_v3_f.mp3'></audio></div></div></div>
-        <p class='note'>三个字母的缩写最容易退化成西语字母名（JAC 读成「hac」），上音素后回到 /dʒæk/。</p>
-      </article></div>
-
-  <h3 class="sub-h">词条单读 · 11 个高频英语成分</h3>
-  <p class="lead">固定框架句 <code>Mira el/la {term}, ya llegó.</code>，女声与男声各一条，专门听这个词本身。</p>
-  <div class="tcards">
-      <article class='tcard'>
-        <div class='term'>GEELY</div>
-        <div class='arrow'>→</div>
-        <div class='reading'><code>[JH][IY1] [L][IY1]</code></div>
-        <div class='kind'>音素</div>
-        <div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女</span><audio preload='none' src='audio/t_geely_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男</span><audio preload='none' src='audio/t_geely_m.mp3'></audio></div></div>
-      </article>
-
-      <article class='tcard'>
-        <div class='term'>MONJARO</div>
-        <div class='arrow'>→</div>
-        <div class='reading'><code>[M][AA1][N][JH][AA1][R][OW0]</code></div>
-        <div class='kind'>音素</div>
-        <div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女</span><audio preload='none' src='audio/t_monjaro_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男</span><audio preload='none' src='audio/t_monjaro_m.mp3'></audio></div></div>
-      </article>
-
-      <article class='tcard'>
-        <div class='term'>STARRAY</div>
-        <div class='arrow'>→</div>
-        <div class='reading'><code>[S][T][AA1] [R][EY1]</code></div>
-        <div class='kind'>音素</div>
-        <div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女</span><audio preload='none' src='audio/t_starray_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男</span><audio preload='none' src='audio/t_starray_m.mp3'></audio></div></div>
-      </article>
-
-      <article class='tcard'>
-        <div class='term'>COOLRAY</div>
-        <div class='arrow'>→</div>
-        <div class='reading'><code>[K][UW1][L][R][EY1]</code></div>
-        <div class='kind'>音素</div>
-        <div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女</span><audio preload='none' src='audio/t_coolray_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男</span><audio preload='none' src='audio/t_coolray_m.mp3'></audio></div></div>
-      </article>
-
-      <article class='tcard'>
-        <div class='term'>JAC</div>
-        <div class='arrow'>→</div>
-        <div class='reading'><code>[JH][AE1][K]</code></div>
-        <div class='kind'>音素</div>
-        <div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女</span><audio preload='none' src='audio/t_jac_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男</span><audio preload='none' src='audio/t_jac_m.mp3'></audio></div></div>
-      </article>
-
-      <article class='tcard'>
-        <div class='term'>SUV</div>
-        <div class='arrow'>→</div>
-        <div class='reading'><code>ése ú úve</code></div>
-        <div class='kind'>西语字母名</div>
-        <div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女</span><audio preload='none' src='audio/t_suv_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男</span><audio preload='none' src='audio/t_suv_m.mp3'></audio></div></div>
-      </article>
-
-      <article class='tcard'>
-        <div class='term'>HUD</div>
-        <div class='arrow'>→</div>
-        <div class='reading'><code>háche ú dé</code></div>
-        <div class='kind'>西语字母名</div>
-        <div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女</span><audio preload='none' src='audio/t_hud_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男</span><audio preload='none' src='audio/t_hud_m.mp3'></audio></div></div>
-      </article>
-
-      <article class='tcard'>
-        <div class='term'>EM-i</div>
-        <div class='arrow'>→</div>
-        <div class='reading'><code>[IY1] [EH1][M] [AY1]</code></div>
-        <div class='kind'>英语字母音素</div>
-        <div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女</span><audio preload='none' src='audio/t_emi_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男</span><audio preload='none' src='audio/t_emi_m.mp3'></audio></div></div>
-      </article>
-
-      <article class='tcard'>
-        <div class='term'>UNI-K</div>
-        <div class='arrow'>→</div>
-        <div class='reading'><code>[Y][UW1] [N][IY1] [K][EY1]</code></div>
-        <div class='kind'>音素</div>
-        <div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女</span><audio preload='none' src='audio/t_unik_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男</span><audio preload='none' src='audio/t_unik_m.mp3'></audio></div></div>
-      </article>
-
-      <article class='tcard'>
-        <div class='term'>PLUS</div>
-        <div class='arrow'>→</div>
-        <div class='reading'><code>plass</code></div>
-        <div class='kind'>西语化拼写</div>
-        <div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女</span><audio preload='none' src='audio/t_plus_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男</span><audio preload='none' src='audio/t_plus_m.mp3'></audio></div></div>
-      </article>
-
-      <article class='tcard'>
-        <div class='term'>LITE</div>
-        <div class='arrow'>→</div>
-        <div class='reading'><code>light</code></div>
-        <div class='kind'>西语化拼写</div>
-        <div class='pls'><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>女</span><audio preload='none' src='audio/t_light_f.mp3'></audio></div><div class='pl'><button class='pp' aria-label='播放'><svg viewBox='0 0 24 24'><path d='M8 5v14l11-7z'/></svg></button><div class='bar'><span></span></div><span class='tm'>0:00</span><span class='vo'>男</span><audio preload='none' src='audio/t_light_m.mp3'></audio></div></div>
-      </article></div>
-</section>
-
-<section id="rule" class="sec">
-  <div class="sec-h"><span class="no">04</span><h2>定稿写法表</h2></div>
-  <p class="lead">来自线上替换模块的 <code>correct_text.jsonl</code>。新词不照抄某一行的做法，而是按上面的三级策略试听选型：<b>英文原样 → 西语化拼写 → 音素</b>。</p>
-  <div class="tablewrap"><table class="rule">
-    <thead><tr><th>原文</th><th>写法</th><th>类型</th></tr></thead>
-    <tbody><tr><td><code>Geely</code></td><td><code>[JH][IY1] [L][IY1]</code></td><td><span class='chip k1'>音素</span></td></tr>
-<tr><td><code>MONJARO</code></td><td><code>[M][AA1][N][JH][AA1][R][OW0]</code></td><td><span class='chip k1'>音素</span></td></tr>
-<tr><td><code>STARRAY</code></td><td><code>[S][T][AA1] [R][EY1]</code></td><td><span class='chip k1'>音素</span></td></tr>
-<tr><td><code>SUV</code></td><td><code>[EH1][S][Y][UW1][V][IY1]</code></td><td><span class='chip k1'>音素</span></td></tr>
-<tr><td><code>HUD</code></td><td><code>háche ú dé</code></td><td><span class='chip k3'>西语字母名</span></td></tr>
-<tr><td><code>EM-i</code></td><td><code>[IY1] [EH1][M] [AY1]</code></td><td><span class='chip k1'>音素（按英语字母）</span></td></tr>
-<tr><td><code>UNI-K</code></td><td><code>[Y][UW1] [N][IY1] [K][EY1]</code></td><td><span class='chip k1'>音素</span></td></tr>
-<tr><td><code>PLUS</code></td><td><code>plass</code></td><td><span class='chip k2'>西语化拼写</span></td></tr>
-<tr><td><code>LITE</code></td><td><code>light</code></td><td><span class='chip k2'>西语化拼写</span></td></tr>
-<tr><td><code>BITONE</code></td><td><code>bitone</code></td><td><span class='chip k2'>西语化拼写</span></td></tr>
-<tr><td><code>REEV</code></td><td><code>rif</code></td><td><span class='chip k2'>西语化拼写</span></td></tr>
-<tr><td><code>ALS</code></td><td><code>Aswen</code></td><td><span class='chip k2'>西语化拼写</span></td></tr>
-<tr><td><code>2026</code></td><td><code>dos mil veintiséis</code></td><td><span class='chip k3'>西语数字</span></td></tr></tbody>
-  </table></div>
-  <div class="callout">
-    <b>维护成本原则</b>
-    <p>能靠西语化拼写解决就不用音素；只有缩写和车名这类「必须英语发音」的成分才上 ARPAbet。音素写法整句铺开会得到机器人腔，西语部分必须保持纯文本。</p>
-  </div>
-</section>
-
-<section id="data" class="sec">
-  <div class="sec-h"><span class="no">05</span><h2>评测：300 条样本的问题分布</h2></div>
-  <p class="lead">50 条脚本 × 6 个音色，每条都由当地人逐词标注，按 P0–P3 四级记录。下面是<b>12.02 这轮迭代</b>的分布——
-    它同时也是规则表的输入：问题最集中的词，就是最先进表的那批词。</p>
-
-  <div class="panel">
-    <div class="srows">
-        <div class='srow'>
-          <div class='sl'><b>P0</b> 车名 / 数字 / 货币</div>
-          <div class='track'><i style='width:80%'></i></div>
-          <div class='sv'><b>240</b><span>/ 300</span></div>
-        </div>
-
-        <div class='srow'>
-          <div class='sl'><b>P1</b> 其他普通词读音</div>
-          <div class='track'><i style='width:75%'></i></div>
-          <div class='sv'><b>226</b><span>/ 300</span></div>
-        </div>
-
-        <div class='srow'>
-          <div class='sl'><b>P2</b> 语音语调韵律</div>
-          <div class='track'><i style='width:34%'></i></div>
-          <div class='sv'><b>101</b><span>/ 300</span></div>
-        </div>
-
-        <div class='srow'>
-          <div class='sl'><b>P3</b> 语音质量</div>
-          <div class='track'><i style='width:32%'></i></div>
-          <div class='sv'><b>95</b><span>/ 300</span></div>
-        </div></div>
-    <p class="panel-note">四类全部 <code>No issues</code> 的只有 <b>2 / 300</b> 条，都出现在 S3-女。P0 是主矛盾：车名、数字、货币读音几乎条条被点名。</p>
-  </div>
-
-  <div class="two">
-    <div class="panel">
-      <h3>被点名最多的词条</h3>
-      <div class="hot">
-        <div class='hrow'><span class='hn'>PLUS / plass</span>
-          <span class='hbar'><i style='width:100%'></i></span>
-          <span class='hv'>89 条</span></div>
-
-        <div class='hrow'><span class='hn'>JAC</span>
-          <span class='hbar'><i style='width:67%'></i></span>
-          <span class='hv'>60 条</span></div>
-
-        <div class='hrow'><span class='hn'>Frison</span>
-          <span class='hbar'><i style='width:33%'></i></span>
-          <span class='hv'>29 条</span></div>
-
-        <div class='hrow'><span class='hn'>COOLRAY</span>
-          <span class='hbar'><i style='width:26%'></i></span>
-          <span class='hv'>23 条</span></div>
-
-        <div class='hrow'><span class='hn'>MONJARO</span>
-          <span class='hbar'><i style='width:22%'></i></span>
-          <span class='hv'>20 条</span></div>
-
-        <div class='hrow'><span class='hn'>ADAS</span>
-          <span class='hbar'><i style='width:12%'></i></span>
-          <span class='hv'>11 条</span></div></div>
-      <p class="panel-note"><code>PLUS</code> 覆盖 89 条记录，是全表最集中的问题；改成 <code>plass</code> 后进入定稿表。</p>
     </div>
-    <div class="panel">
-      <h3>按音色看（各 50 条中的问题数）</h3>
-      <div class="tablewrap"><table class="voice">
-        <thead><tr><th>音色</th><th>P0</th><th>P1</th><th>P2</th><th>P3</th></tr></thead>
-        <tbody><tr><td>S1-女</td><td>41</td><td>31</td><td>28</td><td>20</td></tr>
-<tr><td>S1-男</td><td>42</td><td>44</td><td>24</td><td>26</td></tr>
-<tr><td>S2-女</td><td>36</td><td>38</td><td>18</td><td>13</td></tr>
-<tr><td>S2-男</td><td>42</td><td>48</td><td>15</td><td>21</td></tr>
-<tr><td>S3-女</td><td>40</td><td>22</td><td>10</td><td>8</td></tr>
-<tr><td>S3-男</td><td>39</td><td>43</td><td>6</td><td>7</td></tr></tbody>
-      </table></div>
-      <p class="panel-note">P2 语调与 P3 音质的差异最大：S3-男 只有 6 条语调问题，S1-女 是 28 条。</p>
+  </section>
+
+  <!-- Interactive Demo Samples -->
+  <section id="samples" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>真实对话样例试听</h2>
+        <p>点击播放音频对比输入与回复效果；支持高亮语种切换点、开关中文对照及调节倍速</p>
+      </div>
+
+      <!-- Controls Toolbar -->
+      <div class="toolbar">
+        <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="样例分类">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="display-controls">
+          <label class="toggle-control">
+            <input type="checkbox" id="toggle-highlight" checked />
+            <span>高亮西/英切换</span>
+          </label>
+          <label class="toggle-control">
+            <input type="checkbox" id="toggle-zh" checked />
+            <span>显示中文对照</span>
+          </label>
+          <div class="speed-control" aria-label="全局播放倍速">
+            <span>倍速</span>
+            <button type="button" class="speed-btn" data-speed="0.85">0.85x</button>
+            <button type="button" class="speed-btn active" data-speed="1">1.0x</button>
+            <button type="button" class="speed-btn" data-speed="1.2">1.2x</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Language Legend -->
+      <div class="legend" id="lang-legend">
+        <span class="legend-item"><i class="swatch swatch-es"></i> 西班牙语 (ES)</span>
+        <span class="legend-item"><i class="swatch swatch-en"></i> 英语 (EN)</span>
+        <span class="legend-tip">提示：播放任意音频时，其他正在播放的音频会自动暂停。</span>
+      </div>
+
+      <!-- Sample Cards Container -->
+      <div class="samples-list" id="samples-list">
+        <!-- Populated by app.js -->
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="callout r">
-    <b>这轮评测暴露的系统性问题</b>
-    <ul>
-      <li><b>词首 s / t 脱落</b>：Sales → <code>/ales/</code>、Te → <code>/e/</code>、Familia → <code>/amilia/</code>。</li>
-      <li><b>数字读法</b>：2026 读成 <code>veinte veintiséis</code>，221 读成 <code>veintiuno</code>（应为 <code>veintiún</code>）。</li>
-      <li><b>英文腔回灌</b>：COOLRAY、LED 的 dark L 被带进西语词，反过来污染了母语部分。</li>
-      <li><b>韵律</b>：疑问句降调、列举末项不降调、逗号处机器人式停顿。</li>
-    </ul>
-  </div>
-</section>
+  <!-- Quick Update Guide for Interview / Repo Owner -->
+  <section id="guide" class="section section-alt">
+    <div class="container">
+      <div class="guide-box">
+        <div>
+          <h3>如何替换为你的真实样例</h3>
+          <p>
+            将真实音频放入 <code>assets/audio/</code>，并在 <code>data/samples.js</code> 中填写对应的音频路径、西英文本与中文译文即可完成更新，无需任何构建工具。
+          </p>
+        </div>
+        <a href="README.md" class="btn btn-secondary">查看部署文档</a>
+      </div>
+    </div>
+  </section>
 
-<section class="sec">
-  <div class="sec-h"><span class="no">06</span><h2>字母怎么念：英语名还是西语名</h2></div>
-  <p class="lead">前面被点名最多的缩写（PLUS 89 条、JAC 60 条、COOLRAY 23 条），根子都在同一件事上：
-    同一串字母有两套字母名。英语 A 读 /eɪ/、H 读 /eɪtʃ/、W 读「double-u」；西语 A 读「a」、H 读「hache」、
-    W 读「doble uve」。模型在两套之间滑一下，缩写就变成另一个词——LED 会念成单词 led，JAC 会念成 hac。
-    我们把 26 个字母逐个拆开、8 组缩写各做两种写法，交给两只耳朵判读。</p>
-  <a class="cta" href="letters.html">看 26 个字母与 8 组缩写的两种读法 <span>→</span></a>
-</section>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Spanglish Speech-to-Speech Capability Showcase</span>
+      <span>Built for GitHub Pages · Pure HTML / CSS / JS</span>
+    </div>
+  </footer>
 
-<section class="sec">
-  <div class="sec-h"><span class="no">07</span><h2>换个考法：经典混说样例</h2></div>
-  <p class="lead">业务文案之外，我们还拿 10 条 code-switching 研究里被引用最多的句子（Poplack 1980 的标题句、
-    「Yo anduve in a state of shock」、parkear / vacunar la carpeta 这类借词）做了同一套合成，
-    再交给两路互不通气的 ASR——<b>只懂西语的耳朵</b>和<b>只懂英语的耳朵</b>——分别判读。</p>
-  <a class="cta" href="classics.html">看 10 句经典样例与双 AI 判读 <span>→</span></a>
-</section>
-
-<section id="repro" class="sec">
-  <div class="sec-h"><span class="no">08</span><h2>怎么复现</h2></div>
-  <p class="lead">页面里全部音频由同一接口实时合成，脚本在 <code>scripts/generate_demo.py</code>，凭证走环境变量，不落在仓库里。</p>
-  <pre class="code"><code>export TTS_TOKEN_KEY=&lt;your-token&gt;
-
-python scripts/generate_demo.py     --text "Chécate la GEELY MONJARO 2026: trae HUD y 221 caballos."     --speaker mx_female_ref02     --out audio/s1_v1_f.mp3</code></pre>
-  <p class="foot-note">接口：<code>POST /v2/engine_online/flow_schedule/custom_inference</code>　·　版本 <code>singapore_tts_v1</code>
-    　·　<code>text_lang=en</code>（墨西哥链路约定）　·  音色 <code>mx_female_ref02</code> / <code>mx_male_ref01</code>
-    　·　<code>speed_factor=1.0</code>、<code>volume=0</code>。</p>
-</section>
-
-</main>
-
-<footer>
-  <div class="fin">
-    <p><b>西英混说 · 能力展示</b></p>
-    <p class="muted">数据来源：墨西哥市场 es-MX 口播评测表（第 66–367 行，12.02 迭代）；音频由线上合成接口实测生成，未做后期处理。</p>
-    <p class="muted">注：车型名与文案均为业务真实素材，本页仅用于内部能力评审。</p>
-  </div>
-</footer>
-
-<script>(function () {
-  var players = Array.prototype.slice.call(document.querySelectorAll('.pl'));
-  var current = null;
-
-  function fmt(s) {
-    if (!isFinite(s)) return '0:00';
-    var m = Math.floor(s / 60), r = Math.floor(s % 60);
-    return m + ':' + (r < 10 ? '0' + r : r);
-  }
-
-  players.forEach(function (p) {
-    var btn = p.querySelector('.pp');
-    var bar = p.querySelector('.bar');
-    var fill = p.querySelector('.bar span');
-    var time = p.querySelector('.tm');
-    var audio = p.querySelector('audio');
-    audio.preload = 'none';
-
-    function setIcon(playing) {
-      btn.innerHTML = playing
-        ? '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>'
-        : '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-    }
-
-    btn.addEventListener('click', function () {
-      if (audio.paused) {
-        if (current && current !== p) {
-          var prev = current.querySelector('audio');
-          prev.pause();
-          current.classList.remove('on');
-          current.querySelector('.pp').innerHTML =
-            '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-        }
-        audio.play();
-        p.classList.add('on');
-        current = p;
-        setIcon(true);
-      } else {
-        audio.pause();
-        p.classList.remove('on');
-        setIcon(false);
-      }
-    });
-
-    audio.addEventListener('timeupdate', function () {
-      var d = audio.duration || 0;
-      fill.style.width = d ? (audio.currentTime / d * 100) + '%' : '0%';
-      time.textContent = fmt(audio.currentTime);
-    });
-    audio.addEventListener('loadedmetadata', function () {
-      time.textContent = fmt(0);
-    });
-    audio.addEventListener('ended', function () {
-      p.classList.remove('on');
-      setIcon(false);
-      fill.style.width = '0%';
-      time.textContent = fmt(audio.duration || 0);
-    });
-
-    bar.addEventListener('click', function (e) {
-      var r = bar.getBoundingClientRect();
-      var ratio = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
-      if (isFinite(audio.duration)) {
-        audio.currentTime = ratio * audio.duration;
-        fill.style.width = ratio * 100 + '%';
-      }
-    });
-  });
-
-  // 写法切换
-  document.querySelectorAll('.scard').forEach(function (card) {
-    var tabs = card.querySelectorAll('.tab');
-    var panes = card.querySelectorAll('.pane');
-    tabs.forEach(function (t) {
-      t.addEventListener('click', function () {
-        var i = t.getAttribute('data-i');
-        tabs.forEach(function (x) { x.classList.toggle('on', x === t); });
-        panes.forEach(function (p) { p.classList.toggle('on', p.getAttribute('data-i') === i); });
-        var playing = card.querySelector('.pl.on audio');
-        if (playing) {
-          playing.pause();
-          var wrap = playing.closest('.pl');
-          wrap.classList.remove('on');
-          wrap.querySelector('.pp').innerHTML =
-            '<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
-        }
-      });
-    });
-  });
-
-
-  // 迷你播放（字母表）
-  var miniAudio = new Audio();
-  var minis = Array.prototype.slice.call(document.querySelectorAll('[data-play]'));
-  minis.forEach(function (b) {
-    b.addEventListener('click', function () {
-      var src = b.getAttribute('data-play');
-      if (b.classList.contains('on')) {
-        miniAudio.pause(); b.classList.remove('on'); return;
-      }
-      minis.forEach(function (x) { x.classList.remove('on'); });
-      miniAudio.src = src;
-      miniAudio.play();
-      b.classList.add('on');
-    });
-  });
-  miniAudio.addEventListener('ended', function () {
-    minis.forEach(function (x) { x.classList.remove('on'); });
-  });
-
-  // 轻量入场（无 JS 时内容默认可见）
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -6% 0px' });
-
-    document.querySelectorAll('.sec, .scard, .tcard, .panel').forEach(function (el) {
-      el.classList.add('rv');
-      io.observe(el);
-    });
-  }
-})();
-</script>
+  <script src="./data/samples.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>
