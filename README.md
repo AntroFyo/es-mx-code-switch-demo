@@ -87,6 +87,19 @@
 - **zh-MY**：*“这台 SUV 月供 RM899，头期我们帮你压到最低，保险也包。要不要安排试驾？”*
 - **en-SG**：*“This one COE included, OMV quite low — about $1.2k a month. Come down for a test drive?”*
 
+## 马来语样例（Section 02）
+
+同一套汽车营销话术的马来语版本，男女声各 3 条，车系名按马来语 replace 规则改写读法（不用音素）：
+
+| 场景 | 音色 | 车系名写法 |
+|---|---|---|
+| 促销政策口播 | Female · ms-MY | X70 → `X seventy` |
+| 热门车型卖点口播 | Male · ms-MY | Myvi → `My—vi` |
+| 配置与安全播报 | Female · ms-MY | SUV → `S U V` |
+| 月供与用车成本口播 | Male · ms-MY | Ativa → `Ati va` |
+| 售后与质保口播 | Female · ms-MY | Vios → `Veos` |
+| 试驾邀约口播 | Male · ms-MY | HR-V → `H R V` |
+
 ## 音频与音色
 
 - 合成引擎：内部 TTS 服务，es-MX 男声 / 女声各一，同一说话人在所有样例中保持一致。

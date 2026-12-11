@@ -281,3 +281,102 @@ window.GENERAL_SAMPLES = [
     zh: "最自然的说法是 'Llego en cinco minutos' 或 'Voy cinco minutos tarde'。第一种听起来更柔和，强调到达时间；第二种则直接说自己迟到了。"
   }
 ];
+
+/* ===== 马来语（ms-MY）汽车营销播报：同一套话术的马来语版本 ===== */
+window.MALAY_SAMPLES = [
+  {
+    id: "ms-01",
+    replace: [{"from": "X70", "to": "X seventy"}],
+    title: "促销政策口播",
+    gender: "female",
+    speakerLabel: "Female · ms-MY",
+    tags: ["Proton X70", "Ansuran"],
+    audio: "./assets/audio/ms01_female.mp3",
+    duration: "8.6s",
+    segments: [
+      { lang: "ms", text: "Promosi raya ini, Proton " },
+      { lang: "en", text: "X70" },
+      { lang: "ms", text: " boleh dibawa pulang dengan deposit rendah dan ansuran bulanan yang mampu milik." }
+    ],
+    zh: "开斋节促销期间，Proton X70 可以低首付、低月供开回家。"
+  },
+  {
+    id: "ms-02",
+    replace: [{"from": "Myvi", "to": "My—vi"}],
+    title: "热门车型卖点口播",
+    gender: "male",
+    speakerLabel: "Male · ms-MY",
+    tags: ["Perodua Myvi", "Harga"],
+    audio: "./assets/audio/ms01_male.mp3",
+    duration: "9.4s",
+    segments: [
+      { lang: "ms", text: "Perodua " },
+      { lang: "en", text: "Myvi" },
+      { lang: "ms", text: " paling laris di Malaysia — jimat minyak, senang parkir, dan harga permulaan di bawah RM45 ribu." }
+    ],
+    zh: "Perodua Myvi 是马来西亚最畅销的车——省油、好停车，起售价低于 4.5 万令吉。"
+  },
+  {
+    id: "ms-03",
+    replace: [{"from": "SUV", "to": "S U V"}],
+    title: "配置与安全播报",
+    gender: "female",
+    speakerLabel: "Female · ms-MY",
+    tags: ["SUV", "Turbo"],
+    audio: "./assets/audio/ms02_female.mp3",
+    duration: "10.1s",
+    segments: [
+      { lang: "en", text: "SUV" },
+      { lang: "ms", text: " baharu ini datang dengan enjin turbo, skrin 12 inci dan enam udara bag untuk keselamatan seisi keluarga." }
+    ],
+    zh: "这款新 SUV 配涡轮增压发动机、12 英寸屏幕和六个安全气囊，保障全家出行。"
+  },
+  {
+    id: "ms-04",
+    replace: [{"from": "Ativa", "to": "Ati va"}],
+    title: "月供与用车成本口播",
+    gender: "male",
+    speakerLabel: "Male · ms-MY",
+    tags: ["Ativa", "RM600"],
+    audio: "./assets/audio/ms02_male.mp3",
+    duration: "7.0s",
+    segments: [
+      { lang: "ms", text: "Jimat dengan " },
+      { lang: "en", text: "Ativa" },
+      { lang: "ms", text: ": ansuran serendah RM600 sebulan, insurans dan road tax kami uruskan." }
+    ],
+    zh: "选 Ativa 更省：月供低至 600 令吉，保险和路税我们代办。"
+  },
+  {
+    id: "ms-05",
+    replace: [{"from": "Vios", "to": "Veos"}],
+    title: "售后与质保口播",
+    gender: "female",
+    speakerLabel: "Female · ms-MY",
+    tags: ["Vios", "Servis"],
+    audio: "./assets/audio/ms03_female.mp3",
+    duration: "7.4s",
+    segments: [
+      { lang: "ms", text: "Dapatkan " },
+      { lang: "en", text: "Vios" },
+      { lang: "ms", text: " dengan ansuran rendah, servis percuma tiga tahun dan jaminan bateri sehingga lapan tahun." }
+    ],
+    zh: "Vios 月供低，赠送三年免费保养，电池质保长达八年。"
+  },
+  {
+    id: "ms-06",
+    replace: [{"from": "HR-V", "to": "H R V"}],
+    title: "试驾邀约口播",
+    gender: "male",
+    speakerLabel: "Male · ms-MY",
+    tags: ["HR-V", "Test Drive"],
+    audio: "./assets/audio/ms03_male.mp3",
+    duration: "7.5s",
+    segments: [
+      { lang: "ms", text: "Tempah test drive hari ini dan rasakan sendiri " },
+      { lang: "en", text: "HR-V" },
+      { lang: "ms", text: " yang sporty serta selesa untuk perjalanan jauh." }
+    ],
+    zh: "今天就预约试驾，亲自感受 HR-V 的运动感与长途舒适性。"
+  }
+];

@@ -1,5 +1,6 @@
 (function () {
   const autoSamples = window.AUTOMOTIVE_SAMPLES || [];
+  const malaySamples = window.MALAY_SAMPLES || [];
   const generalSamples = window.GENERAL_SAMPLES || [];
   const generalCategories = window.GENERAL_CATEGORIES || [];
 
@@ -11,6 +12,7 @@
   };
 
   const autoTableEl = document.getElementById("automotive-table");
+  const malayTableEl = document.getElementById("malay-table");
   const generalTabsEl = document.getElementById("general-tabs");
   const generalTableEl = document.getElementById("general-table");
   const toggleHighlightEl = document.getElementById("toggle-highlight");
@@ -31,6 +33,7 @@
         .map((seg) => {
           const t = escapeHtml(seg.text);
           if (seg.lang === "es") return `<span class="lang-es">${t}</span>`;
+          if (seg.lang === "ms") return `<span class="lang-es">${t}</span>`;
           if (seg.lang === "en") return `<span class="lang-en">${t}</span>`;
           return t;
         })
@@ -51,7 +54,7 @@
     return `<p class="tts-input"><span class="ti-label">replace</span>${chips}</p>`;
   }
 
-  function renderTable(list) {
+  function renderTable(list, textLabel) {
     if (!list.length) {
       return `<div style="padding:24px;color:var(--text-muted);">该分类下暂无样例。</div>`;
     }
@@ -90,7 +93,7 @@
         <thead>
           <tr>
             <th class="col-meta">场景 / 音色</th>
-            <th class="col-text">合成文本（西英混说）</th>
+            <th class="col-text">${textLabel || "合成文本（西英混说）"}</th>
             <th class="col-audio">合成语音</th>
           </tr>
         </thead>
@@ -182,6 +185,9 @@
   applyDisplayFlags();
   if (autoTableEl) {
     autoTableEl.innerHTML = renderTable(autoSamples);
+  }
+  if (malayTableEl) {
+    malayTableEl.innerHTML = renderTable(malaySamples, "合成文本（马来语 · 英语车名）");
   }
   renderGeneralTabs();
   renderGeneralTable();
